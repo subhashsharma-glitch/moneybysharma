@@ -1,12 +1,9 @@
-# pages37.py - Home battery and EV hubs (PREVIEW: branch energy-hubs-preview only).
-# Exec'd after the search index so the hubs stay out of site search.
-# noindex is added here, but the hubs are left out of PREVIEW_PAGES so they
-# appear in the sitemap for this draft (as requested). Not in GUIDES, so no sign-up form.
-# Top-nav "Home battery" and "EV" links are added in scripts/build.py (NAVG) on this branch only.
+# pages37.py - Home battery and EV hubs (published).
+# Exec'd before the search index so the hubs join search and the sitemap, like the Gilts hub.
+# Not in GUIDES, so no sign-up form. Top-nav "Home battery" and "EV" links are in scripts/build.py (NAVG).
 
 def _hub(fn, title, desc, crumb, h1, lead, intro, disclaimer, cards):
     pages[fn] = page(fn, title, desc, ph(crumb, h1, lead) + W(intro + disclaimer + cards))
-    pages[fn] = pages[fn].replace('<link rel="icon"', '<meta name="robots" content="noindex"><link rel="icon"', 1)
 
 _hub(
     "home-battery-hub.html",
