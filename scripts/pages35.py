@@ -45,6 +45,8 @@ _EA_ASSUME = '<div class="card"><p><strong>Assumptions - an example, not a quote
 def _ea_page(key, fn, title, desc, short, lead, toc, body, sources):
     S = _EA_SETS[key]
     calc_fn, calc_name = S["calc"]
+    _hub_fn, _hub_name = (("home-battery-hub.html", "Home battery: guides and calculator") if key == "bat"
+                          else ("ev-hub.html", "EV: guides and calculator"))
     guide_fn, guide_name = S["guide"]
     other = [(f, t) for f, t in S["items"] if f != fn]
     rel = "".join(f'<li><a href="{f}">{t}</a></li>' for f, t in other)
@@ -61,7 +63,7 @@ def _ea_page(key, fn, title, desc, short, lead, toc, body, sources):
     tocs = "".join(f'<a href="#{i}">{t}</a>' for i, t in toc) + '<a href="#sources">Sources</a><a href="#more">More in this series</a>'
     inner = (f'{draft}{cta}<div class="cols"><div>\n{body}\n'
       f'<h2 id="sources">Sources and dates checked</h2><p class="hint">All sources below were opened on {_EA_CHK}. A source’s own publication or update date is shown where it has one.</p><ul>\n{"".join(sources)}\n</ul>\n'
-      f'<h2 id="more">More in this series</h2><ul><li><a href="{calc_fn}"><strong>{calc_name}</strong></a></li>{rel}<li><a href="{guide_fn}">{guide_name}</a></li>{cross}</ul>\n'
+      f'<h2 id="more">More in this series</h2><ul><li><a href="{_hub_fn}">{_hub_name}</a></li><li><a href="{calc_fn}"><strong>{calc_name}</strong></a></li>{rel}<li><a href="{guide_fn}">{guide_name}</a></li>{cross}</ul>\n'
       f'{_EA_DISC}\n</div><aside><div class="card toc"><h3>On this page</h3>{tocs}<p class="hint" style="margin-top:.8rem"><a href="{calc_fn}">Open the calculator</a></p></div></aside></div>')
     pages[fn] = page(fn, title, desc, ph(crumb, lead[0], lead[1]) + W(inner))
 

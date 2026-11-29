@@ -196,8 +196,8 @@ _C32 = [
 <p>The default home and public rates are examples, not real tariffs. The price-cap reference figure in the calculator is the same one used on our electric cars guide. Replace the rates with your own tariff.</p>
 <p>This is the same calculator as on our <a href="electric-cars.html#calc">Electric cars guide</a>.</p>
 """,
-        "related": '<a href="electric-cars.html#calc">EV charging calculator on the guide</a> · <a href="electric-cars.html">Electric cars</a> · <a href="energy.html">Energy</a>',
-        "articles": '''<aside class="card" style="margin:1.5rem 0" aria-labelledby="ev-arts"><h2 id="ev-arts" style="margin-top:0">EV charging explainers</h2><p>Four plain-English articles that go with this calculator:</p><ul>
+        "related": '<a href="electric-cars.html#calc">EV charging calculator on the guide</a> · <a href="electric-cars.html">Electric cars</a> · <a href="ev-hub.html">EV: guides and calculator</a> · <a href="energy.html">Energy</a>',
+        "articles": '''<aside class="card" style="margin:1.5rem 0" aria-labelledby="ev-arts"><h2 id="ev-arts" style="margin-top:0">EV charging explainers</h2><p>Four plain-English articles that go with this calculator, also gathered on the <a href="../ev-hub.html">EV hub</a>:</p><ul>
 <li><a href="../ev-charging-cost-per-mile-explained.html">EV charging cost per mile, explained</a></li>
 <li><a href="../ev-home-vs-public-charging-cost.html">Home vs public charging: cost per mile</a></li>
 <li><a href="../ev-tariffs-off-peak-charging.html">EV tariffs and off-peak charging</a></li>
@@ -217,8 +217,8 @@ _C32 = [
 <p>The default peak rate is the same price-cap average unit rate used on our energy guide. The cheap rate, battery cost, efficiency and lifespan are example figures only. Replace them with your own quote and tariff.</p>
 <p>This is the same calculator as on our <a href="energy.html#calc">Energy guide</a>.</p>
 """,
-        "related": '<a href="energy.html#calc">Home battery calculator on the guide</a> · <a href="energy.html">Energy bills, solar and batteries</a>',
-        "articles": '''<aside class="card" style="margin:1.5rem 0" aria-labelledby="bat-arts"><h2 id="bat-arts" style="margin-top:0">Home battery explainers</h2><p>Four plain-English articles that go with this calculator:</p><ul>
+        "related": '<a href="energy.html#calc">Home battery calculator on the guide</a> · <a href="energy.html">Energy bills, solar and batteries</a> · <a href="home-battery-hub.html">Home battery: guides and calculator</a>',
+        "articles": '''<aside class="card" style="margin:1.5rem 0" aria-labelledby="bat-arts"><h2 id="bat-arts" style="margin-top:0">Home battery explainers</h2><p>Four plain-English articles that go with this calculator, also gathered on the <a href="../home-battery-hub.html">Home battery hub</a>:</p><ul>
 <li><a href="../home-battery-payback-explained.html">How home battery payback is worked out</a></li>
 <li><a href="../home-battery-time-of-use-tariffs.html">Time-of-use tariffs and home batteries</a></li>
 <li><a href="../home-battery-smart-export-guarantee.html">The Smart Export Guarantee and home batteries</a></li>
