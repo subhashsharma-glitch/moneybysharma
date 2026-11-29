@@ -401,3 +401,40 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
   .daily-back{position:absolute;inset:0;margin:0;transform:rotateY(180deg);overflow:auto}
   .daily-flip:not(.is-flipped) .daily-back,.daily-flip.is-flipped .daily-front{display:block}
 }
+
+/* Nav one-line + logo fix (preview): keep every label, stop wrapping, stop the logo icon shrinking. */
+.logo{flex-shrink:0}
+.logo svg{width:30px;height:30px;max-width:none;flex:none}
+@media(min-width:960px){
+  nav.main>ul{gap:.5rem}
+  nav.main>ul>li{flex:none}
+  nav.main>ul>li>a,nav.main>ul>li>details>summary{white-space:nowrap}
+}
+@media(min-width:1024px){
+  header.site .nav{gap:.55rem}
+  nav.main>ul{gap:.35rem}
+  nav.main>ul>li>a,nav.main details>summary{font-size:.88rem}
+  .hs-row{width:11rem}
+  .hs-row kbd{display:none} /* room for the "Search the site" placeholder in the tighter field */
+}
+@media(min-width:1024px) and (max-width:1099.98px){
+  header.site .wrap.nav{padding-left:.9rem;padding-right:.9rem}
+}
+/* Keep the existing 960–1023 layout: logo on the first row, nav under it. */
+@media(min-width:960px) and (max-width:1023.98px){
+  header.site .nav>.logo{flex:1 0 100%}
+  header.site .nav>nav.main{order:2;flex:1 1 auto}
+  header.site .nav>.hs-toggle{order:3;margin-left:auto}
+}
+/* Keep the wide Guides menu inside the viewport, just below the header. */
+@media(min-width:960px) and (max-width:1279.98px){
+  nav.main li.dd-cols{position:static}
+  nav.main .dd-cols details[open]>ul{
+    top:100%;
+    left:1.1rem;
+    right:1.1rem;
+    width:auto;
+    max-width:calc(100vw - 2.2rem);
+    box-sizing:border-box;
+  }
+}
