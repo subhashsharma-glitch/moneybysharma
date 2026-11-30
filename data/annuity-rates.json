@@ -1,8 +1,8 @@
 {
  "source": "Hargreaves Lansdown, annuity rate table (annual income from a £100,000 pension used to buy an annuity)",
  "source_url": "https://www.hl.co.uk/retirement/annuities/best-buy-rates",
- "quotes_dated": "2026-11-19",
- "checked": "2026-11-23",
+ "quotes_dated": "2026-11-26",
+ "checked": "2026-11-30",
  "purchase_price": 100000,
  "basis": "Highest quote found by HL's online quote tool across the providers it compares, on 15 October 2026. Average postcode, paid monthly in advance, standard (not enhanced) rates. Joint life: 50% of the income continues to the partner, who is assumed to be 3 years younger.",
  "ages": [
@@ -14,52 +14,52 @@
  ],
  "rates": {
   "single|level|0": [
-   7022,
-   7402,
-   8167,
-   8948,
-   10166
+   7050,
+   7407,
+   8177,
+   8918,
+   10209
   ],
   "single|level|5": [
-   7002,
+   7029,
    7384,
-   8103,
-   8834,
-   9908
+   8113,
+   8805,
+   9950
   ],
   "single|rpi|5": [
-   4485,
+   4504,
    4921,
-   5631,
-   6432,
-   7638
+   5632,
+   6467,
+   7712
   ],
   "single|3pc|5": [
-   4931,
-   5326,
-   6062,
-   6885,
-   8060
+   4951,
+   5332,
+   6087,
+   6860,
+   8087
   ],
   "joint|level|0": [
-   6661,
-   7061,
-   7586,
-   8266,
-   9106
+   6688,
+   7073,
+   7617,
+   8247,
+   9144
   ],
   "joint|3pc|0": [
-   4570,
-   5008,
-   5579,
-   6283,
-   7250
+   4589,
+   5010,
+   5574,
+   6258,
+   7276
   ]
  },
  "smoker_example": {
   "age": 65,
   "type": "single|level|0",
-  "standard": 8167,
+  "standard": 8177,
   "smoker": 8753,
   "profile": "smoked 10 cigarettes a day for the last 20 years and drinks 15 units of alcohol a week"
  }
