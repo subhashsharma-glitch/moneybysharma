@@ -45,6 +45,20 @@ footer.site .x-follow{display:inline-flex;align-items:center;gap:.35rem;text-dec
 footer.site .x-follow:hover span,footer.site .x-follow:focus span{text-decoration:underline}
 footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radius:5px;padding:3px;width:20px;height:20px}
 footer.site .x-h{color:#f3c79a}
+header.site .logo{flex-shrink:0}
+header.site .logo svg{width:30px;height:30px;max-width:none;flex:none}
+@media(min-width:960px){nav.main>ul{gap:.5rem}nav.main>ul>li{flex:none}nav.main>ul>li>a,nav.main>ul>li>details>summary{white-space:nowrap}}
+@media(min-width:1024px){header.site .nav{gap:.55rem}nav.main>ul{gap:.35rem}nav.main>ul>li>a,nav.main details>summary{font-size:.88rem}}
+@media(min-width:1024px) and (max-width:1099.98px){header.site .wrap.nav{padding-left:.9rem;padding-right:.9rem}}
+@media(min-width:960px) and (max-width:1023.98px){header.site .nav>.logo{flex:1 0 100%}header.site .nav>nav.main{order:2;flex:1 1 auto}header.site .nav>.hs-toggle{order:3;margin-left:auto}}
+@media(min-width:960px) and (max-width:1279.98px){nav.main li.dd-cols{position:static}nav.main .dd-cols details[open]>ul{
+    top:100%;
+    left:1.1rem;
+    right:1.1rem;
+    width:auto;
+    max-width:calc(100vw - 2.2rem);
+    box-sizing:border-box;
+  }}
 /* search-inline (copied verbatim into the Garmin page by garmin_chrome.py) */
 header.site .nav>.logo,header.site .nav>.hs-toggle,header.site .nav>.menu-btn{order:1}
 header.site .nav>.hs{order:2;display:none;flex:0 0 100%;min-width:0;max-width:100%;margin:0;padding:0 0 .75rem}
