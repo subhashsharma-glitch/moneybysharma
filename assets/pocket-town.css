@@ -10,7 +10,7 @@
 .pt-bubble p{margin:0;font-size:1.05rem}
 .pt-bubble .pt-who{font-family:Georgia,serif;color:var(--pt-teal);font-weight:700;display:block;margin-bottom:.2rem}
 .pt-bar{display:flex;flex-wrap:wrap;gap:.5rem;margin:0 0 1rem}
-.pt-bar .pt-btn,.pt-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1rem;border-radius:12px;border:2px solid var(--pt-teal);background:#fff;color:var(--pt-teal);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
+.pt-bar .pt-btn,.pt-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;min-height:44px;min-width:44px;padding:.55rem 1rem;white-space:normal;border-radius:12px;border:2px solid var(--pt-teal);background:#fff;color:var(--pt-teal);font:inherit;font-weight:700;text-decoration:none;cursor:pointer;text-align:center}
 .pt-btn:hover{background:var(--pt-mist)}
 .pt-btn:focus-visible,.pt-zone:focus-visible,.pt-coin:focus-visible,.pt-av-btn:focus-visible,.pt-jar:focus-visible,.pt-card:focus-visible{outline:3px solid var(--pt-orange);outline-offset:2px}
 .pt-bar .pt-btn-teal,.pt-btn-teal{background:var(--pt-teal);color:#fff;border-color:var(--pt-teal)}
@@ -92,7 +92,7 @@
 .pt-budget{font-weight:700;margin:.4rem 0}
 
 /* Avatars & badges */
-.pt-avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(7.5rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
+.pt-avs{display:grid;grid-template-columns:repeat(auto-fill,minmax(6.8rem,1fr));gap:.6rem;margin:.6rem 0 1rem}
 .pt-av-btn{min-height:96px;flex-direction:column;padding:.7rem}
 .pt-av-btn.is-on{background:var(--pt-mist);box-shadow:0 0 0 3px var(--pt-orange)}
 .pt-av-svg{width:56px;height:56px;margin:0 auto .3rem}
@@ -115,3 +115,11 @@
   .pt-piggy{width:56px;height:56px}
   .pt-guide{padding:.7rem}
 }
+
+.pt-hint{margin:.5rem 0 .8rem;padding:.7rem .85rem;background:var(--pt-mist);border-radius:10px;border-left:4px solid var(--pt-teal);color:var(--pt-teal)}
+.pt-hint p{margin:0}
+.pt-break{margin:0 0 1rem;padding:.7rem .85rem;background:#fff4e8;border-left:4px solid var(--pt-orange);border-radius:10px;color:var(--pt-ink);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.pt-break p{margin:0;flex:1}
+.pt-page-head-only .pt-h-dup{display:none}
+.pt-plans .pt-plan h3{font-family:Georgia,serif;color:var(--pt-teal);margin:0 0 .4rem}
+.pt-plan.is-ahead{box-shadow:0 0 0 3px var(--pt-orange)}
