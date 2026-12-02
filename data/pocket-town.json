@@ -1,0 +1,604 @@
+{
+  "v": 1,
+  "placeholder": true,
+  "note": "PLACEHOLDER content. Pocket can drop a finished file with this same shape over data/pocket-town.json, or leave it at /workspace/kids/pocket-town/content.json (that path is loaded first if present).",
+  "copy": {
+    "townName": "Pocket Town",
+    "welcome": "PLACEHOLDER: Welcome to Pocket Town. Tap a place on the map to look around or play a game. Pocket the piggy will help.",
+    "mapHint": "PLACEHOLDER: Every part of town is open. Pick a place and have a go.",
+    "comingSoon": "PLACEHOLDER: This part of town is coming soon. Have a look at the Corner Shop or Piggy Hill today.",
+    "resetLabel": "Reset",
+    "resetConfirm": "PLACEHOLDER: This clears the animal and badges saved on this device. It cannot be undone. Clear them now?",
+    "resetDone": "PLACEHOLDER: Everything saved for Pocket Town on this device has been cleared.",
+    "askGrownUp": "PLACEHOLDER: You could talk about this with a grown-up.",
+    "whichChange": "PLACEHOLDER: Which choice would you change?",
+    "grownUps": "For grown-ups",
+    "badgesTitle": "Badge shelf",
+    "badgesIntro": "PLACEHOLDER: Badges show what you have tried. Nothing is locked.",
+    "avatarTitle": "Pick an animal",
+    "avatarIntro": "PLACEHOLDER: Choose an animal for this device. We do not ask for your name.",
+    "addProfile": "Add another animal",
+    "switchProfile": "Switch animal",
+    "levelPicker": "Choose a level",
+    "levels": {
+      "1": "7–8",
+      "2": "9–10",
+      "3": "11+"
+    },
+    "backToMap": "Back to the map",
+    "madeUpPrices": "PLACEHOLDER: The prices in these games are made up, for playing only.",
+    "practiceNote": "PLACEHOLDER: These games are for practice. They are not advice about your money.",
+    "galleryLink": "Kids' Gallery"
+  },
+  "hints": {
+    "map": "PLACEHOLDER: Tap a place, or use the tab key and Enter.",
+    "avatar": "PLACEHOLDER: Pick an animal. You can change it later, or add another for someone else who uses this device.",
+    "badges": "PLACEHOLDER: Badges stay on this device. Use Reset if you want to start again.",
+    "till": "PLACEHOLDER: Tap coins and notes to add them. You can also drag them. Press Check when you are ready.",
+    "save": "PLACEHOLDER: Pick something to save for, choose how much to put aside each week, then press Play week.",
+    "need": "PLACEHOLDER: Tap a card, then tap Need, Want or Wait. You can also drag the card.",
+    "gallery": "PLACEHOLDER: The Kids’ Gallery is on the main Kids Corner page, next to Pocket Town.",
+    "soon": "PLACEHOLDER: More games will open here later."
+  },
+  "avatars": [
+    {
+      "id": "piggy",
+      "label": "PLACEHOLDER: Piggy"
+    },
+    {
+      "id": "fox",
+      "label": "PLACEHOLDER: Fox"
+    },
+    {
+      "id": "owl",
+      "label": "PLACEHOLDER: Owl"
+    },
+    {
+      "id": "rabbit",
+      "label": "PLACEHOLDER: Rabbit"
+    },
+    {
+      "id": "hedgehog",
+      "label": "PLACEHOLDER: Hedgehog"
+    },
+    {
+      "id": "cat",
+      "label": "PLACEHOLDER: Cat"
+    }
+  ],
+  "badges": [
+    {
+      "id": "change-maker",
+      "name": "PLACEHOLDER: Change Maker",
+      "how": "PLACEHOLDER: Gave the right change 10 times.",
+      "countKey": "changeCorrect",
+      "need": 10
+    },
+    {
+      "id": "goal-getter",
+      "name": "PLACEHOLDER: Goal Getter",
+      "how": "PLACEHOLDER: Reached a saving goal.",
+      "countKey": "goalsReached",
+      "need": 1
+    },
+    {
+      "id": "careful-planner",
+      "name": "PLACEHOLDER: Careful Planner",
+      "how": "PLACEHOLDER: Finished Need, Want or Wait?.",
+      "countKey": "needFinished",
+      "need": 1
+    }
+  ],
+  "zones": [
+    {
+      "id": "corner-shop",
+      "name": "Corner Shop",
+      "games": [
+        "till"
+      ],
+      "blurb": "PLACEHOLDER: Pay and give change."
+    },
+    {
+      "id": "piggy-hill",
+      "name": "Piggy Hill",
+      "games": [
+        "save",
+        "need"
+      ],
+      "blurb": "PLACEHOLDER: Save, wait, and sort needs and wants."
+    },
+    {
+      "id": "market-square",
+      "name": "Market Square",
+      "games": [],
+      "blurb": "PLACEHOLDER: Stall and party games will come later."
+    },
+    {
+      "id": "detective-lane",
+      "name": "Detective Lane",
+      "games": [],
+      "blurb": "PLACEHOLDER: Tricks and coin mysteries will come later."
+    },
+    {
+      "id": "number-lab",
+      "name": "Number Lab",
+      "games": [],
+      "blurb": "PLACEHOLDER: Quick coin maths will come later."
+    }
+  ],
+  "games": {
+    "till": {
+      "id": "till",
+      "title": "Shopkeeper's Till",
+      "zone": "corner-shop",
+      "intro": "PLACEHOLDER: A customer wants to buy something. Add coins and notes to pay the right amount, or to give the right change.",
+      "check": "Check",
+      "next": "Next customer",
+      "clear": "Clear",
+      "youPaid": "PLACEHOLDER: You counted",
+      "feedbackRight": "PLACEHOLDER: That’s the right amount.",
+      "feedbackWrong": "PLACEHOLDER: That is not quite right. Have another look at the coins you counted.",
+      "feedbackFewestYes": "PLACEHOLDER: You used the fewest coins. Well spotted.",
+      "feedbackFewestNo": "PLACEHOLDER: The amount is right. You could use fewer coins.",
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "PLACEHOLDER: Amounts up to £2. One item at a time.",
+          "rounds": [
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a bun",
+                  "pence": 40
+                }
+              ]
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a pencil",
+                  "pence": 100
+                }
+              ]
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a postcard",
+                  "pence": 70
+                }
+              ],
+              "tendered": 100
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: an apple",
+                  "pence": 25
+                }
+              ]
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a stamp",
+                  "pence": 150
+                }
+              ],
+              "tendered": 200
+            }
+          ]
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "PLACEHOLDER: Amounts up to £10. Give change from £5 or £10.",
+          "rounds": [
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a notebook",
+                  "pence": 275
+                }
+              ],
+              "tendered": 500
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a water bottle",
+                  "pence": 450
+                }
+              ]
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a sandwich",
+                  "pence": 385
+                }
+              ],
+              "tendered": 500
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a storybook",
+                  "pence": 699
+                }
+              ],
+              "tendered": 1000
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a plant pot",
+                  "pence": 320
+                }
+              ]
+            }
+          ]
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "PLACEHOLDER: A small basket, and a fewest-coins challenge.",
+          "rounds": [
+            {
+              "mode": "pay",
+              "fewest": true,
+              "items": [
+                {
+                  "name": "PLACEHOLDER: soap",
+                  "pence": 125
+                },
+                {
+                  "name": "PLACEHOLDER: a flannel",
+                  "pence": 80
+                },
+                {
+                  "name": "PLACEHOLDER: a comb",
+                  "pence": 140
+                }
+              ]
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a scarf",
+                  "pence": 445
+                },
+                {
+                  "name": "PLACEHOLDER: a pair of socks",
+                  "pence": 250
+                }
+              ],
+              "tendered": 1000
+            },
+            {
+              "mode": "pay",
+              "fewest": true,
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a loaf",
+                  "pence": 165
+                },
+                {
+                  "name": "PLACEHOLDER: jam",
+                  "pence": 210
+                },
+                {
+                  "name": "PLACEHOLDER: butter",
+                  "pence": 180
+                }
+              ]
+            },
+            {
+              "mode": "change",
+              "fewest": true,
+              "items": [
+                {
+                  "name": "PLACEHOLDER: a puzzle",
+                  "pence": 845
+                }
+              ],
+              "tendered": 1000
+            }
+          ]
+        }
+      }
+    },
+    "save": {
+      "id": "save",
+      "title": "Save-Up Race",
+      "zone": "piggy-hill",
+      "intro": "PLACEHOLDER: Pick something to save towards. Choose how much to put aside each week, then press Play week. Some weeks may bring a surprise card.",
+      "playWeek": "Play week",
+      "youReached": "PLACEHOLDER: You reached the goal.",
+      "weeksLabel": "Week",
+      "savedLabel": "Saved so far",
+      "leftLabel": "Still to go",
+      "spendOrKeep": "PLACEHOLDER: Spend it, or keep saving?",
+      "keep": "Keep saving",
+      "spend": "Spend it",
+      "interestNote": "PLACEHOLDER: This interest is made up for the game. It is not a real rate.",
+      "goals": [
+        {
+          "id": "ball",
+          "name": "PLACEHOLDER: a football",
+          "pence": 1200
+        },
+        {
+          "id": "game",
+          "name": "PLACEHOLDER: a board game",
+          "pence": 1600
+        },
+        {
+          "id": "trip",
+          "name": "PLACEHOLDER: a day trip",
+          "pence": 2000
+        },
+        {
+          "id": "skates",
+          "name": "PLACEHOLDER: a pair of skates",
+          "pence": 1800
+        }
+      ],
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "PLACEHOLDER: Save £1 or £2 each week. Goals up to £20. Counters show your progress.",
+          "weeklyOptions": [
+            100,
+            200
+          ],
+          "maxGoalPence": 2000,
+          "chart": "counters"
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "PLACEHOLDER: Choose a weekly amount. Watch a line grow. A surprise may arrive.",
+          "weeklyOptions": [
+            200,
+            500
+          ],
+          "chart": "line",
+          "events": [
+            {
+              "afterWeek": 3,
+              "id": "gift",
+              "title": "PLACEHOLDER: a birthday gift",
+              "body": "PLACEHOLDER: A grown-up gives you £3. Add it to your saving, or spend it?",
+              "pence": 300,
+              "kind": "gift"
+            },
+            {
+              "afterWeek": 6,
+              "id": "sale",
+              "title": "PLACEHOLDER: a sale on a treat",
+              "body": "PLACEHOLDER: A treat is £2 off today. Buy it, or keep saving?",
+              "pence": -200,
+              "kind": "sale"
+            }
+          ]
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "PLACEHOLDER: Compare two weekly plans. One plan has pretend interest, clearly labelled as made up.",
+          "weeklyOptions": [
+            200,
+            400
+          ],
+          "chart": "compare",
+          "pretendRate": 0.02,
+          "events": [
+            {
+              "afterWeek": 4,
+              "id": "odd-job",
+              "title": "PLACEHOLDER: an odd job",
+              "body": "PLACEHOLDER: You are offered £4 for helping. Add it to a plan, or spend it?",
+              "pence": 400,
+              "kind": "gift"
+            }
+          ]
+        }
+      }
+    },
+    "need": {
+      "id": "need",
+      "title": "Need, Want or Wait?",
+      "zone": "piggy-hill",
+      "intro": "PLACEHOLDER: Sort each card into Need, Want, or Wait a day. There is no score.",
+      "jars": [
+        {
+          "id": "need",
+          "label": "Need"
+        },
+        {
+          "id": "want",
+          "label": "Want"
+        },
+        {
+          "id": "wait",
+          "label": "Wait a day"
+        }
+      ],
+      "done": "Finish",
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "PLACEHOLDER: Six clear cards. Talk them through. Nothing is marked right or wrong.",
+          "budgetPence": null,
+          "cardIds": [
+            "coat",
+            "lunch",
+            "toy",
+            "water",
+            "sticker",
+            "bus"
+          ],
+          "markAnswers": false
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "PLACEHOLDER: You have a small budget. Some cards are not clear-cut.",
+          "budgetPence": 1500,
+          "cardIds": [
+            "coat",
+            "lunch",
+            "game-topup",
+            "bus",
+            "cinema",
+            "fruit",
+            "poster"
+          ],
+          "markAnswers": false,
+          "surprise": {
+            "title": "PLACEHOLDER: a surprise bill",
+            "body": "PLACEHOLDER: A water bottle needs replacing for £4. What will you change?",
+            "pence": 400
+          }
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "PLACEHOLDER: A shared family budget. Other people have needs too. A surprise may force a rethink.",
+          "budgetPence": 2500,
+          "cardIds": [
+            "coat",
+            "lunch",
+            "game-topup",
+            "bus",
+            "cinema",
+            "fruit",
+            "poster",
+            "sibling-shoes"
+          ],
+          "markAnswers": false,
+          "surprise": {
+            "title": "PLACEHOLDER: someone else needs new shoes",
+            "body": "PLACEHOLDER: A younger sibling needs shoes for £12. Look at your list again.",
+            "pence": 1200
+          }
+        }
+      },
+      "cards": [
+        {
+          "id": "coat",
+          "name": "PLACEHOLDER: a warm coat",
+          "pence": 1800,
+          "talk": "PLACEHOLDER: Is this something you need to stay warm?"
+        },
+        {
+          "id": "lunch",
+          "name": "PLACEHOLDER: today’s lunch",
+          "pence": 350,
+          "talk": "PLACEHOLDER: Food for today is often a need."
+        },
+        {
+          "id": "toy",
+          "name": "PLACEHOLDER: a small toy",
+          "pence": 400,
+          "talk": "PLACEHOLDER: Is this a want, or could it wait?"
+        },
+        {
+          "id": "water",
+          "name": "PLACEHOLDER: drinking water",
+          "pence": 0,
+          "talk": "PLACEHOLDER: Some needs do not have a price in this game."
+        },
+        {
+          "id": "sticker",
+          "name": "PLACEHOLDER: a sticker pack",
+          "pence": 150,
+          "talk": "PLACEHOLDER: Would you still want this tomorrow?"
+        },
+        {
+          "id": "bus",
+          "name": "PLACEHOLDER: a bus fare home",
+          "pence": 200,
+          "talk": "PLACEHOLDER: Do you need this to get home safely?"
+        },
+        {
+          "id": "game-topup",
+          "name": "PLACEHOLDER: a games top-up",
+          "pence": 500,
+          "talk": "PLACEHOLDER: This one might be a want. You could wait a day."
+        },
+        {
+          "id": "cinema",
+          "name": "PLACEHOLDER: a cinema trip",
+          "pence": 700,
+          "talk": "PLACEHOLDER: Fun can wait if the budget is tight."
+        },
+        {
+          "id": "fruit",
+          "name": "PLACEHOLDER: a bag of fruit",
+          "pence": 250,
+          "talk": "PLACEHOLDER: Food like this can be a need."
+        },
+        {
+          "id": "poster",
+          "name": "PLACEHOLDER: a bedroom poster",
+          "pence": 300,
+          "talk": "PLACEHOLDER: Is this a want?"
+        },
+        {
+          "id": "sibling-shoes",
+          "name": "PLACEHOLDER: shoes for a sibling",
+          "pence": 1200,
+          "talk": "PLACEHOLDER: Other people in a family have needs too."
+        }
+      ]
+    }
+  },
+  "parent": {
+    "title": "Pocket Town for grown-ups",
+    "intro": "PLACEHOLDER: This page is for parents and teachers. Pocket will write the talk-about-it prompts and table-top follow-ups. Printable sheets are planned for a later phase.",
+    "games": {
+      "till": {
+        "title": "Shopkeeper's Till",
+        "talk": [
+          "PLACEHOLDER: How did you know you had the right change?",
+          "PLACEHOLDER: Can you make the same amount with different coins?"
+        ],
+        "tryAtHome": "PLACEHOLDER: Use real coins at the table and play shop with a made-up price list."
+      },
+      "save": {
+        "title": "Save-Up Race",
+        "talk": [
+          "PLACEHOLDER: What made it easier to keep going?",
+          "PLACEHOLDER: What would you do if a surprise came along?"
+        ],
+        "tryAtHome": "PLACEHOLDER: Pick a small real goal and mark each week on paper."
+      },
+      "need": {
+        "title": "Need, Want or Wait?",
+        "talk": [
+          "PLACEHOLDER: Which card was hardest to sort?",
+          "PLACEHOLDER: What might wait until tomorrow?"
+        ],
+        "tryAtHome": "PLACEHOLDER: Sort a short list of real choices together, with no score."
+      }
+    },
+    "curriculum": "PLACEHOLDER: A short curriculum table will be added when Pocket’s notes are ready. It will point to national curriculum maths and the Young Money themes.",
+    "screenNote": "PLACEHOLDER: The games have no timer and no streak, on purpose. You can pause at any time. Progress stays on this device."
+  },
+  "privacy": {
+    "heading": "Pocket Town (Kids Corner)",
+    "body": "PLACEHOLDER: Pocket Town can save a chosen animal, badges and game progress in your browser on this device only. It does not ask for a name or any other words you type, and nothing is sent to us. You can clear it with the Reset button in Pocket Town, or by deleting this site’s data in your browser settings. If you never pick an animal or play, nothing is stored."
+  },
+  "galleryLink": {
+    "href": "../#meet-the-kids",
+    "label": "Kids' Gallery",
+    "blurb": "PLACEHOLDER: The Sharma kids’ drawings and stories live on the Kids Corner pages, not on this map."
+  }
+}
