@@ -1,0 +1,2078 @@
+{
+  "v": 1,
+  "placeholder": false,
+  "copy": {
+    "townName": "Pocket Town",
+    "welcome": "Hello! I'm Pocket, your guide around Pocket Town. Tap any place on the map to look around. You can try everything — nothing is locked.",
+    "mapHint": "Tap a place to go there. Drawings by Saachi, Vedaant and Arjun are on a separate page, from the link beside the map.",
+    "comingSoon": "Coming soon",
+    "resetLabel": "Reset progress on this device",
+    "resetConfirm": "This clears your badges and game progress on this tablet or phone. It cannot be undone. Nothing is stored anywhere else.",
+    "resetDone": "Progress on this device has been cleared.",
+    "askGrownUp": "If you're not sure, talk it over with a grown-up.",
+    "whichChange": "Which choice would you change?",
+    "grownUps": "For grown-ups",
+    "badgesTitle": "Badge shelf",
+    "badgesIntro": "Badges are little rewards for trying. They stay on this device.",
+    "avatarTitle": "Pick a character",
+    "avatarIntro": "Choose an animal or object. We do not ask for your name.",
+    "addProfile": "Add a character",
+    "switchProfile": "Switch character",
+    "levelPicker": "Choose a level. You can try any of them.",
+    "levels": {
+      "1": "7–8",
+      "2": "9–10",
+      "3": "11+"
+    },
+    "backToMap": "Back to the map",
+    "madeUpPrices": "Prices in the games are made up, and the shops are not real.",
+    "practiceNote": "These games are for practice and good questions. They do not use real money.",
+    "galleryLink": "See the kids' drawings"
+  },
+  "hints": {
+    "map": "Tap any place on the map. Every open place is ready to try.",
+    "avatar": "Pick a character to get started. We only remember it on this device.",
+    "badges": "This is your badge shelf. Badges stay on this tablet or phone.",
+    "till": "Welcome to the Corner Shop. Here you can run the till: pay with coins, or give the right change.",
+    "save": "This is a Save-Up Race. Pick a goal, save each week, and decide what to do when a surprise comes along.",
+    "need": "Let's sort some cards into Need, Want, or Wait a day.",
+    "gallery": "Want to see real drawings by Saachi, Vedaant and Arjun? You can visit their gallery any time.",
+    "soon": "This part of town is not ready yet. Try the Corner Shop or Piggy Hill for now, and come back soon!"
+  },
+  "avatars": [
+    {
+      "id": "fox",
+      "label": "Fox"
+    },
+    {
+      "id": "owl",
+      "label": "Owl"
+    },
+    {
+      "id": "hedgehog",
+      "label": "Hedgehog"
+    },
+    {
+      "id": "robin",
+      "label": "Robin"
+    },
+    {
+      "id": "otter",
+      "label": "Otter"
+    },
+    {
+      "id": "badger",
+      "label": "Badger"
+    },
+    {
+      "id": "squirrel",
+      "label": "Squirrel"
+    },
+    {
+      "id": "frog",
+      "label": "Frog"
+    },
+    {
+      "id": "tortoise",
+      "label": "Tortoise"
+    },
+    {
+      "id": "ladybird",
+      "label": "Ladybird"
+    },
+    {
+      "id": "acorn",
+      "label": "Acorn"
+    },
+    {
+      "id": "kite",
+      "label": "Kite"
+    },
+    {
+      "id": "lantern",
+      "label": "Lantern"
+    },
+    {
+      "id": "compass",
+      "label": "Compass"
+    }
+  ],
+  "badges": [
+    {
+      "id": "town-starter",
+      "name": "Town Starter",
+      "how": "Pick a character and open the map.",
+      "countKey": "visits",
+      "need": 1
+    },
+    {
+      "id": "change-maker",
+      "name": "Change Maker",
+      "how": "Give the right change 10 times in Shopkeeper's Till.",
+      "countKey": "changeCorrect",
+      "need": 10
+    },
+    {
+      "id": "exact-payer",
+      "name": "Exact Payer",
+      "how": "Pay the exact amount 10 times in Shopkeeper's Till.",
+      "countKey": "payCorrect",
+      "need": 10
+    },
+    {
+      "id": "money-whizz",
+      "name": "Money Whizz",
+      "how": "Make an amount with the fewest coins and notes.",
+      "countKey": "fewestCorrect",
+      "need": 1
+    },
+    {
+      "id": "goal-getter",
+      "name": "Goal Getter",
+      "how": "Reach a saving goal in Save-Up Race.",
+      "countKey": "goalsReached",
+      "need": 1
+    },
+    {
+      "id": "patient-saver",
+      "name": "Patient Saver",
+      "how": "Choose to keep saving on 5 surprise cards.",
+      "countKey": "keptSaving",
+      "need": 5
+    },
+    {
+      "id": "plan-spotter",
+      "name": "Plan Spotter",
+      "how": "Compare two saving plans and pick a path.",
+      "countKey": "plansCompared",
+      "need": 1
+    },
+    {
+      "id": "thoughtful-chooser",
+      "name": "Thoughtful Chooser",
+      "how": "Finish a set of Need, Want or Wait? cards.",
+      "countKey": "needFinished",
+      "need": 1
+    },
+    {
+      "id": "careful-planner",
+      "name": "Careful Planner",
+      "how": "Finish a budget set without going over.",
+      "countKey": "needUnderBudget",
+      "need": 1
+    },
+    {
+      "id": "kind-eyes",
+      "name": "Kind Eyes",
+      "how": "In a family budget, cover someone else's need.",
+      "countKey": "coveredOthersNeed",
+      "need": 1
+    },
+    {
+      "id": "corner-shop-star",
+      "name": "Corner Shop Star",
+      "how": "Finish a Shopkeeper's Till level.",
+      "countKey": "tillLevelsDone",
+      "need": 1
+    },
+    {
+      "id": "piggy-hill-star",
+      "name": "Piggy Hill Star",
+      "how": "Play both games on Piggy Hill.",
+      "countKey": "piggyHillGamesPlayed",
+      "need": 2
+    }
+  ],
+  "zones": [
+    {
+      "id": "corner-shop",
+      "name": "Corner Shop",
+      "games": [
+        "till"
+      ],
+      "blurb": "Welcome to the Corner Shop. Here you can run the till: pay with coins, or give the right change."
+    },
+    {
+      "id": "piggy-hill",
+      "name": "Piggy Hill",
+      "games": [
+        "save",
+        "need"
+      ],
+      "blurb": "This is Piggy Hill, where we practise saving and choosing. Try a Save-Up Race, or sort Need, Want or Wait?"
+    },
+    {
+      "id": "market-square",
+      "name": "Market Square",
+      "games": [],
+      "blurb": "Market Square will open later, with a stall to run and a party to plan. Come back soon!"
+    },
+    {
+      "id": "detective-lane",
+      "name": "Detective Lane",
+      "games": [],
+      "blurb": "Detective Lane will open later. You'll spot tricks and solve coin mysteries. See you then!"
+    },
+    {
+      "id": "number-lab",
+      "name": "Number Lab",
+      "games": [],
+      "blurb": "The Number Lab will open later, with quick coin maths to try. Pop back soon!"
+    }
+  ],
+  "galleryLink": {
+    "href": "../#meet-the-kids",
+    "label": "See the kids' drawings",
+    "blurb": "Visit Saachi, Vedaant and Arjun's drawings, stories and colouring sheets."
+  },
+  "games": {
+    "till": {
+      "id": "till",
+      "title": "Shopkeeper's Till",
+      "zone": "corner-shop",
+      "intro": "A customer is waiting. Tap coins and notes to pay the exact amount, or to give the right change. You can tap again to take a coin back.",
+      "check": "Check",
+      "next": "Next",
+      "clear": "Clear",
+      "youPaid": "You counted",
+      "feedbackRight": "Well done! That's the exact amount.",
+      "feedbackWrong": "Not quite! You counted {counted}, but the amount is {target}. Have another go.",
+      "feedbackFewestYes": "Well done! You made the amount with the fewest coins and notes.",
+      "feedbackFewestNo": "You've made the right amount, but it can be done with fewer coins and notes. Have another go!",
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "Amounts up to £2, with pence or whole pounds. One item at a time.",
+          "rounds": [
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a bun",
+                  "pence": 15
+                }
+              ],
+              "hint": "A 10p and a 5p make 15p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "an apple",
+                  "pence": 20
+                }
+              ],
+              "hint": "A 20p coin is exactly 20p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a pencil",
+                  "pence": 25
+                }
+              ],
+              "hint": "Try a 20p and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a sticker",
+                  "pence": 12
+                }
+              ],
+              "hint": "A 10p and a 2p make 12p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a balloon",
+                  "pence": 35
+                }
+              ],
+              "hint": "Try a 20p, a 10p and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a rubber",
+                  "pence": 40
+                }
+              ],
+              "hint": "Two 20p coins make 40p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a postcard",
+                  "pence": 50
+                }
+              ],
+              "hint": "A 50p coin is exactly 50p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a comic",
+                  "pence": 80
+                }
+              ],
+              "hint": "Try a 50p and a 20p and a 10p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a bread roll",
+                  "pence": 100
+                }
+              ],
+              "hint": "A £1 coin is 100p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a plant pot",
+                  "pence": 200
+                }
+              ],
+              "hint": "A £2 coin is exactly £2."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a pear",
+                  "pence": 30
+                }
+              ],
+              "tendered": 50,
+              "hint": "The customer paid 50p. Count up from 30p to 50p."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a yo-yo",
+                  "pence": 70
+                }
+              ],
+              "tendered": 100,
+              "hint": "The customer paid £1, which is 100p. Take 70 from 100."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a badge",
+                  "pence": 40
+                }
+              ],
+              "tendered": 50,
+              "hint": "The customer paid 50p. How much more is that than 40p?"
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a juice",
+                  "pence": 85
+                }
+              ],
+              "tendered": 100,
+              "hint": "The customer paid £1. Count up from 85p to 100p."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a notebook",
+                  "pence": 100
+                }
+              ],
+              "tendered": 200,
+              "hint": "The customer paid £2 for a £1 notebook."
+            }
+          ]
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "Amounts up to £10, in pounds and pence. Give change from £5 or £10.",
+          "rounds": [
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a sandwich",
+                  "pence": 350
+                }
+              ],
+              "hint": "£3.50 is 350p. Try £2, £1 and 50p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a water bottle",
+                  "pence": 420
+                }
+              ],
+              "hint": "£4.20 is four pounds and 20p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a football",
+                  "pence": 675
+                }
+              ],
+              "hint": "£6.75 is £5, £1, 50p, 20p and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a torch",
+                  "pence": 240
+                }
+              ],
+              "hint": "£2.40 is a £2 coin and two 20p coins."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a scarf",
+                  "pence": 555
+                }
+              ],
+              "hint": "£5.55 is a £5 note, 50p and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a jigsaw",
+                  "pence": 840
+                }
+              ],
+              "hint": "£8.40 is a £5, a £2, a £1 and two 20p coins."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a lunch box",
+                  "pence": 715
+                }
+              ],
+              "hint": "£7.15 is a £5, a £2, 10p and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a pair of socks",
+                  "pence": 305
+                }
+              ],
+              "hint": "£3.05 is a £2, a £1 and a 5p."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a book",
+                  "pence": 320
+                }
+              ],
+              "tendered": 500,
+              "hint": "The customer paid £5. Take £3.20 off £5."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a hairbrush",
+                  "pence": 450
+                }
+              ],
+              "tendered": 500,
+              "hint": "The customer paid £5 for something that costs £4.50."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a board game",
+                  "pence": 700
+                }
+              ],
+              "tendered": 1000,
+              "hint": "The customer paid £10 for a £7 game."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a lamp",
+                  "pence": 825
+                }
+              ],
+              "tendered": 1000,
+              "hint": "The customer paid £10. Take £8.25 off £10."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a mug",
+                  "pence": 175
+                }
+              ],
+              "tendered": 500,
+              "hint": "The customer paid £5 for a £1.75 mug."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a skipping rope",
+                  "pence": 640
+                }
+              ],
+              "tendered": 1000,
+              "hint": "The customer paid £10. Take £6.40 off £10."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a T-shirt",
+                  "pence": 285
+                }
+              ],
+              "tendered": 500,
+              "hint": "The customer paid £5 for a £2.85 T-shirt."
+            }
+          ]
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "Baskets with three items, and a fewest-coins challenge.",
+          "rounds": [
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a pencil",
+                  "pence": 45
+                },
+                {
+                  "name": "a rubber",
+                  "pence": 30
+                },
+                {
+                  "name": "a notebook",
+                  "pence": 125
+                }
+              ],
+              "hint": "45p plus 30p plus £1.25 is £2.00."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a juice",
+                  "pence": 80
+                },
+                {
+                  "name": "a sandwich",
+                  "pence": 250
+                },
+                {
+                  "name": "an apple",
+                  "pence": 45
+                }
+              ],
+              "hint": "80p plus £2.50 plus 45p is £3.75."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a pair of socks",
+                  "pence": 300
+                },
+                {
+                  "name": "a hat",
+                  "pence": 450
+                },
+                {
+                  "name": "a badge",
+                  "pence": 75
+                }
+              ],
+              "hint": "£3 plus £4.50 plus 75p is £8.25."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a loaf",
+                  "pence": 120
+                },
+                {
+                  "name": "some cheese",
+                  "pence": 215
+                },
+                {
+                  "name": "some tomatoes",
+                  "pence": 80
+                }
+              ],
+              "hint": "£1.20 plus £2.15 plus 80p is £4.15."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a bar of soap",
+                  "pence": 65
+                },
+                {
+                  "name": "a toothbrush",
+                  "pence": 150
+                },
+                {
+                  "name": "toothpaste",
+                  "pence": 130
+                }
+              ],
+              "hint": "65p plus £1.50 plus £1.30 is £3.45."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "some grapes",
+                  "pence": 180
+                },
+                {
+                  "name": "a yoghurt",
+                  "pence": 90
+                },
+                {
+                  "name": "a cereal bar",
+                  "pence": 55
+                }
+              ],
+              "hint": "£1.80 plus 90p plus 55p is £3.25."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "wrapping paper",
+                  "pence": 220
+                },
+                {
+                  "name": "tape",
+                  "pence": 90
+                },
+                {
+                  "name": "ribbon",
+                  "pence": 115
+                }
+              ],
+              "hint": "£2.20 plus 90p plus £1.15 is £4.25."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a magazine",
+                  "pence": 250
+                },
+                {
+                  "name": "a pen",
+                  "pence": 75
+                },
+                {
+                  "name": "some sweets",
+                  "pence": 40
+                }
+              ],
+              "tendered": 500,
+              "hint": "The basket is £3.65. The customer paid £5."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "a cake",
+                  "pence": 320
+                },
+                {
+                  "name": "a tea",
+                  "pence": 180
+                },
+                {
+                  "name": "a napkin",
+                  "pence": 15
+                }
+              ],
+              "tendered": 1000,
+              "hint": "The basket is £5.15. The customer paid £10."
+            },
+            {
+              "mode": "change",
+              "items": [
+                {
+                  "name": "gloves",
+                  "pence": 450
+                },
+                {
+                  "name": "a bobble hat",
+                  "pence": 325
+                },
+                {
+                  "name": "a clip",
+                  "pence": 80
+                }
+              ],
+              "tendered": 1000,
+              "hint": "The basket is £8.55. The customer paid £10."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a desk tidy",
+                  "pence": 345
+                }
+              ],
+              "fewest": true,
+              "hint": "Try a £2, a £1, two 20p coins and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a pack of cards",
+                  "pence": 163
+                }
+              ],
+              "fewest": true,
+              "hint": "Try a £1, a 50p, a 10p, a 2p and a 1p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a torch",
+                  "pence": 605
+                }
+              ],
+              "fewest": true,
+              "hint": "Try a £5 note, a £1 coin and a 5p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a kite",
+                  "pence": 920
+                }
+              ],
+              "fewest": true,
+              "hint": "Try a £5, two £2 coins and a 20p."
+            },
+            {
+              "mode": "pay",
+              "items": [
+                {
+                  "name": "a notepad",
+                  "pence": 217
+                }
+              ],
+              "fewest": true,
+              "hint": "Try a £2, a 10p, a 5p and a 2p."
+            }
+          ]
+        }
+      }
+    },
+    "save": {
+      "id": "save",
+      "title": "Save-Up Race",
+      "zone": "piggy-hill",
+      "intro": "Pick something to save for. Each week you add your pocket money. Surprises will pop up — you choose whether they speed you up or slow you down.",
+      "playWeek": "Play week",
+      "youReached": "You did it! You reached your goal.",
+      "weeksLabel": "Week",
+      "savedLabel": "In the pot",
+      "leftLabel": "Still to go",
+      "spendOrKeep": "What do you want to do?",
+      "keep": "Keep saving",
+      "spend": "Spend it",
+      "interestNote": "One plan gets a small made-up bonus. It is not a real interest rate, not a real bank, and not advice.",
+      "goals": [
+        {
+          "id": "storybook",
+          "name": "a storybook",
+          "pence": 600
+        },
+        {
+          "id": "football",
+          "name": "a football",
+          "pence": 1000
+        },
+        {
+          "id": "colouring-set",
+          "name": "a colouring set",
+          "pence": 800
+        },
+        {
+          "id": "skipping-rope",
+          "name": "a skipping rope",
+          "pence": 500
+        },
+        {
+          "id": "puzzle",
+          "name": "a puzzle",
+          "pence": 1200
+        },
+        {
+          "id": "water-bottle",
+          "name": "a water bottle",
+          "pence": 700
+        },
+        {
+          "id": "kite",
+          "name": "a kite",
+          "pence": 400
+        },
+        {
+          "id": "board-game",
+          "name": "a board game",
+          "pence": 1600
+        },
+        {
+          "id": "felt-tips",
+          "name": "a pack of felt tips",
+          "pence": 900
+        },
+        {
+          "id": "torch",
+          "name": "a torch",
+          "pence": 1400
+        },
+        {
+          "id": "plant-pot",
+          "name": "a plant pot",
+          "pence": 300
+        },
+        {
+          "id": "yo-yo",
+          "name": "a yo-yo",
+          "pence": 800
+        },
+        {
+          "id": "skateboard",
+          "name": "a skateboard",
+          "pence": 2400
+        },
+        {
+          "id": "tennis-racket",
+          "name": "a tennis racket",
+          "pence": 3000
+        },
+        {
+          "id": "hat-and-gloves",
+          "name": "a winter hat and gloves",
+          "pence": 1800
+        },
+        {
+          "id": "desk-lamp",
+          "name": "a desk lamp",
+          "pence": 1500
+        },
+        {
+          "id": "backpack",
+          "name": "a backpack",
+          "pence": 2200
+        },
+        {
+          "id": "goggles",
+          "name": "swimming goggles",
+          "pence": 1200
+        },
+        {
+          "id": "craft-kit",
+          "name": "a craft kit",
+          "pence": 1600
+        },
+        {
+          "id": "football-kit",
+          "name": "a football kit",
+          "pence": 2800
+        },
+        {
+          "id": "book-series",
+          "name": "a set of three books",
+          "pence": 2100
+        },
+        {
+          "id": "toy-telescope",
+          "name": "a toy telescope",
+          "pence": 3200
+        },
+        {
+          "id": "toy-camera",
+          "name": "a toy camera",
+          "pence": 2500
+        },
+        {
+          "id": "sleeping-bag",
+          "name": "a sleeping bag",
+          "pence": 2600
+        },
+        {
+          "id": "bike",
+          "name": "a bike",
+          "pence": 4000
+        },
+        {
+          "id": "tent",
+          "name": "a tent",
+          "pence": 3600
+        },
+        {
+          "id": "keyboard",
+          "name": "a keyboard",
+          "pence": 4800
+        },
+        {
+          "id": "scooter",
+          "name": "a scooter",
+          "pence": 3000
+        },
+        {
+          "id": "trainers",
+          "name": "a pair of trainers",
+          "pence": 4500
+        },
+        {
+          "id": "desk",
+          "name": "a desk",
+          "pence": 3200
+        },
+        {
+          "id": "trip-share",
+          "name": "your share of an overnight trip",
+          "pence": 2800
+        },
+        {
+          "id": "watch",
+          "name": "a simple watch",
+          "pence": 2400
+        },
+        {
+          "id": "sports-shoes",
+          "name": "sports day shoes",
+          "pence": 2000
+        },
+        {
+          "id": "headphones",
+          "name": "a pair of headphones",
+          "pence": 2500
+        },
+        {
+          "id": "picnic-share",
+          "name": "your share of a family picnic set",
+          "pence": 1600
+        },
+        {
+          "id": "board-game-plus",
+          "name": "a bigger board game",
+          "pence": 1800
+        }
+      ],
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "Save £1 or £2 each week for a goal up to £20. The pot fills with counters.",
+          "weeklyOptions": [
+            100,
+            200
+          ],
+          "maxGoalPence": 2000,
+          "chart": "counters",
+          "goalIds": [
+            "storybook",
+            "football",
+            "colouring-set",
+            "skipping-rope",
+            "puzzle",
+            "water-bottle",
+            "kite",
+            "board-game",
+            "felt-tips",
+            "torch",
+            "plant-pot",
+            "yo-yo"
+          ],
+          "events": [
+            {
+              "afterWeek": 2,
+              "id": "stickers",
+              "title": "Stickers in the shop",
+              "body": "A pack of stickers costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "Nice one. Your pot stays on track.",
+              "feedbackSpend": "That's OK! You'll just need a little longer to reach your goal."
+            },
+            {
+              "afterWeek": 2,
+              "id": "ice-cream",
+              "title": "An ice cream van",
+              "body": "An ice cream costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You kept going. Your pot is still on track.",
+              "feedbackSpend": "Enjoy the ice cream. Your goal will take a little longer, and that's OK."
+            },
+            {
+              "afterWeek": 1,
+              "id": "gran-gift",
+              "title": "A gift from Gran",
+              "body": "Gran gives you 50p. What do you do?",
+              "pence": 50,
+              "kind": "gift",
+              "feedbackKeep": "Lovely. 50p more in the pot. That will get you there a little sooner.",
+              "feedbackSpend": "A small treat is fine. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it on sweets"
+            },
+            {
+              "afterWeek": 3,
+              "id": "magazine",
+              "title": "A magazine",
+              "body": "A magazine costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You waited. Your pot is still on track.",
+              "feedbackSpend": "That's OK. You'll need a little longer to reach your goal."
+            },
+            {
+              "afterWeek": 2,
+              "id": "cinema-snack",
+              "title": "A cinema snack",
+              "body": "A small snack costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You kept the £1 in the pot. Well done for waiting.",
+              "feedbackSpend": "A treat at the cinema is fine. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 4,
+              "id": "biscuits",
+              "title": "Homemade biscuits",
+              "body": "A friend is selling homemade biscuits for 20p. What do you do?",
+              "pence": 20,
+              "kind": "spend",
+              "feedbackKeep": "You kept going. Every little bit in the pot helps.",
+              "feedbackSpend": "What a kind buy. 20p less in the pot, so it may take a touch longer."
+            },
+            {
+              "afterWeek": 1,
+              "id": "keyring",
+              "title": "A keyring",
+              "body": "A keyring costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You left the 50p in the pot. Nice one.",
+              "feedbackSpend": "That's OK. You'll need a little longer to reach your goal."
+            },
+            {
+              "afterWeek": 3,
+              "id": "auntie-birthday",
+              "title": "Birthday money",
+              "body": "Auntie gives you £4 for your birthday. What do you do?",
+              "pence": 400,
+              "kind": "gift",
+              "feedbackKeep": "What a boost! £4 more in the pot will get you there sooner.",
+              "feedbackSpend": "Birthday money is yours to choose with. The pot stays as it was, and you can keep saving next week.",
+              "keepLabel": "Put it all in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 5,
+              "id": "pack-of-cards",
+              "title": "A pack of cards",
+              "body": "A pack of cards costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You kept saving. Your pot is still on track.",
+              "feedbackSpend": "That's OK. You'll need a little longer to reach your goal."
+            },
+            {
+              "afterWeek": 3,
+              "id": "bouncy-ball",
+              "title": "A bouncy ball",
+              "body": "A bouncy ball costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You waited. That £1 stays in the pot.",
+              "feedbackSpend": "Bounce away! Your goal will take a little longer, and that's OK."
+            },
+            {
+              "afterWeek": 1,
+              "id": "tiny-sticker",
+              "title": "A tiny sticker",
+              "body": "A tiny sticker costs 20p. What do you do?",
+              "pence": 20,
+              "kind": "spend",
+              "feedbackKeep": "You kept the 20p in the pot. Well done.",
+              "feedbackSpend": "A tiny treat is fine. The pot is a little smaller, so it may take a touch longer."
+            },
+            {
+              "afterWeek": 4,
+              "id": "chore",
+              "title": "A job at home",
+              "body": "You help at home and are given £1. What do you do?",
+              "pence": 100,
+              "kind": "gift",
+              "feedbackKeep": "£1 more in the pot. That will get you there a little sooner.",
+              "feedbackSpend": "That's your choice. The pot stays as it was, and you can save again next week.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            }
+          ]
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "Choose how much to save each week. Surprise cards will ask you to spend or keep going. A line shows your pot grow.",
+          "weeklyOptions": [
+            200,
+            300,
+            400,
+            500
+          ],
+          "chart": "line",
+          "goalIds": [
+            "skateboard",
+            "tennis-racket",
+            "hat-and-gloves",
+            "desk-lamp",
+            "backpack",
+            "goggles",
+            "craft-kit",
+            "football-kit",
+            "book-series",
+            "toy-telescope",
+            "toy-camera",
+            "sleeping-bag"
+          ],
+          "events": [
+            {
+              "afterWeek": 3,
+              "id": "comic",
+              "title": "A comic",
+              "body": "A comic costs £2. What do you do?",
+              "pence": 200,
+              "kind": "spend",
+              "feedbackKeep": "You kept going. £2 left in the pot is a big help.",
+              "feedbackSpend": "A comic is a fun want. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 2,
+              "id": "birthday-l2",
+              "title": "Birthday money",
+              "body": "You are given £5 for your birthday. What do you do?",
+              "pence": 500,
+              "kind": "gift",
+              "feedbackKeep": "£5 more in the pot. You will reach your goal sooner.",
+              "feedbackSpend": "Birthday money is yours to choose with. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 2,
+              "id": "bake-sale",
+              "title": "A bake sale",
+              "body": "A bun at a bake sale costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You kept saving. Your pot is still on track.",
+              "feedbackSpend": "A bun for a good cause is kind. You'll need a little longer for your goal."
+            },
+            {
+              "afterWeek": 4,
+              "id": "cinema-treat",
+              "title": "A film night treat",
+              "body": "You can take £1 for a treat at the cinema. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You left the £1 in the pot. Nice waiting.",
+              "feedbackSpend": "A treat is fine. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 3,
+              "id": "sports-snack",
+              "title": "A sports club snack",
+              "body": "A snack after sports costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You kept the £1 in the pot.",
+              "feedbackSpend": "That's OK. You'll need a little longer to reach your goal."
+            },
+            {
+              "afterWeek": 2,
+              "id": "chore-l2",
+              "title": "A job at home",
+              "body": "You finish a chore and are given £1. What do you do?",
+              "pence": 100,
+              "kind": "gift",
+              "feedbackKeep": "£1 more in the pot. That speeds things up a little.",
+              "feedbackSpend": "That's your choice. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 2,
+              "id": "sticker-offer",
+              "title": "A sticker offer",
+              "body": "There is an offer on stickers. A pack costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You waited. Offers can wait if you have a goal on the go.",
+              "feedbackSpend": "That's OK. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 5,
+              "id": "friend-gift",
+              "title": "A friend's birthday",
+              "body": "You would like to buy a small gift for a friend. It costs £3. What do you do?",
+              "pence": 300,
+              "kind": "need",
+              "feedbackKeep": "A homemade card is a kind idea, and your pot stays on track.",
+              "feedbackSpend": "A gift for a friend is a kind choice. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Wait and make a card instead",
+              "spendLabel": "Buy the gift (£3)"
+            },
+            {
+              "afterWeek": 3,
+              "id": "extra-pocket",
+              "title": "Extra pocket money",
+              "body": "You are given an extra £2 this week. What do you do?",
+              "pence": 200,
+              "kind": "gift",
+              "feedbackKeep": "£2 more in the pot. You will get there sooner.",
+              "feedbackSpend": "That's your choice. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 2,
+              "id": "pencil-case",
+              "title": "A pencil case for school",
+              "body": "Your pencil case has broken. A simple new one costs £2. What do you do?",
+              "pence": 200,
+              "kind": "need",
+              "feedbackKeep": "Talking to a grown-up first is wise. Your pot stays as it is for now.",
+              "feedbackSpend": "Good thinking. A pencil case for school comes first. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Ask a grown-up and wait",
+              "spendLabel": "Buy the pencil case (£2)"
+            },
+            {
+              "afterWeek": 6,
+              "id": "holiday-sweets",
+              "title": "Sweets on a day out",
+              "body": "A small bag of sweets costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You kept going. Your pot is still on track.",
+              "feedbackSpend": "A small treat on a day out is fine. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 4,
+              "id": "club-biscuit",
+              "title": "A biscuit at the club",
+              "body": "A biscuit at the club costs 50p. What do you do?",
+              "pence": 50,
+              "kind": "spend",
+              "feedbackKeep": "You waited. Every 50p in the pot still counts.",
+              "feedbackSpend": "That's OK. You'll need a little longer to reach your goal."
+            }
+          ]
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "Compare two plans. One may get a small made-up bonus. It is not a real interest rate.",
+          "weeklyOptions": [
+            200,
+            400
+          ],
+          "chart": "compare",
+          "pretendRate": 0.02,
+          "pretendEveryWeeks": 4,
+          "goalIds": [
+            "bike",
+            "tent",
+            "keyboard",
+            "scooter",
+            "trainers",
+            "desk",
+            "trip-share",
+            "watch",
+            "sports-shoes",
+            "headphones",
+            "picnic-share",
+            "board-game-plus"
+          ],
+          "events": [
+            {
+              "afterWeek": 5,
+              "id": "puncture-kit",
+              "title": "A puncture",
+              "body": "The bike you use has a flat tyre. A repair kit costs £3. What do you do?",
+              "pence": 300,
+              "kind": "need",
+              "feedbackKeep": "A grown-up can help you decide. Your pot stays as it is for now.",
+              "feedbackSpend": "A working bike is important. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Ask a grown-up first",
+              "spendLabel": "Buy the kit (£3)"
+            },
+            {
+              "afterWeek": 3,
+              "id": "birthday-l3",
+              "title": "Birthday money",
+              "body": "You are given £6 for your birthday. What do you do?",
+              "pence": 600,
+              "kind": "gift",
+              "feedbackKeep": "£6 more in the pot. That can change how many weeks you need.",
+              "feedbackSpend": "Birthday money is yours to choose with. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 2,
+              "id": "sweets-l3",
+              "title": "Sweets after school",
+              "body": "Sweets after school cost £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You waited. Your pot is still on track.",
+              "feedbackSpend": "A small treat is fine. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 4,
+              "id": "trainers-rise",
+              "title": "A price change",
+              "body": "The trainers you want now cost £5 more. A grown-up can help you think it through.",
+              "pence": 500,
+              "kind": "price-rise",
+              "feedbackKeep": "The goal is a bit higher now. Have a look at how many more weeks that might take.",
+              "feedbackSpend": "The goal is a bit higher now. Have a look at how many more weeks that might take."
+            },
+            {
+              "afterWeek": 4,
+              "id": "chore-l3",
+              "title": "A bigger job at home",
+              "body": "You help with a bigger job and are given £2. What do you do?",
+              "pence": 200,
+              "kind": "gift",
+              "feedbackKeep": "£2 more in the pot. That speeds things up a little.",
+              "feedbackSpend": "That's your choice. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 2,
+              "id": "gran-gift-buy",
+              "title": "A gift for Gran",
+              "body": "A grown-up asks if you can put £2 toward a small gift for Gran. What do you do?",
+              "pence": 200,
+              "kind": "need",
+              "feedbackKeep": "Helping in another way is still kind. Your pot stays on track.",
+              "feedbackSpend": "That's a kind choice. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Ask to help in another way",
+              "spendLabel": "Put £2 toward the gift"
+            },
+            {
+              "afterWeek": 3,
+              "id": "comic-l3",
+              "title": "A comic",
+              "body": "A comic costs £2. What do you do?",
+              "pence": 200,
+              "kind": "spend",
+              "feedbackKeep": "You kept the £2 in the pot.",
+              "feedbackSpend": "That's OK. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 5,
+              "id": "extra-two",
+              "title": "Extra £2",
+              "body": "You are given an extra £2 this week. What do you do?",
+              "pence": 200,
+              "kind": "gift",
+              "feedbackKeep": "£2 more in the pot. You will get there a little sooner.",
+              "feedbackSpend": "That's your choice. The pot stays as it was.",
+              "keepLabel": "Put it in the pot",
+              "spendLabel": "Spend it"
+            },
+            {
+              "afterWeek": 6,
+              "id": "club-day",
+              "title": "A club day snack",
+              "body": "A snack on club day costs £1. What do you do?",
+              "pence": 100,
+              "kind": "spend",
+              "feedbackKeep": "You waited. Your pot is still on track.",
+              "feedbackSpend": "A snack is fine. Your goal will take a little longer."
+            },
+            {
+              "afterWeek": 4,
+              "id": "book-fair",
+              "title": "The book fair",
+              "body": "A book at the fair costs £3. You could also borrow one from the library. What do you do?",
+              "pence": 300,
+              "kind": "spend",
+              "feedbackKeep": "The library is a smart wait. Your pot stays on track, and you still get a book.",
+              "feedbackSpend": "A book of your own is lovely. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Wait and borrow a book",
+              "spendLabel": "Buy the book (£3)"
+            },
+            {
+              "afterWeek": 3,
+              "id": "broken-bottle",
+              "title": "A cracked bottle",
+              "body": "Your water bottle has cracked. A simple new one costs £3. What do you do?",
+              "pence": 300,
+              "kind": "need",
+              "feedbackKeep": "A grown-up can help. Your pot stays as it is for now.",
+              "feedbackSpend": "A bottle for school is a need. Your goal will take a little longer, and that's OK.",
+              "keepLabel": "Ask a grown-up first",
+              "spendLabel": "Buy a new bottle (£3)"
+            },
+            {
+              "afterWeek": 3,
+              "id": "picnic-deadline",
+              "title": "A change of plan",
+              "body": "The family picnic has been moved. A grown-up says the money would be needed in 3 weeks. You may not be there yet — and that's OK. Talk it through together.",
+              "pence": 0,
+              "kind": "deadline",
+              "feedbackKeep": "If the date is sooner, you can save what you can and talk to a grown-up about the rest.",
+              "feedbackSpend": "If the date is sooner, you can save what you can and talk to a grown-up about the rest."
+            }
+          ]
+        }
+      }
+    },
+    "need": {
+      "id": "need",
+      "title": "Need, Want or Wait?",
+      "zone": "piggy-hill",
+      "intro": "Look at each card. Is it a need, a want, or something to wait a day on? Tap a jar to place it. There is no rush.",
+      "jars": [
+        {
+          "id": "need",
+          "label": "Need"
+        },
+        {
+          "id": "want",
+          "label": "Want"
+        },
+        {
+          "id": "wait",
+          "label": "Wait a day"
+        }
+      ],
+      "done": "Finish",
+      "feedbackRight": "Well done! {reason}",
+      "feedbackWrong": "Not quite, have another think. {hint} Try again.",
+      "feedbackTalk": "Here's one way to think about it: {reason} What do you think? You can talk it over with a grown-up.",
+      "feedbackFair": "That's a fair choice. {reason}",
+      "levels": {
+        "1": {
+          "label": "7–8",
+          "blurb": "Clear cards, no budget. We'll think it through together — this is a chat, not a test.",
+          "budgetPence": null,
+          "markAnswers": false,
+          "sessionSize": 6,
+          "cardIds": [
+            "coat-winter",
+            "stickers-l1",
+            "school-lunch",
+            "toy-robot",
+            "water",
+            "fancy-pencil-case",
+            "bed",
+            "game-topup",
+            "shoes-too-small",
+            "cinema-sweets",
+            "medicine",
+            "raincoat-wet",
+            "comic-wait",
+            "new-game-wait",
+            "shop-window-ball"
+          ]
+        },
+        "2": {
+          "label": "9–10",
+          "blurb": "You have a £15 budget this week. Some cards are not clear-cut.",
+          "budgetPence": 1500,
+          "markAnswers": true,
+          "sessionSize": 8,
+          "cardIds": [
+            "packed-lunch",
+            "magazine-l2",
+            "socks-holes",
+            "toy-car",
+            "school-swimming",
+            "stickers-l2",
+            "film-snack",
+            "new-coat-has-one",
+            "hair-bobbles",
+            "game-download",
+            "birthday-card",
+            "fruit-break",
+            "poster",
+            "bus-fare",
+            "sparkly-pencils"
+          ],
+          "surprise": {
+            "title": "A cracked water bottle",
+            "body": "Oh no! Your school water bottle has cracked. A simple new one costs £3. A water bottle for school is a need. If you already spent most of the £15, you may need to put a want back.",
+            "pence": 300
+          }
+        },
+        "3": {
+          "label": "11+",
+          "blurb": "The family has £30 left for extras this week, after everyday bills. Think about other people's needs. A surprise may change the plan.",
+          "budgetPence": 3000,
+          "markAnswers": true,
+          "sessionSize": 8,
+          "cardIds": [
+            "brother-shoes",
+            "your-game-l3",
+            "family-cinema",
+            "gran-flowers",
+            "kettle-broke",
+            "fancy-hoodie",
+            "school-trip",
+            "takeaway",
+            "fundraiser",
+            "leaky-goggles",
+            "extra-chocolates",
+            "bike-puncture",
+            "fairground",
+            "party-present",
+            "put-aside"
+          ],
+          "surprise": {
+            "title": "A repair at home",
+            "body": "A grown-up says the fridge needs a part that costs £12, and it may have to come from this pot. Talk about what to change.",
+            "pence": 1200
+          }
+        }
+      },
+      "cards": [
+        {
+          "id": "coat-winter",
+          "name": "a warm winter coat",
+          "pence": 2000,
+          "answer": "need",
+          "reason": "A coat keeps you warm when it's cold. That's something you need.",
+          "talk": "Would this still be a need in the middle of summer?",
+          "hint": "Think about staying warm in winter."
+        },
+        {
+          "id": "stickers-l1",
+          "name": "a pack of stickers",
+          "pence": 150,
+          "answer": "want",
+          "reason": "Stickers are fun, but you can do without them. That's a want.",
+          "talk": "Is there a time you might wait on stickers?",
+          "hint": "Would you be OK if you didn't get these today?"
+        },
+        {
+          "id": "school-lunch",
+          "name": "your school lunch",
+          "pence": 300,
+          "answer": "need",
+          "reason": "Food at school helps you get through the day. That's a need.",
+          "talk": "What else do you need at school besides lunch?",
+          "hint": "Think about what your body needs each day."
+        },
+        {
+          "id": "toy-robot",
+          "name": "a toy robot",
+          "pence": 800,
+          "answer": "want",
+          "reason": "A robot would be fun, but it is not something you have to have. That's a want.",
+          "talk": "How long do you think the excitement would last?",
+          "hint": "Is this something you must have, or something you'd like?"
+        },
+        {
+          "id": "water",
+          "name": "water to drink",
+          "pence": 0,
+          "answer": "need",
+          "reason": "Everyone needs water. That's a need.",
+          "talk": "Is juice the same as water, or is it more of a want?",
+          "hint": "Think about what every person must have to stay well."
+        },
+        {
+          "id": "fancy-pencil-case",
+          "name": "a shiny new pencil case (yours still works)",
+          "pence": 600,
+          "answer": "want",
+          "reason": "Your old one still works, so a new shiny one is a want.",
+          "talk": "When would a new pencil case become a need?",
+          "hint": "Does the one you have still do the job?"
+        },
+        {
+          "id": "bed",
+          "name": "a bed to sleep in",
+          "pence": 0,
+          "answer": "need",
+          "reason": "Sleep is something every child needs. A bed is a need.",
+          "talk": "What other things at home are needs?",
+          "hint": "Think about what you need at night."
+        },
+        {
+          "id": "game-topup",
+          "name": "extra lives in a game",
+          "pence": 200,
+          "answer": "want",
+          "reason": "Extra lives are fun, not something you need. That's a want.",
+          "talk": "How do you feel just after you spend on a game, and the next day?",
+          "hint": "Can you still play the game without buying extra lives?"
+        },
+        {
+          "id": "shoes-too-small",
+          "name": "shoes that fit (yours are too small)",
+          "pence": 1500,
+          "answer": "need",
+          "reason": "You need shoes that fit to walk and play. That's a need.",
+          "talk": "What if the shoes you like cost more than a simple pair that fits?",
+          "hint": "Can you walk comfortably in the shoes you have now?"
+        },
+        {
+          "id": "cinema-sweets",
+          "name": "sweets at the cinema",
+          "pence": 300,
+          "answer": "want",
+          "reason": "Sweets at the cinema are a treat, not a need. That's a want.",
+          "talk": "What's the difference between the film itself and the sweets?",
+          "hint": "Could you still enjoy the film without the sweets?"
+        },
+        {
+          "id": "medicine",
+          "name": "help from a grown-up when you are ill",
+          "pence": 0,
+          "answer": "need",
+          "reason": "When you are ill, the care a grown-up gets for you is a need. Always ask a grown-up.",
+          "talk": "Who should you always talk to when you feel unwell?",
+          "hint": "This is about staying well, with help from a grown-up."
+        },
+        {
+          "id": "raincoat-wet",
+          "name": "a raincoat on a wet school morning",
+          "pence": 1200,
+          "answer": "need",
+          "reason": "A raincoat on a wet morning keeps you dry for school. That's a need.",
+          "talk": "What if you already have a coat that keeps you dry?",
+          "hint": "Think about the weather and getting to school dry."
+        },
+        {
+          "id": "comic-wait",
+          "name": "a comic you just spotted in the shop",
+          "pence": 250,
+          "answer": "wait",
+          "reason": "It will still be there tomorrow. See if you still want it after a sleep.",
+          "talk": "If you still want it tomorrow, is it a need or a want?",
+          "hint": "Do you have to decide this very minute?"
+        },
+        {
+          "id": "new-game-wait",
+          "name": "a new game that just came out (you already have games to play)",
+          "pence": 2000,
+          "answer": "wait",
+          "reason": "You already have games to play. Wait a day and see if you still want this one.",
+          "talk": "What else could you play in the meantime?",
+          "hint": "Is there a rush, or can this wait until tomorrow?"
+        },
+        {
+          "id": "shop-window-ball",
+          "name": "a bouncy ball you saw in a shop window",
+          "pence": 200,
+          "answer": "wait",
+          "reason": "It will still be in the shop tomorrow. See how you feel then.",
+          "talk": "Have you ever wanted something less the next day?",
+          "hint": "Did you plan to buy this, or did you just spot it?"
+        },
+        {
+          "id": "packed-lunch",
+          "name": "food for your packed lunch",
+          "pence": 350,
+          "answer": "need",
+          "reason": "Lunch is food you need for the school day.",
+          "talk": "What would you pack if you had to keep the cost down?",
+          "hint": "This is food for school, not a treat on the side."
+        },
+        {
+          "id": "magazine-l2",
+          "name": "a magazine",
+          "pence": 300,
+          "answer": "want",
+          "reason": "A magazine is nice to have, but you can do without it. That's a want.",
+          "talk": "Would you feel the same about it next week?",
+          "hint": "Could you borrow one or wait for a library copy?"
+        },
+        {
+          "id": "socks-holes",
+          "name": "new socks (yours have holes)",
+          "pence": 200,
+          "answer": "need",
+          "reason": "Socks that are full of holes don't do the job. A simple new pair is a need.",
+          "talk": "Do they need to be fancy socks, or just socks that work?",
+          "hint": "Can the ones you have still be worn?"
+        },
+        {
+          "id": "toy-car",
+          "name": "a toy car",
+          "pence": 400,
+          "answer": "want",
+          "reason": "A toy car is fun, but it is not something you have to have. That's a want.",
+          "talk": "If your budget is tight this week, could this wait?",
+          "hint": "Is this a must-have, or a nice-to-have?"
+        },
+        {
+          "id": "school-swimming",
+          "name": "school swimming this term",
+          "pence": 400,
+          "answer": "need",
+          "reason": "School swimming is part of school. That's a need.",
+          "talk": "If the cost feels tight, who should you talk to?",
+          "hint": "This is a school activity, not a spare-time treat."
+        },
+        {
+          "id": "stickers-l2",
+          "name": "a pack of stickers",
+          "pence": 150,
+          "answer": "want",
+          "reason": "Stickers are a want. They're fun, but you can do without them.",
+          "talk": "Could they wait until you have a bit left over?",
+          "hint": "Would you still have a good week without them?"
+        },
+        {
+          "id": "film-snack",
+          "name": "a film-night snack",
+          "pence": 200,
+          "answer": "want",
+          "reason": "A snack for film night is a treat. That's a want. You could also wait and have one another day.",
+          "talk": "What snack could you make at home instead?",
+          "hint": "Can you still enjoy film night without buying this?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "new-coat-has-one",
+          "name": "a new coat (your old one still keeps you warm)",
+          "pence": 1200,
+          "answer": "want",
+          "reason": "You already have a coat that works, so a new one is a want. You could also wait.",
+          "talk": "This would use up most of this week's pot. What else might you need?",
+          "hint": "Does the coat you have still keep you warm?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "hair-bobbles",
+          "name": "hair bobbles (yours broke)",
+          "pence": 100,
+          "answer": "need",
+          "reason": "If yours broke and you need them for school, a simple pack is a need.",
+          "talk": "Do they need to be sparkly, or just ones that work?",
+          "hint": "Do you need these for school or sport?"
+        },
+        {
+          "id": "game-download",
+          "name": "a game to download",
+          "pence": 500,
+          "answer": "want",
+          "reason": "A new game download is a want. You could also wait a day and see if you still want it.",
+          "talk": "How long do game downloads usually keep your interest?",
+          "hint": "Can you play something you already have?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "birthday-card",
+          "name": "a birthday card for a friend",
+          "pence": 150,
+          "answer": "wait",
+          "reason": "It's a kind idea. A homemade card works too if money is tight. Pause and decide with a grown-up.",
+          "talk": "What would your friend like besides a shop card?",
+          "hint": "Is there a way to be kind that costs less?",
+          "alsoOk": [
+            "want"
+          ]
+        },
+        {
+          "id": "fruit-break",
+          "name": "fruit for break time",
+          "pence": 100,
+          "answer": "need",
+          "reason": "Fruit for break is food you need in the school day.",
+          "talk": "What fruit would you choose if you packed it at home?",
+          "hint": "This is a snack your body can use, not a treat on top."
+        },
+        {
+          "id": "poster",
+          "name": "a poster for your wall",
+          "pence": 300,
+          "answer": "want",
+          "reason": "A poster is a want. You could also wait and see if you still like it tomorrow.",
+          "talk": "If you still want it next week, you could save for it.",
+          "hint": "Will the wall be all right without it?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "bus-fare",
+          "name": "bus fare to school",
+          "pence": 250,
+          "answer": "need",
+          "reason": "If the bus is how you get to school, the fare is a need.",
+          "talk": "Who usually pays for the bus, and when should a child ask for help?",
+          "hint": "Think about how you get to school."
+        },
+        {
+          "id": "sparkly-pencils",
+          "name": "extra sparkly pencils (you already have pencils)",
+          "pence": 200,
+          "answer": "want",
+          "reason": "You already have pencils that write, so sparkly ones are a want.",
+          "talk": "When would new pencils be a need instead of a want?",
+          "hint": "Do the pencils you have still write?"
+        },
+        {
+          "id": "brother-shoes",
+          "name": "shoes for your little brother (his are too small)",
+          "pence": 1500,
+          "answer": "need",
+          "reason": "Shoes that fit are a need, even when they are for someone else in the family.",
+          "talk": "How do we decide when two people want something from the same pot?",
+          "hint": "Think about who in the family needs these, not only what you want.",
+          "othersNeed": true
+        },
+        {
+          "id": "your-game-l3",
+          "name": "a new game for you",
+          "pence": 2000,
+          "answer": "want",
+          "reason": "A new game is a want. In a shared pot, it may need to wait so a need can go first.",
+          "talk": "What would you do if a need for someone else used up this money?",
+          "hint": "Is this for you, and do you have to have it this week?"
+        },
+        {
+          "id": "family-cinema",
+          "name": "a family cinema trip",
+          "pence": 2400,
+          "answer": "want",
+          "reason": "A cinema trip is a lovely want, not a need. You could wait and pick a cheaper day out.",
+          "talk": "What would make a day out feel special without spending all of the pot?",
+          "hint": "Could the family have a film night at home instead?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "gran-flowers",
+          "name": "flowers for Gran's birthday",
+          "pence": 800,
+          "answer": "wait",
+          "reason": "It's a kind idea. A homemade card or something you bake can be just as lovely if the pot is tight. Talk it over.",
+          "talk": "What does Gran enjoy that isn't from a shop?",
+          "hint": "Is there a kind option that costs less, or can this wait for a chat?",
+          "alsoOk": [
+            "want"
+          ],
+          "othersNeed": true
+        },
+        {
+          "id": "kettle-broke",
+          "name": "a simple new kettle (the old one broke)",
+          "pence": 1200,
+          "answer": "need",
+          "reason": "A kettle the family uses every day is a need when the old one has broken.",
+          "talk": "Who should choose which kettle to buy?",
+          "hint": "Can the family make a hot drink without it?",
+          "othersNeed": true
+        },
+        {
+          "id": "fancy-hoodie",
+          "name": "a fancy hoodie (you already have a warm one)",
+          "pence": 2500,
+          "answer": "want",
+          "reason": "You already have a warm hoodie, so a fancy new one is a want. It would also use most of the pot.",
+          "talk": "If you still want it later, could you save for it on your own?",
+          "hint": "Does the one you have still keep you warm?"
+        },
+        {
+          "id": "school-trip",
+          "name": "a school trip",
+          "pence": 1800,
+          "answer": "need",
+          "reason": "A school trip is part of school, so it is usually a need. If the pot is tight, talk to a grown-up straight away.",
+          "talk": "Who should you tell if a school trip is hard to pay for?",
+          "hint": "This is school, not a spare-time treat. A grown-up should know if money is tight.",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "takeaway",
+          "name": "a takeaway night",
+          "pence": 1600,
+          "answer": "want",
+          "reason": "A takeaway is a treat, not a need. You could cook at home and wait for another night.",
+          "talk": "What would you cook together instead?",
+          "hint": "Could the family eat a meal at home this week?",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "fundraiser",
+          "name": "a small donation to a neighbour's fundraiser",
+          "pence": 200,
+          "answer": "wait",
+          "reason": "It's kind to want to help. Pause and talk to a grown-up about how much, if anything, to give.",
+          "talk": "What else could you give, such as time or a homemade cake?",
+          "hint": "Kindness matters, and a grown-up should help with this choice.",
+          "alsoOk": [
+            "want"
+          ]
+        },
+        {
+          "id": "leaky-goggles",
+          "name": "new swimming goggles (yours leak)",
+          "pence": 600,
+          "answer": "need",
+          "reason": "If you need them for swimming and the old ones leak, a simple new pair is a need.",
+          "talk": "Do they need to be a fancy pair, or just ones that don't leak?",
+          "hint": "Can you swim your lesson with the ones you have?"
+        },
+        {
+          "id": "extra-chocolates",
+          "name": "an extra box of chocolates for the cupboard",
+          "pence": 400,
+          "answer": "want",
+          "reason": "Extra chocolates are a want, not a need.",
+          "talk": "When is a treat a plan, and when is it just a grab?",
+          "hint": "Is there already something in the cupboard for a treat?"
+        },
+        {
+          "id": "bike-puncture",
+          "name": "a repair for a puncture on the family bike",
+          "pence": 700,
+          "answer": "need",
+          "reason": "If the family uses the bike, fixing a puncture is a need.",
+          "talk": "Who in the family needs this most?",
+          "hint": "Can anyone use the bike until it is fixed?",
+          "othersNeed": true
+        },
+        {
+          "id": "fairground",
+          "name": "a fairground trip",
+          "pence": 3000,
+          "answer": "want",
+          "reason": "A fairground trip is a big want. It would use the whole pot, so you might wait or choose a smaller treat.",
+          "talk": "What would you have to say no to, if this used all of the £30?",
+          "hint": "Look at how much of the family pot this would use.",
+          "alsoOk": [
+            "wait"
+          ]
+        },
+        {
+          "id": "party-present",
+          "name": "a shop present for a friend's party",
+          "pence": 800,
+          "answer": "wait",
+          "reason": "A present is kind, but a homemade gift or a smaller one can work if the pot is tight. Pause and talk it over.",
+          "talk": "What homemade gift would your friend enjoy?",
+          "hint": "Is there a kind option that leaves money for needs?",
+          "alsoOk": [
+            "want"
+          ]
+        },
+        {
+          "id": "put-aside",
+          "name": "put £5 aside for a day out next month",
+          "pence": 500,
+          "answer": "wait",
+          "reason": "Putting a little aside is a wait with a plan. It leaves the money for later, on purpose.",
+          "talk": "What day out would be worth waiting for?",
+          "hint": "This is not a buy today. It's a plan to wait."
+        }
+      ]
+    }
+  },
+  "parent": {
+    "title": "Pocket Town: a note for parents and teachers",
+    "intro": "Pocket Town is a small, playable map inside MoneyBySharma Kids Corner, for children aged 7 to 11. Pocket the piggy guides them around short UK money games. Prices are made up, there are no brands or ads, and nothing is locked. The games are for practice, confidence and good questions — not investing advice, and not a promise of lifelong habits. The Kids' Gallery is a separate page, reached from a “See the kids' drawings” link, not a place on the map. Printables are planned for a later phase.",
+    "games": {
+      "till": {
+        "title": "Shopkeeper's Till",
+        "talk": [
+          "How did you know you had the right amount?",
+          "Can you make the same amount with different coins?",
+          "If you were short, which coin would you add next?"
+        ],
+        "tryAtHome": "Use real UK coins at the table and play shop with a made-up price list. Let the child be the shopkeeper and give you change from a £5 note."
+      },
+      "save": {
+        "title": "Save-Up Race",
+        "talk": [
+          "What made it easier to keep going?",
+          "What would you do if a surprise came along?",
+          "Which plan would you pick, and why?"
+        ],
+        "tryAtHome": "Pick a small real goal and mark each week on paper or with counters. If a treat appears mid-way, talk together about spending now or waiting."
+      },
+      "need": {
+        "title": "Need, Want or Wait?",
+        "talk": [
+          "Which card was hardest to sort, and why?",
+          "What might wait until tomorrow?",
+          "If a surprise bill arrived, what would you change?"
+        ],
+        "tryAtHome": "Together, write a short list of real choices this week and sort them into need, want or wait, with no score. Ask, “What would we do if we could only keep three?”"
+      }
+    },
+    "curriculum": "Shopkeeper's Till supports national curriculum maths on coin and note values, using £ and p, and giving change (Key Stage 1 and Year 3), with decimal money at the top level (Year 4 and above). Save-Up Race supports planning ahead and repeated addition, leading to multiplication and simple charts. Need, Want or Wait? supports the Young Money themes of managing money and managing risk and feelings. Kids Corner is practice, not a scheme of work.",
+    "screenNote": "The games have no timer, no streak and no leaderboard, on purpose. A timer can turn practice into pressure, and a streak can nudge a child to come back when they would rather stop. They can pause at any time. Progress stays on this device. Use Reset in Pocket Town to clear the character and badges on this device."
+  },
+  "privacy": {
+    "heading": "Pocket Town (Kids Corner)",
+    "body": "If a child plays Pocket Town, a little progress can be saved in the browser on that device only: the animal or object they picked as a character, how far they have got in the games, and any badges. We do not ask for a name, age or email, and there is no account. Nothing from Pocket Town is sent to us or to anyone else. There are no ads, no tracking and no cookies for this. A Reset button in Pocket Town clears that device’s progress. You can also clear it by deleting this site’s data in your browser settings. If Pocket Town is not used, nothing extra is stored."
+  }
+}
