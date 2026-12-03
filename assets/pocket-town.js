@@ -529,10 +529,17 @@
           esc(c.label) + "</button>";
       }).join("") + "</div>";
   }
+
+  function binIcon() {
+    return '<svg class="pt-bin" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path fill="none" stroke="#0f4c45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ' +
+      'd="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13M10 11v6M14 11v6"/></svg>';
+  }
+
   function trayHtml(tray) {
     var items = tray.map(function (c, i) {
-      return "<li><button type=\"button\" class=\"pt-btn\" data-act=\"remove-coin\" data-i=\"" + i + "\" aria-label=\"Remove " + esc(c.label) + "\">" +
-        esc(c.label) + (c.n > 1 ? " × " + c.n : "") + " ×</button></li>";
+      return "<li><button type=\"button\" class=\"pt-btn pt-takeout\" data-act=\"remove-coin\" data-i=\"" + i + "\" aria-label=\"Take out: " + esc(c.label) + "\">" +
+        "<span>" + esc(c.label) + (c.n > 1 ? " × " + c.n : "") + "</span>" + binIcon() + "</button></li>";
     }).join("");
     return '<div class="pt-tray" data-drop="tray" tabindex="0" aria-label="Your till tray. Drop coins here, or use the coin buttons.">' +
       (items ? "<ul>" + items + "</ul>" : "<p>" + esc(copy("games.till.intro", "")) + "</p>") +
@@ -920,8 +927,8 @@
     var jars = (g.jars || []).map(function (j) {
       var inJar = cards.filter(function (c) { return s.placed[c.id] === j.id; });
       var lis = inJar.map(function (c) {
-        return "<li><button type=\"button\" class=\"pt-btn\" data-act=\"unplace\" data-id=\"" + esc(c.id) + "\">" +
-          esc(c.name) + " ×</button></li>";
+        return "<li><button type=\"button\" class=\"pt-btn pt-takeout\" data-act=\"unplace\" data-id=\"" + esc(c.id) + "\" aria-label=\"Take out: " + esc(c.name) + "\">" +
+          "<span>" + esc(c.name) + "</span>" + binIcon() + "</button></li>";
       }).join("");
       return '<div class="pt-jar" data-drop="jar" data-id="' + esc(j.id) + '">' +
         '<button type="button" class="pt-btn pt-btn-ghost" data-act="drop-jar" data-id="' + esc(j.id) + '">' +

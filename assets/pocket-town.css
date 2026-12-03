@@ -123,3 +123,6 @@
 .pt-page-head-only .pt-h-dup{display:none}
 .pt-plans .pt-plan h3{font-family:Georgia,serif;color:var(--pt-teal);margin:0 0 .4rem}
 .pt-plan.is-ahead{box-shadow:0 0 0 3px var(--pt-orange)}
+
+.pt-takeout{gap:.45rem;text-align:left}
+.pt-bin{width:20px;height:20px;flex:none;max-width:none;display:block}
