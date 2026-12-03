@@ -1,5 +1,5 @@
-# pages38.py – PREVIEW: Pocket Town (Phase 1). Map, avatar/badge shelf, three games, parent page, privacy note.
-# Do not add these URLs to KC_URLS or GUIDES. Keep them noindex and out of the sitemap while on preview.
+# pages38.py – Pocket Town (Phase 1). Map, avatar/badge shelf, three games, parent page, privacy note.
+# Live: add the pages to KC_URLS (sitemap) and do not noindex them. Kids Corner stays out of the search index.
 # Kids' Gallery is not a map zone; a plain link on the Pocket Town page points at the existing Kids Corner galleries.
 import html as _pt_html
 import json as _pt_json
@@ -95,12 +95,6 @@ def _pt_md_title(text, fallback):
         if ln.startswith("# "):
             return ln[2:].strip()
     return fallback
-
-
-def _pt_noindex(h):
-    if 'name="robots"' not in h:
-        h = h.replace('<link rel="icon"', '<meta name="robots" content="noindex"><link rel="icon"', 1)
-    return h
 
 
 _pt_copy = PT.get("copy") or {}
@@ -235,10 +229,8 @@ _h = page(
 )
 _h = _h.replace("</head>", _PT_HEAD + "</head>", 1)
 _h = _kc_fix(_h, 2)
-_h = _pt_noindex(_h)
 open("kids-corner/pocket-town/index.html", "w", encoding="utf-8").write(_h)
-PREVIEW_PAGES.add("kids-corner/pocket-town/index.html")
-PREVIEW_PAGES.add("kids-corner/pocket-town/")
+KC_URLS.append("kids-corner/pocket-town/")
 
 # Parent page from parent-page.md (preferred) or JSON
 if _PT_PARENT_MD.is_file():
@@ -284,8 +276,7 @@ _hp = page(
 )
 _hp = _hp.replace("</head>", _PT_HEAD + "</head>", 1)
 _hp = _kc_fix(_hp, 2)
-_hp = _pt_noindex(_hp)
 open("kids-corner/pocket-town/parent.html", "w", encoding="utf-8").write(_hp)
-PREVIEW_PAGES.add("kids-corner/pocket-town/parent.html")
+KC_URLS.append("kids-corner/pocket-town/parent.html")
 
-print("Pocket Town preview pages written from", PT_SRC, "placeholder=" + str(bool(PT.get("placeholder"))))
+print("Pocket Town pages written from", PT_SRC, "placeholder=" + str(bool(PT.get("placeholder"))))
