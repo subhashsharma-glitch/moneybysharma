@@ -288,7 +288,7 @@ pages[_C32_INDEX] = _c32_fix(page(
     ph(
         "Calculators",
         "Calculators",
-        "Simple illustrations you can try with your own figures. Each one shows a short answer, a chart drawn from your figures, the sums as a table and what it assumes. A simpler version also sits on its guide.",
+        "Simple illustrations you can try with your own figures. Each one shows a quick version, a chart drawn from your figures, how the sums add up and what we've assumed. A simpler version also sits on its guide.",
     )
     + W(f'''
 <ul class="calc-cards">

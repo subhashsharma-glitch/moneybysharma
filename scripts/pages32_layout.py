@@ -1,4 +1,4 @@
-# Calculator page layout (exec'd by pages32.py). Builds the standalone calculator pages in the "short answer → inputs →
+# Calculator page layout (exec'd by pages32.py). Builds the standalone calculator pages in the "quick version → inputs →
 # headline result → chart → table → assumptions" layout. Input controls (ids, defaults, options), labels and the guide's
 # own source notes are copied from the guide's calculator block, so figures stay in one place and the sums are unchanged.
 # The sums run in assets/calc-pro.js using calc.js (and calc-ui7.js for take-home pay). Charts are inline SVG drawn there.
@@ -42,7 +42,7 @@ def _cp_render(spec, block, intro):
     gilts = ' data-gilts="../data/gilts.json"' if spec["key"] == "gilt" else ""
     return f'''
 <section class="cp" id="calc" data-cp="{spec["key"]}"{gilts} aria-label="{_cp_html.escape(spec["h1"])}">
-<div class="cp-short"><h2>Short answer</h2><p>{spec["short"]}</p><p><strong>Worked example:</strong> <span id="cp-short-ex">Turn on JavaScript to see the worked example and use the calculator.</span></p></div>
+<div class="cp-short"><h2>The quick version</h2><p>{spec["short"]}</p><p><strong>For example:</strong> <span id="cp-short-ex">Turn on JavaScript to see the example and use the calculator.</span></p></div>
 <p class="cp-figs"><span>{figs}</span></p>
 <div class="cp-grid">
 <form id="cp-form" class="cp-in" novalidate aria-labelledby="cp-in-h"><h2 id="cp-in-h">Your figures</h2>
@@ -57,10 +57,10 @@ def _cp_render(spec, block, intro):
 <p class="cp-caution"><strong>{spec["caution"][0]}</strong> {spec["caution"][1]}</p>
 </div>
 </div>
-<div class="cp-sec"><h2 id="cp-table-h">The same sums as a table</h2><p class="cp-note">{spec["table"]}</p><div class="table-scroll" id="cp-table"></div></div>
+<div class="cp-sec"><h2 id="cp-table-h">How it adds up</h2><p class="cp-note">{spec["table"]}</p><div class="table-scroll" id="cp-table"></div></div>
 <div class="cp-sec" id="cp-sens"></div>
-<div class="cp-sec"><h2>This estimate assumes</h2><ul class="cp-assume">{assume}</ul>{notes_out}</div>
-<p class="cp-actions"><a href="#calc" id="cp-copy">Copy a link to this result</a><a href="#calc" id="cp-print">Print this result</a></p><p id="cp-copy-msg" role="status" hidden></p>
+<div class="cp-sec"><h2>What we've assumed</h2><ul class="cp-assume">{assume}</ul>{notes_out}</div>
+<p class="cp-actions"><a href="#calc" id="cp-copy">Share this result</a><a href="#calc" id="cp-print">Print</a></p><p id="cp-copy-msg" role="status" hidden></p>
 {data}
 </section>
 <div class="cp-sec cp-about"><h2>About this calculator</h2>{intro}</div>
@@ -77,7 +77,7 @@ _CP = {
   figs=f"{_CP_EX} Calculator reviewed {_CP_REVIEWED}.",
   fields=[("gr-amt", False, "The amount you start with."), ("gr-rate", False, "The yearly rate before any tax."), ("gr-years", False, "How long the money stays in."), ("gr-freq", True, "How often the account adds interest. Monthly gives a slightly higher AER.")],
   head_label="With compound interest", chart="How your money grows: compound vs simple interest",
-  caution=("Rates can change.", "Most savings rates aren't fixed for ever, so real growth won't be this smooth. Tax may be due on interest above your Personal Savings Allowance."),
+  caution=("Worth knowing.", "Most savings rates aren't fixed for ever, so real growth won't be this smooth. Tax may be due on interest above your Personal Savings Allowance."),
   table="Year by year, at your rate, with no deposits or withdrawals.",
   assume=["A fixed interest rate for the whole time.", "No tax on the interest.", "No withdrawals or extra deposits.", "Figures are before any inflation.", "The lower and higher lines are your rate minus and plus 1 percentage point."]),
 "calculators/mortgage-repayment.html": dict(key="mortgage", h1="Mortgage repayment calculator",
@@ -85,7 +85,7 @@ _CP = {
   figs=f"{_CP_EX} Calculator reviewed {_CP_REVIEWED}.",
   fields=[("mort-amt", False, "How much you borrow."), ("mort-rate", False, "The yearly rate on your deal."), ("mort-years", False, "How long the mortgage lasts."), ("mort-type", False, "Repayment clears the loan; interest-only doesn't."), ("mort-over", True, "An extra amount on top of each monthly payment.")],
   adv_label="Overpayments", head_label="Monthly payment", chart="Outstanding balance by year",
-  caution=("Deals end and rates change.", "When a fixed or tracker deal ends your payment will change, so treat this as a guide, not your actual payments."),
+  caution=("Worth knowing.", "When a fixed or tracker deal ends your payment will change, so treat this as a guide, not your actual payments."),
   table="Year by year: the interest you pay, how much of the loan you repay, and what's left.",
   assume=["The rate stays the same for the whole term (in reality deals end and rates change).", "Interest is calculated monthly at one-twelfth of the annual rate.", "Overpayments are added on top of the monthly payment and reduce the term, not the payment.", "Fees, early repayment charges and overpayment limits (often 10% a year) are ignored.", "For interest-only, the loan must be repaid in full at the end of the term."]),
 "calculators/take-home-pay.html": dict(key="takehome", h1="Take-home pay calculator",
@@ -93,7 +93,7 @@ _CP = {
   figs=f"Tax figures: 2026/27 tax year, England, Wales and Northern Ireland. Figures checked {CHECKED}.",
   fields=[("tp-sal", False, "Your pay before anything is taken off."), ("tp-pen", False, "What you pay in, as a % of qualifying earnings."), ("tp-plan", False, "The plan shown on your payslip or loan statement."), ("tp-scheme", True, "Ask your employer if you're not sure. Relief at source is common.")],
   adv_label="Pension scheme type", head_label="Take-home pay", chart="Where your monthly pay goes",
-  caution=("Your payslip can differ.", "A different tax code, benefits, salary sacrifice, bonuses or Scottish rates will change the figures."),
+  caution=("Worth knowing.", "A different tax code, benefits, salary sacrifice, bonuses or Scottish rates will change the figures."),
   table="Your monthly payslip, and the same over a year.",
   assume=["England, Wales or Northern Ireland tax bands.", "Tax code 1257L with no other income, benefits or allowances.", "Steady monthly pay for the whole year.", "NI category A.", "You're in the pension scheme and the employer pays 3% of qualifying earnings.", "It doesn't include higher-rate pension relief claimed through a tax return, salary sacrifice, Scottish rates or tax-year part-years."]),
 "calculators/platform-fees.html": dict(key="fees", h1="Platform fees calculator",
@@ -101,7 +101,7 @@ _CP = {
   figs=f"{_CP_EX} Calculator reviewed {_CP_REVIEWED}.",
   fields=[("fee-start", False, "A single lump sum invested at the start."), ("fee-years", False, "How long you stay invested."), ("fee-growth", False, "An assumption, not a forecast."), ("fee-pct", False, "A yearly fee charged as a % of the pot."), ("fee-flat", False, "A fixed yearly fee in pounds.")],
   head_label="Your pot with the percentage fee", chart="Your pot over time, with and without fees",
-  caution=("Growth isn't steady.", "Real returns go up and down and can be negative, but fees are taken every year. Your capital is at risk."),
+  caution=("Worth knowing.", "Real returns go up and down and can be negative, but fees are taken every year. Your capital is at risk."),
   table="Year by year, with no platform fee, the percentage fee and the flat fee.",
   assume=["A single lump sum, with no further contributions or withdrawals.", "Growth compounds once a year at a steady rate (real returns vary and can be negative).", "The percentage fee is taken on the year-end value.", "The flat fee is taken at each year end.", "Fund charges, dealing costs, inflation and tax are ignored."]),
 "calculators/pension-start-age.html": dict(key="pension", h1="Pension start age calculator",
@@ -109,7 +109,7 @@ _CP = {
   figs=f"{_CP_EX} Calculator reviewed {_CP_REVIEWED}.",
   fields=[("pen-start", False, "The age you start paying in."), ("pen-monthly", False, "Including tax relief, paid until 67."), ("pen-growth", False, "An assumption, not a forecast."), ("pen-fee", True, "Platform and fund charges together."), ("pen-infl", True, "Used to show the pot in today's money.")],
   adv_label="Charges and inflation", head_label="Pension pot at 67", chart="Your pot by age: lower, middle and higher growth",
-  caution=("Growth isn't steady.", "Investments can fall as well as rise, and you may get back less than you pay in. Your capital is at risk."),
+  caution=("Worth knowing.", "Investments can fall as well as rise, and you may get back less than you pay in. Your capital is at risk."),
   table="Age by age, with your growth, charges and inflation.",
   assume=["Contributions are paid at the end of each month and include tax relief.", "Growth and charges compound monthly at a steady rate: (1 + growth) × (1 − charges) a year.", "\u201cToday's money\u201d divides by inflation over the years saved.", "Contributions don't rise.", "Tax on withdrawal is ignored.", "The lower and higher lines are your growth rate minus and plus 2 percentage points."]),
 "calculators/gilt-vs-savings.html": dict(key="gilt", h1="Gilt vs savings calculator", extra=True,
@@ -118,7 +118,7 @@ _CP = {
   fields=[("gilt-pick", True, "Fills in the coupon and maturity date.", True), ("gilt-price", False, "The price per £100 nominal, before accrued interest."), ("gilt-coupon", False, "The yearly interest per £100 nominal, paid in two halves."), ("gilt-mat", False, "When the gilt repays £100."), ("gilt-band", False, "The rate you pay on savings interest.")],
   notes_out=(r'<p class="hint"><strong>How it works:</strong>.*?</p>',),
   adv_label="Pick a gilt in issue", head_label="Equivalent gross savings rate (AER)", chart="Net yield and equivalent savings rate, by tax rate",
-  caution=("Prices move every day.", "If you sell before maturity you get the market price, which could be lower than you paid. This is not a recommendation to buy."),
+  caution=("Worth knowing.", "If you sell before maturity you get the market price, which could be lower than you paid. This is not a recommendation to buy."),
   table="Each coupon until maturity, per £100 nominal, and what you keep after tax at your rate.",
   assume=["You buy today and hold to maturity.", "You pay the clean price plus accrued interest (the dirty price).", "Each coupon is taxed at your chosen rate, and the gain to £100 is untaxed (CGT-exempt).", "Ex-dividend periods, dealing costs and the Accrued Income Scheme aren't modelled."]),
 "calculators/balance-transfer.html": dict(key="bt", h1="Balance transfer calculator",
@@ -126,7 +126,7 @@ _CP = {
   figs=f"{_CP_EX} Calculator reviewed {_CP_REVIEWED}.",
   fields=[("bt-bal", False, "What you owe on your current card."), ("bt-apr", False, "From your statement."), ("bt-fee", False, "Charged once, as a % of the balance moved."), ("bt-months", False, "How long the 0% offer lasts."), ("bt-pay", False, "The same payment on either card.")],
   head_label="Difference (interest minus fee)", chart="Balance by month: current card vs 0% transfer",
-  caution=("Check the terms.", "A late or missed payment can end some 0% offers early, and anything left when the offer ends is charged at the card's normal rate."),
+  caution=("Worth knowing.", "A late or missed payment can end some 0% offers early, and anything left when the offer ends is charged at the card's normal rate."),
   table="Month by month, making the same payment on either card.",
   assume=["Your current card's APR stays the same and is charged monthly.", "No new spending goes on either card.", "You're accepted for the full transfer.", "The fee is added to the new balance.", "Your actual offer, fee and 0% period depend on the lender's assessment of you."]),
 "calculators/annuity-income.html": dict(key="annuity", h1="Annuity income calculator",
@@ -135,7 +135,7 @@ _CP = {
   fields=[("an-pot", False, "Your total pension pot."), ("an-age", False, "Your age when you buy."), ("an-life", False, "Joint life keeps paying your partner."), ("an-esc", False, "Rising income starts lower."), ("an-g", True, "Keeps paying for a set time even if you die early."), ("an-tfc", True, "Taking cash first leaves less to buy income.")],
   adv_label="Guarantee and tax-free cash", head_label="Estimated income per year (before tax)", chart="Estimated yearly income at each published age",
   notes_out=(r'<p class="src">Reference rates:.*?</p>',), data=(r'<script type="application/json" id="an-data">.*?</script>',),
-  caution=("This is not a quote.", "Rates change often, and your own quote depends on your health, postcode and provider. It is likely to be lower for small pots."),
+  caution=("Worth knowing.", "Rates change often, and your own quote depends on your health, postcode and provider. It is likely to be lower for small pots."),
   table="Step by step, from your pot to the yearly and monthly income.",
   assume=["The published figure for the nearest age at or below yours.", "That figure is applied in proportion to the amount you'd use.", "Tax-free cash is 25% of the pot, up to the Lump Sum Allowance of £268,275.", "Nothing the source doesn't publish is adjusted for, so other combinations show \u201cnot available\u201d."]),
 "calculators/ev-charging.html": dict(key="ev", h1="EV charging cost calculator",
@@ -144,7 +144,7 @@ _CP = {
   fields=[("ev-miles", False, "Roughly how far you drive in a year."), ("ev-eff", False, "Your car's average; lower in winter."), ("ev-home", False, "Your home tariff's rate."), ("ev-public", False, "What you pay at public chargers."), ("ev-share", False, "How much of your charging is done at home.")],
   notes_in=(r'<p class="hint">Example defaults:.*?</p>',),
   head_label="Charging cost per year", chart="Yearly cost by share of charging done at home",
-  caution=("Real costs are a little higher.", "Charging losses aren't included, and efficiency falls in cold weather and at motorway speeds."),
+  caution=("Worth knowing.", "Charging losses aren't included, and efficiency falls in cold weather and at motorway speeds."),
   table="Step by step, for a year.",
   assume=["Charging losses (often several per cent) are ignored, so real costs will be a little higher.", "Your efficiency stays the same all year.", "Insurance, servicing, tax and depreciation aren't included."]),
 "calculators/home-battery.html": dict(key="battery", h1="Home battery payback calculator",
@@ -153,7 +153,7 @@ _CP = {
   fields=[("bat-kwh", False, "The capacity you can actually use."), ("bat-cheap", False, "Your off-peak rate."), ("bat-peak", False, "The rate you'd otherwise pay."), ("bat-cycles", False, "How many full charge and discharge cycles a year."), ("bat-cost", False, "Your quote, including fitting."), ("bat-eff", True, "Energy you get back for each kWh stored."), ("bat-life", True, "How long you expect it to last."), ("bat-degr", True, "How much capacity it loses each year.")],
   notes_in=(r'<p class="hint">Defaults:.*?</p>',),
   adv_label="Efficiency, lifespan and wear", head_label="Payback (with degradation)", chart="Total saved vs installed cost",
-  caution=("Tariffs change.", "If the gap between your cheap and peak rates narrows, the saving shrinks and payback takes longer."),
+  caution=("Worth knowing.", "If the gap between your cheap and peak rates narrows, the saving shrinks and payback takes longer."),
   table="Year by year, with the capacity loss you entered.",
   assume=["Each cycle fully charges at the cheap rate (energy bought = capacity ÷ efficiency) and fully discharges into your own use at the peak rate.", "You have enough peak-time demand to use it.", "Battery capacity falls each year by the degradation rate.", "Tariffs stay the same.", "Standing charges, tariff changes, maintenance, inverter replacement and the time value of money are ignored."]),
 "calculators/inflation-and-cash.html": dict(key="inflation", h1="Inflation and cash calculator",
@@ -161,7 +161,7 @@ _CP = {
   figs=f"The latest UK CPI figure used on this site is {_c32_cpi_txt}. The defaults are examples. Calculator reviewed {_CP_REVIEWED}.",
   fields=[("rv-amt", False, "The cash you have today."), ("rv-infl", False, "How fast prices rise each year."), ("rv-rate", False, "The interest your cash earns."), ("rv-years", False, "How far ahead to look.")],
   head_label="Real value (today's money)", chart="What your money buys over time",
-  caution=("Inflation isn't steady.", "It changes from year to year, so treat these as examples, not a forecast."),
+  caution=("Worth knowing.", "Inflation changes from year to year, so treat these as examples, not a forecast."),
   table="Year by year, in pounds and in today's money.",
   assume=["Steady inflation and interest, compounded yearly.", "Figures are before tax.", "The lower and higher lines are your inflation rate minus and plus 1 percentage point."]),
 "calculators/broadband-speed.html": dict(key="speed", h1="Broadband speed calculator",
@@ -169,7 +169,7 @@ _CP = {
   figs=f"Planning figures are ours, not official numbers. Calculator reviewed {_CP_REVIEWED}.",
   fields=[("sp-people", False, "Everyone who uses the connection."), ("sp-hd", False, "HD video playing at the same time."), ("sp-uhd", False, "4K video playing at the same time."), ("sp-calls", False, "Video calls at the same time."), ("sp-games", False, "Online games at the same time.")],
   head_label="Speed to look for", chart="What makes up the speed",
-  caution=("This is a rough guide.", "Real needs vary by service, device and Wi-Fi coverage. Check what's available at your address before choosing."),
+  caution=("Worth knowing.", "Real needs vary by service, device and Wi-Fi coverage. Check what's available at your address before choosing."),
   table="Step by step.",
   assume=["HD stream 5 Mbps, 4K stream 25 Mbps, video call 3 Mbps, online gaming 3 Mbps (our planning figures, not official numbers).", "Plus 1 Mbps per person for browsing, messages and background updates.", "Then 50% headroom for peaks and Wi-Fi losses.", "Big downloads (such as games) just finish faster on faster connections."]),
 }
