@@ -7,18 +7,18 @@
     var pay;
     if (type === "interest") pay = principal * r;
     else pay = r === 0 ? principal / n : principal * r / (1 - Math.pow(1 + r, -n));
-    var bal = principal, totalInt = 0, totalPaid = 0, months = 0, yearly = [principal];
+    var bal = principal, totalInt = 0, totalPaid = 0, months = 0, yearly = [principal], yInt = [], yi = 0;
     for (var m = 1; m <= n && bal > 0.005; m++) {
       var interest = bal * r;
       var capital = (type === "interest" ? 0 : pay - interest) + op;
       if (capital > bal) capital = bal;
-      bal -= capital; totalInt += interest; totalPaid += interest + capital; months = m;
-      if (m % 12 === 0) yearly.push(Math.max(bal, 0));
+      bal -= capital; totalInt += interest; totalPaid += interest + capital; months = m; yi += interest;
+      if (m % 12 === 0) { yearly.push(Math.max(bal, 0)); yInt.push(yi); yi = 0; }
     }
     if (type === "interest" && bal > 0.005) { totalPaid += bal; }
-    if (months % 12 !== 0) yearly.push(Math.max(bal, 0));
+    if (months % 12 !== 0) { yearly.push(Math.max(bal, 0)); yInt.push(yi); }
     return { monthly: pay, months: months, totalInterest: totalInt, totalPaid: totalPaid,
-             balanceAtEnd: type === "interest" ? bal : 0, yearlyBalance: yearly };
+             balanceAtEnd: type === "interest" ? bal : 0, yearlyBalance: yearly, yearlyInterest: yInt };
   }
   // Fee impact: annual compounding; % fee charged on year-end value; flat fee deducted at year end
   function fees(start, growthPct, years, pctFee, flatFee) {
@@ -79,9 +79,9 @@
   }
   // Home battery charged off-peak, discharged at peak. Rates in pence/kWh. degr = capacity loss % per year.
   function battery(kWh, effPct, cheapP, peakP, cycles, cost, life, degrPct) {
-    var perCycle = (kWh * peakP - kWh / (effPct / 100) * cheapP) / 100, yr1 = perCycle * cycles, total = 0, payback = null, cum = 0;
-    for (var y = 1; y <= life; y++) { var s = yr1 * Math.pow(1 - (degrPct || 0) / 100, y - 1); if (payback === null && cum + s >= cost) payback = y - 1 + (cost - cum) / s; cum += s; total += s; }
-    return { perCycle: perCycle, annual: yr1, simplePayback: yr1 > 0 ? cost / yr1 : Infinity, payback: payback, lifetimeSaving: total, net: total - cost };
+    var perCycle = (kWh * peakP - kWh / (effPct / 100) * cheapP) / 100, yr1 = perCycle * cycles, total = 0, payback = null, cum = 0, rows = [];
+    for (var y = 1; y <= life; y++) { var s = yr1 * Math.pow(1 - (degrPct || 0) / 100, y - 1); if (payback === null && cum + s >= cost) payback = y - 1 + (cost - cum) / s; cum += s; total += s; rows.push({ year: y, saving: s, cum: cum }); }
+    return { perCycle: perCycle, annual: yr1, simplePayback: yr1 > 0 ? cost / yr1 : Infinity, payback: payback, lifetimeSaving: total, net: total - cost, rows: rows };
   }
   // EV charging cost. Rates in pence/kWh, efficiency in miles/kWh.
   function ev(miles, mpk, homeP, publicP, homeSharePct) {
@@ -96,10 +96,10 @@
   }
   // Balance transfer: fee vs interest saved over the 0% period. APR converted to an equivalent monthly rate.
   function btSave(balance, feePct, months, aprPct, monthly) {
-    var r = Math.pow(1 + aprPct / 100, 1 / 12) - 1, b = balance, interest = 0;
-    for (var m = 0; m < months && b > 0; m++) { var i = b * r; interest += i; b = Math.max(0, b + i - monthly); }
+    var r = Math.pow(1 + aprPct / 100, 1 / 12) - 1, b = balance, interest = 0, rows = [];
+    for (var m = 0; m < months && b > 0; m++) { var i = b * r; interest += i; b = Math.max(0, b + i - monthly); rows.push({ month: m + 1, interest: i, balance: b }); }
     var fee = balance * feePct / 100;
-    return { fee: fee, interestAvoided: interest, saving: interest - fee, oldLeft: b, btLeft: Math.max(0, balance + fee - monthly * months) };
+    return { fee: fee, interestAvoided: interest, saving: interest - fee, oldLeft: b, btLeft: Math.max(0, balance + fee - monthly * months), rows: rows };
   }
   // Rough broadband speed need (Mbps) from simultaneous activities; per-activity figures are stated assumptions.
   var SPEED = { hd: 5, uhd: 25, call: 3, game: 3, browse: 1 };
@@ -107,6 +107,6 @@
     var base = hd * SPEED.hd + uhd * SPEED.uhd + calls * SPEED.call + gamers * SPEED.game + people * SPEED.browse;
     return { base: base, need: base * (1 + headroomPct / 100) };
   }
-  var api = { speedNeed: speedNeed, SPEED: SPEED, btSave: btSave, realValue: realValue, mortgage: mortgage, fees: fees, gilt: gilt, pension: pension, battery: battery, ev: ev };
+  var api = { giltFlows: giltFlows, speedNeed: speedNeed, SPEED: SPEED, btSave: btSave, realValue: realValue, mortgage: mortgage, fees: fees, gilt: gilt, pension: pension, battery: battery, ev: ev };
   if (typeof module !== "undefined") module.exports = api; else root.MBSCalc = api;
 })(this);
