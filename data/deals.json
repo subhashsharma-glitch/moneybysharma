@@ -1,6 +1,6 @@
 {
  "description": "Data for deals.html. Every entry must be taken from the retailer's own official page and carry a checked date. status 'link-only' shows a link with no figures. Refreshed by scripts/update_deals.py (see its docstring). Entries may carry an 'expires' date; the page build hides expired entries and expired points/offers.",
- "updated": "2026-12-03",
+ "updated": "2026-12-07",
  "groups": [
   {
    "id": "supermarkets",
@@ -65,7 +65,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://help.sainsburys.co.uk/help/products/nectarprices",
@@ -123,7 +123,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.morrisons.com/more",
@@ -149,7 +149,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.lidl.co.uk/c/lidl-plus/s10023095",
@@ -175,7 +175,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.coop.co.uk/membership",
@@ -343,7 +343,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.cineworld.co.uk/unlimited/",
@@ -395,7 +395,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.picturehouses.com/membership",
@@ -423,7 +423,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.everymancinema.com/membership-terms-and-conditions/",
@@ -509,7 +509,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://help.netflix.com/en/node/24926/gb",
@@ -560,7 +560,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.spotify.com/uk/premium/",
@@ -604,7 +604,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.amazon.co.uk/amazonprime",
@@ -643,13 +643,13 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.disneyplus.com/en-gb",
       "expect": [
-       "Standard with Ads From £5.99/mo",
-       "then £15.99/mo"
+       "£5.99/month with a 6-month saver plan",
+       "currently £15.99/month for Premium"
       ]
      },
      "plans": [
@@ -681,7 +681,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.apple.com/uk/apple-music/",
@@ -720,7 +720,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.apple.com/uk/apple-tv/",
@@ -753,28 +753,31 @@
        "https://www.nowtv.com/"
       ]
      ],
-     "status": "review",
-     "checked": "2026-11-30",
+     "status": "ok",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.nowtv.com/",
       "expect": [
-       "£4.99 a month 6-month minimum term",
-       "auto-renews at £7.99pm"
+       "£6.99 a month 6-month minimum term",
+       "auto-renews at £9.99pm"
       ]
      },
      "plans": [
       [
-       "Entertainment Saver Plan (promotion, 6-month minimum term)",
-       "£4.99 / month"
+       "Entertainment & HBO Max Saver Plan (promotion, 6-month minimum term)",
+       "£6.99 / month"
       ],
       [
-       "Entertainment Membership after the minimum term",
+       "Entertainment & HBO Max Membership after the minimum term",
+       "£9.99 / month"
+      ],
+      [
+       "Entertainment Membership (flexible, no minimum term)",
        "£7.99 / month"
       ]
      ],
-     "note": "NOW says the Entertainment Membership auto-renews at £7.99 a month after the minimum term unless you cancel, and that standard memberships include adverts.",
-     "reviewNote": "Page no longer contains: £4.99 a month 6-month minimum term; auto-renews at £7.99pm"
+     "note": "NOW says the Entertainment & HBO Max Membership auto-renews at £9.99 a month after the minimum term unless you cancel, and that standard memberships include adverts."
     },
     {
      "id": "youtube-premium",
@@ -824,7 +827,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.marksandspencer.com/help-and-support/loyalty-and-rewards",
@@ -849,7 +852,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.diy.com/bandqclub",
@@ -873,7 +876,7 @@
       ]
      ],
      "status": "ok",
-     "checked": "2026-12-03",
+     "checked": "2026-12-07",
      "check": {
       "mode": "auto",
       "url": "https://www.pret.co.uk/en-GB/club-pret",

@@ -1,5 +1,5 @@
 # Broadband & phones page (exec'd from build.py)
-DCHK = "30 November 2026"  # deals table on this page checked on this date
+DCHK = "7 December 2026"  # deals table on this page checked on this date
 LCHK = "13 October 2026"  # provider and network A–Z links checked on this date
 S.update({
  "ofchk": ("Ofcom – Broadband and mobile coverage checker", "https://checker.ofcom.org.uk/"),
