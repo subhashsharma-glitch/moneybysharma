@@ -1,4 +1,4 @@
-# Calculator page layout (exec'd by pages32.py). Builds the standalone calculator pages in the "quick version → inputs →
+# Calculator page layout (exec'd by pages32.py). Builds the standalone calculator pages in the "summary box → inputs →
 # headline result → chart → table → assumptions" layout. Input controls (ids, defaults, options), labels and the guide's
 # own source notes are copied from the guide's calculator block, so figures stay in one place and the sums are unchanged.
 # The sums run in assets/calc-pro.js using calc.js (and calc-ui7.js for take-home pay). Charts are inline SVG drawn there.
@@ -42,7 +42,7 @@ def _cp_render(spec, block, intro):
     gilts = ' data-gilts="../data/gilts.json"' if spec["key"] == "gilt" else ""
     return f'''
 <section class="cp" id="calc" data-cp="{spec["key"]}"{gilts} aria-label="{_cp_html.escape(spec["h1"])}">
-<div class="cp-short"><h2>The quick version</h2><p>{spec["short"]}</p><p><strong>For example:</strong> <span id="cp-short-ex">Turn on JavaScript to see the example and use the calculator.</span></p></div>
+<div class="cp-short"><p>{spec["short"]}</p><p><strong>For example:</strong> <span id="cp-short-ex">Turn on JavaScript to see the example and use the calculator.</span></p></div>
 <p class="cp-figs"><span>{figs}</span></p>
 <div class="cp-grid">
 <form id="cp-form" class="cp-in" novalidate aria-labelledby="cp-in-h"><h2 id="cp-in-h">Your figures</h2>

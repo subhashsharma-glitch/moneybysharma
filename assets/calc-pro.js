@@ -354,7 +354,7 @@
     $("cp-table").innerHTML = table(out.table.cols, out.table.rows, { caption: $("cp-table-h").textContent });
     $("cp-sens").innerHTML = (out.sens || []).map(function (s) { return '<h3 class="cp-h3">' + esc(s.title) + "</h3>" + (s.note ? '<p class="cp-note">' + esc(s.note) + "</p>" : "") + '<div class="table-scroll">' + table(s.cols, s.rows, { caption: s.title }) + "</div>"; }).join("");
   }
-  // The quick version: example from the filled-in (default) figures, so it doesn't change as you type
+  // Summary box: example from the filled-in (default) figures, so it doesn't change as you type
   (function () { var el = $("cp-short-ex"); if (!el) return; try { var d = def(getter(DEF)); if (d.ok && d.example) el.textContent = d.example; } catch (e) { if (window.console) console.error(e); } })();
   form.addEventListener("input", render); form.addEventListener("change", render);
   form.addEventListener("submit", function (e) { e.preventDefault(); render(); var r = $("cp-results"); if (r && r.scrollIntoView && window.innerWidth < 900) r.scrollIntoView({ behavior: "smooth", block: "start" }); });
