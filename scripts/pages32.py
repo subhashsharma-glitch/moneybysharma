@@ -25,7 +25,7 @@ def _c32_link(guide, block, href):
     assert pages[guide].count(block) == 1, f"{guide}: calculator block not found uniquely"
     pages[guide] = pages[guide].replace(
         block,
-        block + f'\n<p class="hint"><a href="{href}">Open this calculator on its own page</a></p>',
+        block + f'\n<p class="hint"><a href="{href}">Open the full calculator on its own page, with a chart and the sums as a table</a></p>',
         1,
     )
 
@@ -35,11 +35,10 @@ def _c32_page(fn, title, desc, h1, lead, intro, calc, scripts, related, articles
         h1,
         lead,
     ) + W(
-        intro
-        + calc
+        calc
         + articles
         + '''
-<p class="hint">Information only, not financial advice. The figures are an illustration. This is not a quote, a forecast or a recommendation.</p>
+<p class="hint cp-foot">This is an estimate for information only, not financial advice. The figures are an illustration. This is not a quote, a forecast or a recommendation.</p>
 <p class="related" style="margin:1.5rem 0 2rem"><strong>Related:</strong> '''
         + related
         + "</p>\n"
@@ -266,17 +265,20 @@ _C32 = [
 # Actually the gilt intro is an f-string: f"""... {d(GI["closeOfBusiness"])} ..."""
 # That's evaluated now and is correct.
 
+exec(open("scripts/pages32_layout.py").read())
 _C32_INDEX_ITEMS = []
 for _c in _C32:
     _block = _c32_extract(_c["guide"], _c["pat"])
-    _calc = _c.get("prep", lambda h: h)(_block)
-    _c32_page(_c["fn"], _c["title"], _c["desc"], _c["h1"], _c["lead"], _c["intro"], _calc, _c["scripts"], _c["related"], _c.get("articles", ""))
+    _spec = _CP[_c["fn"]]
+    _calc = _cp_render(_spec, _block, _c["intro"])
+    _scripts = ("calc.js",) + (("calc-ui7.js",) if _spec["key"] == "takehome" else ()) + ("calc-pro.js",)
+    _c32_page(_c["fn"], _c["title"], _c["desc"], _c["h1"], _c["lead"], _c["intro"], _calc, _scripts, _c["related"], _c.get("articles", ""))
     _c32_link(_c["guide"], _block, _c["fn"])
-    _C32_INDEX_ITEMS.append((_c["fn"],) + _c["index"])
+    _C32_INDEX_ITEMS.append((_c["fn"],) + _c["index"] + (_spec["key"],))
 
 _c32_lis = "\n".join(
-    f'<li><a href="/calculators/{fn.rsplit("/",1)[-1]}"><strong>{name}</strong></a> — {blurb}</li>'
-    for fn, name, blurb in _C32_INDEX_ITEMS
+    f'<li><a class="card" href="/calculators/{fn.rsplit("/",1)[-1]}"><span class="cc-pic">{_CP_PIC[_CP_CHART[k][0]]}</span><h2>{name}</h2><p>{blurb}</p><span class="tag">{_CP_CHART[k][1]} · table · link to share</span></a></li>'
+    for fn, name, blurb, k in _C32_INDEX_ITEMS
 )
 _C32_INDEX = "calculators/index.html"
 pages[_C32_INDEX] = _c32_fix(page(
@@ -286,10 +288,10 @@ pages[_C32_INDEX] = _c32_fix(page(
     ph(
         "Calculators",
         "Calculators",
-        "Simple illustrations you can try with your own figures. Each calculator also sits on its guide, with a fuller explanation.",
+        "Simple illustrations you can try with your own figures. Each one shows a short answer, a chart drawn from your figures, the sums as a table and what it assumes. A simpler version also sits on its guide.",
     )
     + W(f'''
-<ul class="calc-index">
+<ul class="calc-cards">
 {_c32_lis}
 </ul>
 <p class="hint">Information only, not financial advice. The figures are illustrations, not quotes, forecasts or recommendations. Open a calculator, then read the linked guide for the assumptions and sources.</p>

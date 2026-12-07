@@ -10,7 +10,7 @@
   var pot=parseFloat(g('an-pot').value),age=parseInt(g('an-age').value,10),life=g('an-life').value,e=g('an-esc').value,gp=g('an-g').value,tfc=g('an-tfc').value==='yes';
   if(!(pot>0))return na('Enter your pension pot.');
   if(!(age>0))return na('Enter your age.');
-  var buy=tfc?pot*0.75:pot,cash=pot-buy;
+  var cash=tfc?Math.min(pot*0.25,268275):0,buy=pot-cash; // 25% tax-free cash, capped by the Lump Sum Allowance (£268,275)
   if(age<55)return na('The published reference rates start at age 55, the usual minimum age for buying an annuity (57 from April 2028).');
   if(age>=80)return na('The published reference rates stop at age 75, so we can\'t give a reliable figure at '+age+'.');
   if(buy<10000)return na('The amount used to buy the annuity ('+money(buy)+') is below the £10,000 minimum several providers state, and the reference rates are for £100,000.');
