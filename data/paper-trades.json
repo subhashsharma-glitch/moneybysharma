@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-08T14:20:49+00:00",
+  "as_of": "2026-12-08T16:59:45+00:00",
   "disclaimer": "Paper-trading experiment with fake money. Not financial advice.",
   "atr": {
     "name": "ATR model paper book",
@@ -3191,14 +3191,140 @@
       "loss_count": 70
     },
     "last_scan": {
-      "time_uk": "2026-12-08 12:58",
-      "coins_scanned": 292,
-      "momentum_candidates": 11,
-      "rug_check_rejections": 9,
+      "time_uk": "2026-12-08 16:59",
+      "coins_scanned": 297,
+      "momentum_candidates": 16,
+      "rug_check_rejections": 13,
       "paper_buys": 0
     },
     "notes": "Fake-money paper strategy on Solana meme coins using public Jupiter prices; no wallet and no real orders. Each run the scanner reads Jupiter's trending, most-traded and top organic-score lists and keeps coins up at least 10% in 24h, not falling over the last hour, with at least $250k of 24h volume (stablecoins, stock-tracking coins and large-cap majors excluded). A rug check then requires Jupiter verification, an organic score of at least 70, at least $100k liquidity, a trading pair at least 24 hours old, mint and freeze authority renounced, top holders at or below 35%, any dev wallet at or below 10%, a 24h rise no larger than 300% and at least 1,000 holders. Coins that pass get a $500 paper position (maximum 10 open, at most 3 new per run). Fills use the Jupiter USD price plus a modelled 1% slippage and fee on entry and minus 1% on exit. A position is closed at +50% (take profit), -25% (stop), after 72 hours, or if it later fails the rug check (for example liquidity collapsing below $100k). Open positions are marked to the Jupiter price at the latest run; market value is shown before and after the modelled 1% exit cost, and unrealised P&L and equity use the after-cost value. Times are UK time.",
     "log": [
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Equity",
+        "action": "Marked to market",
+        "ticker": null,
+        "reason": "cash $5353.15 + open $0.00 (after exit haircut) = equity $5353.15; realised $-4646.89, unrealised $0.00, 0 open"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "TECH",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $10,178 < $100k (Jupiter); not Jupiter-verified; organic score 58.0 < 70; pair only 21.5h old (< 24h); absurd pump: +3293% in 24h (> 300%); only 300 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "PINO",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $44,981 < $100k (Jupiter); not Jupiter-verified; organic score 65.0 < 70"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "SATS",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $12,038 < $100k (Jupiter); not Jupiter-verified; organic score 59.0 < 70; pair only 19.8h old (< 24h); absurd pump: +2093% in 24h (> 300%); only 365 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "LAURA",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $32,658 < $100k (Jupiter); not Jupiter-verified; organic score 67.0 < 70; only 803 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "hug",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $6,750 < $100k (Jupiter); not Jupiter-verified; organic score 57.0 < 70; pair only 1.0h old (< 24h); absurd pump: +713% in 24h (> 300%); only 547 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "OPCAT",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $53,780 < $100k (Jupiter); not Jupiter-verified; organic score 69.0 < 70"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "SHRINCS",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $14,809 < $100k (Jupiter); not Jupiter-verified; organic score 61.0 < 70; absurd pump: +411% in 24h (> 300%); only 500 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Sizer",
+        "action": "Skipped",
+        "ticker": "NIO",
+        "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "ACT",
+        "reason": "Not bought by the paper strategy; failed rug check: organic score 56.0 < 70"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "ETCHY",
+        "reason": "Not bought by the paper strategy; failed rug check: not Jupiter-verified; top holders own 45.4% (> 35%)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "ZAP",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $15,513 < $100k (Jupiter); not Jupiter-verified; organic score 68.0 < 70; pair only 19.0h old (< 24h); absurd pump: +2062% in 24h (> 300%); only 584 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Sizer",
+        "action": "Skipped",
+        "ticker": "mihao",
+        "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "Washington",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $8,457 < $100k (Jupiter); not Jupiter-verified; pair only 18.1h old (< 24h); absurd pump: +1521% in 24h (> 300%); only 725 holders (< 1000)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "Shitcoin",
+        "reason": "Not bought by the paper strategy; failed rug check: liquidity $44,835 < $100k (Jupiter); not Jupiter-verified; pair only 2.9h old (< 24h); absurd pump: +3907% in 24h (> 300%)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Rug check",
+        "action": "Rejected",
+        "ticker": "ANSEM",
+        "reason": "Not bought by the paper strategy; failed rug check: top holders own 58.1% (> 35%)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Sizer",
+        "action": "Skipped",
+        "ticker": "CLAUDIA",
+        "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
+      },
+      {
+        "time_uk": "2026-12-08 16:59",
+        "stage": "Scanner",
+        "action": "Scanned",
+        "ticker": null,
+        "reason": "scanned 297 coins from Jupiter lists; 16 with momentum (24h >= +10%, 1h >= 0, 24h vol >= $250k), 281 filtered out"
+      },
       {
         "time_uk": "2026-12-08 12:58",
         "stage": "Equity",
@@ -3282,132 +3408,6 @@
         "action": "Skipped",
         "ticker": "CLAUDIA",
         "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
-      },
-      {
-        "time_uk": "2026-12-08 12:58",
-        "stage": "Scanner",
-        "action": "Scanned",
-        "ticker": null,
-        "reason": "scanned 292 coins from Jupiter lists; 11 with momentum (24h >= +10%, 1h >= 0, 24h vol >= $250k), 281 filtered out"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Equity",
-        "action": "Marked to market",
-        "ticker": null,
-        "reason": "cash $5353.15 + open $0.00 (after exit haircut) = equity $5353.15; realised $-4646.89, unrealised $0.00, 0 open"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "SATS",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $5,579 < $100k (Jupiter); not Jupiter-verified; organic score 53.0 < 70; pair only 11.8h old (< 24h); absurd pump: +518% in 24h (> 300%); only 292 holders (< 1000)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "SEE",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $6,027 < $100k (Jupiter); not Jupiter-verified; organic score 56.0 < 70; pair only 20.1h old (< 24h); absurd pump: +634% in 24h (> 300%); only 271 holders (< 1000)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "FIGHT",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $97,158 < $100k (Jupiter); mint authority not renounced (unknown); organic score 59.0 < 70; top holders own 79.5% (> 35%)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "ETCHY",
-        "reason": "Not bought by the paper strategy; failed rug check: not Jupiter-verified; organic score 67.0 < 70; top holders own 44.8% (> 35%)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "PFP",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $8,706 < $100k (Jupiter); not Jupiter-verified; organic score 0.0 < 70; pair only 0.5h old (< 24h); absurd pump: +1016% in 24h (> 300%); only 650 holders (< 1000)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "ACT",
-        "reason": "Not bought by the paper strategy; failed rug check: organic score 50.0 < 70"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "LAURA",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $20,287 < $100k (Jupiter); not Jupiter-verified; organic score 64.0 < 70; only 708 holders (< 1000)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "Pikku",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $10,975 < $100k (Jupiter); not Jupiter-verified; organic score 59.0 < 70; pair only 14.9h old (< 24h); absurd pump: +1495% in 24h (> 300%); only 403 holders (< 1000)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Sizer",
-        "action": "Skipped",
-        "ticker": "mihao",
-        "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "ANSEM",
-        "reason": "Not bought by the paper strategy; failed rug check: top holders own 57.9% (> 35%)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "ballhog",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $10,621 < $100k (Jupiter); not Jupiter-verified; organic score 66.0 < 70; pair only 7.3h old (< 24h); absurd pump: +931% in 24h (> 300%)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "LIANG",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $44,059 < $100k (Jupiter); not Jupiter-verified"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Sizer",
-        "action": "Skipped",
-        "ticker": "CLAUDIA",
-        "reason": "Not bought by the paper strategy: new buys paused by Subhash (NO_NEW_BUYS flag)"
-      },
-      {
-        "time_uk": "2026-12-08 08:59",
-        "stage": "Scanner",
-        "action": "Scanned",
-        "ticker": null,
-        "reason": "scanned 297 coins from Jupiter lists; 13 with momentum (24h >= +10%, 1h >= 0, 24h vol >= $250k), 284 filtered out"
-      },
-      {
-        "time_uk": "2026-12-08 05:02",
-        "stage": "Equity",
-        "action": "Marked to market",
-        "ticker": null,
-        "reason": "cash $5353.15 + open $0.00 (after exit haircut) = equity $5353.15; realised $-4646.89, unrealised $0.00, 0 open"
-      },
-      {
-        "time_uk": "2026-12-08 05:02",
-        "stage": "Rug check",
-        "action": "Rejected",
-        "ticker": "duh",
-        "reason": "Not bought by the paper strategy; failed rug check: liquidity $16,759 < $100k (Jupiter); organic score 58.0 < 70"
       }
     ]
   },
