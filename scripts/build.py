@@ -136,7 +136,7 @@ def page(fn, title, desc, body, head="", scripts=()):
 <main id="main">{body}{head}</main>
 <footer class="site"><div class="wrap"><div class="disc"><p style="margin:0">{DISC}</p></div>
 <ul><li><a href="about.html">About</a></li>{fbfoot}<li><a href="disclaimer.html">Disclaimer</a></li><li><a href="privacy.html">Privacy (no cookies)</a></li><li><a href="jargon.html">Jargon buster</a></li><li><a href="resources.html">Resources</a></li><li>Contact: <a href="mailto:hello@moneybysharma.co.uk">hello@moneybysharma.co.uk</a></li><li><a class="x-follow" href="https://x.com/moneybysharma" target="_blank" rel="noopener"><svg class="x-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow on X <span class="x-h">@moneybysharma</span></span></a></li></ul>
-<p style="margin:1rem 0 0">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked {CHECKED} for tax year 2026/27; Budget 2026 changes checked 28 October 2026.</p></div></footer>
+<p style="margin:1rem 0 0">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked {CHECKED} for tax year 2026/27; Budget 2026 changes checked 28 October 2026.{" Credit cards &amp; BNPL rules checked 12 December 2026." if fn == "credit-cards.html" else ""}</p></div></footer>
 </body></html>'''
 def ph(crumb, h1, lead): return f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › {crumb}</div><h1>{h1}</h1>{f"<p>{lead}</p>" if lead else ""}</div></div>'
 def W(x): return f'<div class="wrap">{x}</div>'
