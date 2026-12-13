@@ -177,8 +177,9 @@ def page(fn, title, desc, body, head="", scripts=()):
 <nav class="main" id="nav" aria-label="Main"><ul>{nav}</ul></nav>
 {fbbtn}<form class="hs" id="hs" role="search" action="search.html" method="get"><div class="hs-row"><label class="sr" for="hs-q">Search MoneyBySharma</label><svg width="16" height="16" class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hs-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site"><kbd aria-hidden="true">/</kbd><button class="hs-go" type="submit">Search</button></div></form></div></header>
 <main id="main">{body}{head}</main>
-<footer class="site"><div class="wrap"><div class="disc"><p style="margin:0">{DISC}</p></div>
+<footer class="site"><div class="wrap">
 <div class="ft-cols">{_foot_cols(fn)}</div>
+<div class="disc"><p style="margin:0">{DISC}</p></div>
 <p class="ft-small">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked {CHECKED} for tax year 2026/27; Budget 2026 changes checked 28 October 2026.{" Credit cards &amp; BNPL rules checked 12 December 2026." if fn == "credit-cards.html" else ""}</p></div></footer>
 </body></html>'''
 def ph(crumb, h1, lead): return f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › {crumb}</div><h1>{h1}</h1>{f"<p>{lead}</p>" if lead else ""}</div></div>'
