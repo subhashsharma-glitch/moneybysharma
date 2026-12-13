@@ -1,11 +1,8 @@
 (function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('nav'),h=document.querySelector('header.site');if(b&&n){b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);if(h)h.classList.toggle('menu-open',o)})}})();
 window.gbp=function(v,dp){return '£'+Number(v).toLocaleString('en-GB',{minimumFractionDigits:dp==null?2:dp,maximumFractionDigits:dp==null?2:dp})};
 window.pct=function(v,dp){return (v*100).toFixed(dp==null?2:dp)+'%'};
-document.addEventListener('click',function(e){document.querySelectorAll('nav.main details[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('nav.main details[open]').forEach(function(d){d.removeAttribute('open');d.querySelector('summary').focus()})});
 (function(){function ext(root){(root.querySelectorAll?root:document).querySelectorAll('a[href^="http"]:not([data-ext])').forEach(function(a){a.setAttribute('data-ext','');var h=a.hostname.toLowerCase();if(h==='moneybysharma.co.uk'||/\.moneybysharma\.co\.uk$/.test(h)||h===location.hostname)return;a.target='_blank';a.rel='noopener noreferrer';if(!a.querySelector('.sr-nt')){var s=document.createElement('span');s.className='sr sr-nt';s.textContent=' (opens in new tab)';a.appendChild(s)}})}
 window.mbsExtLinks=ext;ext(document);new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1)ext(n.parentNode||n)})})}).observe(document.body,{childList:true,subtree:true})})();
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('summary .dd-link');if(!a)return;e.preventDefault();var d=a.closest('details');d.open=!d.open});
 
 /* wide tables: show a "scroll sideways" hint on any .table-scroll whose table is wider than its box */
 (function(){var boxes=[].slice.call(document.querySelectorAll('.table-scroll'));if(!boxes.length)return;

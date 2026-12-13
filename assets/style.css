@@ -94,17 +94,6 @@ footer.site ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;ga
 .hbar-f{display:block;height:100%;background:var(--teal-2);border-radius:6px}.hbar-v{font-variant-numeric:tabular-nums;color:var(--muted);min-width:3.5rem;text-align:right}
 @media(max-width:640px){.t5 th,.t5 td{padding:.45rem .35rem;font-size:.82rem;white-space:normal}}
 
-/* grouped nav */
-nav.main details>summary{list-style:none;cursor:pointer;padding:.65rem .2rem;border-top:1px solid var(--line);font-weight:600;color:var(--ink)}
-nav.main details>summary::-webkit-details-marker{display:none}
-nav.main details>summary::after{content:" ▾";color:var(--muted)}
-nav.main details>summary.cur{color:var(--teal);font-weight:700}
-nav.main details ul{padding-left:1rem}
-@media(min-width:960px){nav.main ul{align-items:center}
- nav.main .dd{position:relative}nav.main details>summary{border:0;padding:.3rem 0;font-size:.93rem}
- nav.main details[open]>ul{position:absolute;top:2.2rem;left:-.8rem;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:.4rem .8rem;display:block;min-width:190px;z-index:20}
- nav.main details ul a{padding:.4rem 0}nav.main details>summary.cur{box-shadow:inset 0 -3px 0 var(--accent)}}
-
 .card.feature{margin-top:1.6rem;background:linear-gradient(135deg,#fff 0%,var(--accent-50) 100%);border:2px solid #f0c48f}.card.feature h2{color:var(--teal)}
 .step{display:grid;gap:1rem 2rem;grid-template-columns:1fr;align-items:center;padding:1.6rem 0;border-bottom:1px solid var(--line)}
 @media(min-width:860px){.step{grid-template-columns:1fr 1fr}.step:nth-of-type(even) .fig{order:-1}}
@@ -113,7 +102,6 @@ nav.main details ul{padding-left:1rem}
 .fig svg{display:block;width:100%;height:auto}.fig figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
 html.anim .step{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}html.anim .step.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){html.anim .step{opacity:1;transform:none}}
-@media(min-width:960px){nav.main details ul{display:block;white-space:nowrap}}
 a[target="_blank"]::after{content:"\2197";content:"\2197" / "";font-size:.75em;margin-left:.15em;text-decoration:none;display:inline-block}
 .cs-actions{margin:1.2rem 0;display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
 .cs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem 1.5rem}
@@ -135,9 +123,6 @@ table.cs th{width:30%;font-weight:600}table.cs td.cs-src{width:28%;font-size:.75
  .cs-check{font-size:8pt}.cs-foot{font-size:7pt;margin-top:5pt}
  a{color:inherit}
 }
-.dd-link{color:inherit;text-decoration:none}
-.dd-desc{display:block;font-size:.75rem;color:var(--muted);font-weight:400;margin-top:.1rem;max-width:22rem;white-space:normal}
-nav.main summary a.dd-link{display:inline;padding:0;border:0;font:inherit;color:inherit}
 /* paper trading experiment */
 .pt-tot{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.7rem;margin:1rem 0}
 .pt-tot div{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:.55rem .8rem}
@@ -395,12 +380,12 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
 @media(min-width:960px){
   nav.main>ul{gap:.5rem}
   nav.main>ul>li{flex:none}
-  nav.main>ul>li>a,nav.main>ul>li>details>summary{white-space:nowrap}
+  nav.main>ul>li>a{white-space:nowrap}
 }
 @media(min-width:1024px){
   header.site .nav{gap:.55rem}
   nav.main>ul{gap:.35rem}
-  nav.main>ul>li>a,nav.main details>summary{font-size:.88rem}
+  nav.main>ul>li>a{font-size:.88rem}
   .hs-row{width:11rem}
   .hs-row kbd{display:none} /* room for the "Search the site" placeholder in the tighter field */
 }
@@ -479,3 +464,16 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
 .gp-sec .card h3{margin:.4rem 0 .3rem;color:var(--teal)}
 .gp-sec .card p{margin-bottom:0}
 .gp-more{margin-top:2rem}
+/* Footer columns (13 Dec 2026, preview): brand dark green, Georgia column headings with an orange underline */
+footer.site{background:#0f4c45;color:#e7f2ef}
+footer.site .ft-cols{display:grid;grid-template-columns:1fr;gap:1.6rem 1.5rem;margin:1.6rem 0 1.4rem}
+@media(min-width:560px){footer.site .ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:800px){footer.site .ft-cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1000px){footer.site .ft-cols{grid-template-columns:repeat(5,minmax(0,1fr))}}
+footer.site .ft-col h2{font-family:var(--serif);font-size:1.08rem;font-weight:700;color:#e7f2ef;margin:0 0 .7rem;padding:0 0 .4rem;border-bottom:2px solid #d9822b;letter-spacing:0}
+footer.site .ft-col ul{display:block;list-style:none;margin:0;padding:0}
+footer.site .ft-col li{margin:0 0 .45rem;line-height:1.4;overflow-wrap:break-word}
+footer.site .ft-col a{color:#e7f2ef;text-decoration:underline;text-underline-offset:2px;text-decoration-color:rgba(231,242,239,.55)}
+footer.site .ft-col a:hover,footer.site .ft-col a:focus-visible{color:#fff;text-decoration-color:#d9822b}
+footer.site .ft-col a[aria-current=page]{font-weight:700;text-decoration-color:#d9822b}
+footer.site .ft-small{margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgba(231,242,239,.25);font-size:.88rem;color:#e7f2ef}

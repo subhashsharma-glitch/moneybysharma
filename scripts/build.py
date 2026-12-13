@@ -67,15 +67,14 @@ exec(open("scripts/gap_common.py").read())
 exec(open("scripts/gap_sections.py").read())
 NAV = [("index.html","Home"),("savings.html","Savings"),("investments.html","Investments"),("pensions.html","Pensions"),("mortgages.html","Mortgages"),("gilts.html","Gilts"),("energy.html","Energy"),("energy-providers.html","Energy providers"),("electric-cars.html","Electric cars"),("jargon.html","Jargon buster"),("resources.html","Resources"),("about.html","About")]
 NAVG = [("index.html","Home"),
- # Guides (13 Dec 2026, preview): one plain link to the Guides page (guides.html) instead of the dropdown.
+ # Header order set by Subhash on 13 Dec 2026 (preview): Home, Guides, Gilts, Calculators, Home battery, EV, Kids Corner.
+ # About, Resources and the Learn dropdown moved out of the header; all of their links are in the footer (FOOT_COLS).
  ("guides.html","Guides"),
  ("gilts-hub.html","Gilts"),
+ ("calculators/index.html","Calculators"),
  ("home-battery-hub.html","Home battery"),
  ("ev-hub.html","EV"),
- ("calculators/index.html","Calculators"),
- ("Learn",[("how-money-works.html","How money works"),("power-of-compounding.html","The power of compounding"),("cash-vs-inflation.html","Cash vs inflation"),("jargon.html","Jargon buster"),("weekly-topics.html","Weekly topics")]),
- # Tools dropdown hidden 13 Nov 2026 (Subhash: hide from menu and noindex). To restore, see scripts/nav-tools.removed.txt.
- ("kids-corner/","Kids Corner"),("resources.html","Resources"),("about.html","About")]
+ ("kids-corner/","Kids Corner")]
 # Home insurance article (pages26.py): False = preview (noindex, no menu/sitemap/search/Article schema). Set True to go live.
 HI_LIVE = True
 # Guides listed on guides.html, in the same groups and order as the old Guides dropdown (13 Dec 2026).
@@ -117,6 +116,31 @@ FBICON = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="cu
 # Set True and rebuild to restore everything (page, header bar/button, menu, footer, home CTA, privacy section). Backup: /workspace/backups/feedback/
 FEEDBACK_ENABLED = False
 FBBAR = '' if not FEEDBACK_ENABLED else f'<a class="fb-bar" href="feedback.html">{FBICON}<span><strong>Feedback</strong> – tell me what to fix or cover</span></a>'
+XICON = '<svg class="x-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+XLINK = f'<a class="x-follow" href="https://x.com/moneybysharma" target="_blank" rel="noopener">{XICON}<span>Follow on X <span class="x-h">@moneybysharma</span></span></a>'
+# Footer columns (13 Dec 2026, preview). Headings are our own. Includes every link moved out of the header:
+# About, Resources, and the Learn items (How money works, The power of compounding, Cash vs inflation, Jargon buster, Weekly topics).
+FOOT_COLS = [
+ ("Start here", [("index.html","Home"),("guides.html","All guides"),("calculators/index.html","Calculators"),("search.html","Search the site"),("kids-corner/","Kids Corner")]),
+ ("Guides by topic", [("guides.html#everyday-money","Everyday money"),("guides.html#borrowing-protection","Borrowing &amp; protection"),("guides.html#saving-investing","Saving &amp; investing"),("guides.html#home-household","Home &amp; household")]),
+ ("Tools &amp; hubs", [("calculators/index.html","All calculators"),("gilts-hub.html","Gilts hub"),("home-battery-hub.html","Home battery hub"),("ev-hub.html","EV hub")]),
+ ("Learn &amp; resources", [("how-money-works.html","How money works"),("power-of-compounding.html","The power of compounding"),("cash-vs-inflation.html","Cash vs inflation"),("jargon.html","Jargon buster"),("weekly-topics.html","Weekly topics"),("resources.html","Resources"),("money-matters-cheat-sheet.html","Money Matters cheat sheet")]),
+ ("About MoneyBySharma", [("about.html","About"),("disclaimer.html","Disclaimer"),("privacy.html","Privacy (no cookies)"),("mailto:hello@moneybysharma.co.uk","hello@<wbr>moneybysharma.co.uk"),("X","X")]),
+]
+def _foot_cols(fn):
+    out = []
+    for i, (h, links) in enumerate(FOOT_COLS):
+        lis = []
+        for href, t in links:
+            if href == "X":
+                # Kids Corner keeps the X link it already had in its footer (no new outbound link is added there).
+                lis.append(f'<li>{XLINK}</li>')
+                continue
+            cur = ' aria-current=page' if href == fn else ''
+            lis.append(f'<li><a href="{href}"{cur}>{t}</a></li>')
+        if FEEDBACK_ENABLED and h == "About MoneyBySharma": lis.insert(1, '<li><a href="feedback.html">Feedback</a></li>')
+        out.append(f'<nav class="ft-col" aria-labelledby="ft-h{i}"><h2 id="ft-h{i}">{h}</h2><ul>{"".join(lis)}</ul></nav>')
+    return "".join(out)
 def page(fn, title, desc, body, head="", scripts=()):
     def _current(h):
         if h == fn: return True
@@ -139,15 +163,7 @@ def page(fn, title, desc, body, head="", scripts=()):
     fbbtn = f'<a class="fb-btn" href="feedback.html"{" aria-current=page" if fn=="feedback.html" else ""}>{FBICON}<span>Feedback</span></a>\n' if FEEDBACK_ENABLED else ''
     fbfoot = '<li><a href="feedback.html">Feedback</a></li>' if FEEDBACK_ENABLED else ''
     for item in NAVG:
-        if isinstance(item[1], list):
-            flat = [x for e in item[1] for x in (e[2] if e[0]=="group" else [e])]
-            cur = any(h==fn for h,_ in flat)
-            lab = f'<a class="dd-link" href="{item[2]}">{item[0]}</a>' if len(item) > 2 else item[0]
-            cur = cur or (len(item) > 2 and item[2] == fn)
-            inner = "".join(f'<li class="dd-grp"><span class="dd-h">{e[1]}</span><ul>' + "".join(_li(h,t) for h,t in e[2]) + '</ul></li>' if e[0]=="group" else _li(*e) for e in item[1])
-            grp = " dd-cols" if any(e[0]=="group" for e in item[1]) else ""
-            nav += f'<li class="dd{grp}"><details><summary{" class=cur" if cur else ""}>{lab}</summary><ul>' + inner + '</ul></details></li>'
-        else: nav += _li(*item)
+        nav += _li(*item)
     sc = "".join(f'<script src="assets/{s}" defer></script>' for s in ("main.js","search.js")+tuple(scripts))
     return f'''<!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -162,8 +178,8 @@ def page(fn, title, desc, body, head="", scripts=()):
 {fbbtn}<form class="hs" id="hs" role="search" action="search.html" method="get"><div class="hs-row"><label class="sr" for="hs-q">Search MoneyBySharma</label><svg width="16" height="16" class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hs-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site"><kbd aria-hidden="true">/</kbd><button class="hs-go" type="submit">Search</button></div></form></div></header>
 <main id="main">{body}{head}</main>
 <footer class="site"><div class="wrap"><div class="disc"><p style="margin:0">{DISC}</p></div>
-<ul><li><a href="about.html">About</a></li>{fbfoot}<li><a href="disclaimer.html">Disclaimer</a></li><li><a href="privacy.html">Privacy (no cookies)</a></li><li><a href="jargon.html">Jargon buster</a></li><li><a href="resources.html">Resources</a></li><li>Contact: <a href="mailto:hello@moneybysharma.co.uk">hello@moneybysharma.co.uk</a></li><li><a class="x-follow" href="https://x.com/moneybysharma" target="_blank" rel="noopener"><svg class="x-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow on X <span class="x-h">@moneybysharma</span></span></a></li></ul>
-<p style="margin:1rem 0 0">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked {CHECKED} for tax year 2026/27; Budget 2026 changes checked 28 October 2026.{" Credit cards &amp; BNPL rules checked 12 December 2026." if fn == "credit-cards.html" else ""}</p></div></footer>
+<div class="ft-cols">{_foot_cols(fn)}</div>
+<p class="ft-small">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked {CHECKED} for tax year 2026/27; Budget 2026 changes checked 28 October 2026.{" Credit cards &amp; BNPL rules checked 12 December 2026." if fn == "credit-cards.html" else ""}</p></div></footer>
 </body></html>'''
 def ph(crumb, h1, lead): return f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › {crumb}</div><h1>{h1}</h1>{f"<p>{lead}</p>" if lead else ""}</div></div>'
 def W(x): return f'<div class="wrap">{x}</div>'
