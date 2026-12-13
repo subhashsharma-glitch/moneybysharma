@@ -50,6 +50,9 @@ footer.site .ft-col a{color:#e7f2ef;text-decoration:underline;text-underline-off
 footer.site .ft-col a:hover,footer.site .ft-col a:focus-visible{color:#fff;text-decoration-color:#d9822b}
 footer.site .ft-col a[aria-current=page]{font-weight:700;text-decoration-color:#d9822b}
 footer.site .ft-small{margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgba(231,242,239,.25);font-size:.88rem;color:#e7f2ef}
+@media(min-width:960px){nav.main>ul{gap:1.25rem;justify-content:center}}
+@media(min-width:1100px){nav.main>ul{gap:1.35rem}}
+@media(min-width:1280px){nav.main>ul{gap:1.6rem}}
 /* search-inline (copied verbatim into the Garmin page by garmin_chrome.py) */
 header.site .nav>.logo,header.site .nav>.hs-toggle,header.site .nav>.menu-btn{order:1}
 header.site .nav>.hs{order:2;display:none;flex:0 0 100%;min-width:0;max-width:100%;margin:0;padding:0 0 .75rem}
