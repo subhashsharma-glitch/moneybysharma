@@ -67,10 +67,8 @@ exec(open("scripts/gap_common.py").read())
 exec(open("scripts/gap_sections.py").read())
 NAV = [("index.html","Home"),("savings.html","Savings"),("investments.html","Investments"),("pensions.html","Pensions"),("mortgages.html","Mortgages"),("gilts.html","Gilts"),("energy.html","Energy"),("energy-providers.html","Energy providers"),("electric-cars.html","Electric cars"),("jargon.html","Jargon buster"),("resources.html","Resources"),("about.html","About")]
 NAVG = [("index.html","Home"),
- ("Guides",[("group","Everyday money",[("pay-tax-payslip.html","Pay, tax &amp; your payslip"),("budgeting-emergency-fund.html","Budgeting &amp; emergency funds"),("deals.html","Deals &amp; savings"),("bank-accounts.html","Bank accounts"),("students.html","Students")]),
-  ("group","Borrowing &amp; protection",[("credit-cards.html","Credit cards"),("credit-scores-debt-help.html","Credit scores &amp; debt help"),("insurance-basics.html","Insurance basics"),("scams-fraud.html","Scams &amp; fraud")]),
-  ("group","Saving &amp; investing",[("savings.html","Savings"),("cash-isas.html","Cash ISAs"),("investments.html","Investments"),("pensions.html","Pensions"),("annuities.html","Annuities"),("gilts.html","Gilts")]),
-  ("group","Home &amp; household",[("mortgages.html","Mortgages"),("energy.html","Energy"),("energy-providers.html","Energy providers"),("broadband-phones.html","Broadband &amp; phones"),("electric-cars.html","Electric cars")])]),
+ # Guides (13 Dec 2026, preview): one plain link to the Guides page (guides.html) instead of the dropdown.
+ ("guides.html","Guides"),
  ("gilts-hub.html","Gilts"),
  ("home-battery-hub.html","Home battery"),
  ("ev-hub.html","EV"),
@@ -80,9 +78,36 @@ NAVG = [("index.html","Home"),
  ("kids-corner/","Kids Corner"),("resources.html","Resources"),("about.html","About")]
 # Home insurance article (pages26.py): False = preview (noindex, no menu/sitemap/search/Article schema). Set True to go live.
 HI_LIVE = True
+# Guides listed on guides.html, in the same groups and order as the old Guides dropdown (13 Dec 2026).
+# Descriptions are each guide's existing home-page card text or page-head intro (none invented).
+GUIDE_GROUPS = [("Everyday money",[
+  ("pay-tax-payslip.html","Pay, tax &amp; your payslip","Tax codes, National Insurance, student loan and pension deductions, minimum wage, and a take-home pay illustration."),
+  ("budgeting-emergency-fund.html","Budgeting &amp; emergency funds","Plan from take-home pay, the 50/30/20 rule of thumb, how much to keep for emergencies and common mistakes."),
+  ("deals.html","Deals &amp; savings","Supermarket loyalty prices, cinema memberships and subscription prices from the retailers' own pages, each with a checked date."),
+  ("bank-accounts.html","Bank accounts","Types of current account, how switching works, how your money is protected, overdraft rules, and an A–Z of banks."),
+  ("students.html","Students","Student finance for 2026/27, how repayments work, bank accounts, phones, travel, discounts and help if money gets tight.")]),
+ ("Borrowing &amp; protection",[
+  ("credit-cards.html","Credit cards","How credit cards work, what protects you, how to check the cost of a balance transfer, and an A–Z of card providers."),
+  ("credit-scores-debt-help.html","Credit scores &amp; debt help","What's on your credit file, how to check it free and put mistakes right, and where to find free, confidential help if debts are getting on top of you."),
+  ("insurance-basics.html","Insurance basics","Premium, excess and claims explained, the legal minimum for motor cover, contents, travel and life cover, and FSCS protection."),
+  ("scams-fraud.html","Scams &amp; fraud","Warning signs, 159, 7726 and Report Fraud, and what protection exists if you are tricked into a bank transfer.")]
+  + ([("home-insurance-renewal.html","Home insurance renewal","Our home insurance renewal rose about 20%. We compared quotes, removed cover we didn't need and rang our insurer. The steps and call script we used.")] if HI_LIVE else [])),
+ ("Saving &amp; investing",[
+  ("savings.html","Savings","Easy access, fixed bonds, cash ISAs, regular savers, FSCS protection and how savings interest is taxed."),
+  ("cash-isas.html","Cash ISAs","What a cash ISA is, how much you can put in, how transfers work and how your money is protected."),
+  ("investments.html","Investments","Stocks and shares ISAs, SIPPs, index funds and how platform fees work."),
+  ("pensions.html","Pensions","The State Pension, workplace pensions, SIPPs and why starting young matters so much."),
+  ("annuities.html","Annuities","What an annuity is, a rough income estimate from published market rates, and the main UK providers."),
+  ("gilts.html","Gilts","What UK government bonds are and why low-coupon gilts can be tax-efficient.")]),
+ ("Home &amp; household",[
+  ("mortgages.html","Mortgages","Fixed vs tracker, when to look at remortgaging, and how repayments are worked out."),
+  ("energy.html","Energy","The Ofgem price cap, fixed vs variable deals, solar panels and home batteries."),
+  ("energy-providers.html","Energy providers","Who supplies household energy, the main kinds of tariff, and how switching works."),
+  ("broadband-phones.html","Broadband &amp; phones","Connection types, what speed you need, your rights on price rises and switching, and an A–Z of providers."),
+  ("electric-cars.html","Electric cars","Running costs, vehicle tax, company-car tax and the road to 2035.")])]
 # Energy supporting articles (pages35.py): True = published 26 Nov 2026 (approved by Subhash). False = back to a preview (noindex, no sitemap/search, draft notice).
 ENERGY_LIVE = True
-if HI_LIVE: NAVG[1][1][1][2].append(("home-insurance-renewal.html","Home insurance renewal"))
+GUIDE_PAGES = {g[0] for _, gs in GUIDE_GROUPS for g in gs}
 LOGO = '<svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f4c45"/><path d="M8 22V11l8 7 8-7v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#d9822b"/></svg>'
 DISC = ("<strong>Information only – not financial advice.</strong> MoneyBySharma gives general information, not regulated financial advice, "
  "and is not authorised or regulated by the Financial Conduct Authority (FCA). Do your own research or speak to an FCA-authorised adviser before making decisions. "
@@ -95,6 +120,8 @@ FBBAR = '' if not FEEDBACK_ENABLED else f'<a class="fb-bar" href="feedback.html"
 def page(fn, title, desc, body, head="", scripts=()):
     def _current(h):
         if h == fn: return True
+        # Guides link stays current on the Guides page and on every guide listed there (as the old Guides menu did)
+        if h == "guides.html" and (fn == "guides.html" or fn in GUIDE_PAGES): return True
         # Calculators stays current on every /calculators/ page, not only the index
         if h == "calculators/index.html" and fn.startswith("calculators/"): return True
         # Gilts top-level link stays current on the hub, the main guide and the four gilt articles (not the calculator)
@@ -569,6 +596,17 @@ exec(open("scripts/pages34.py").read())  # four gilt articles (before search so 
 exec(open("scripts/pages36.py").read())  # Gilts hub (before search so it joins search and the sitemap; not in GUIDES, so no sign-up form)
 exec(open("scripts/pages37.py").read())  # Home battery + EV hubs (before search so they join search and the sitemap; not in GUIDES, so no sign-up form)
 if ENERGY_LIVE: exec(open("scripts/pages35.py").read())  # live: eight energy articles (before search so they join it and the sitemap; not in GUIDES, same as the gilt articles)
+# Guides page (13 Dec 2026, preview): every guide from the old Guides dropdown, grouped by the same topics.
+def _guide_slug(g): return g.lower().replace("&amp;", "").replace("  ", " ").strip().replace(" ", "-")
+_gp_jump = '<nav class="gp-jump" aria-label="Guide topics"><ul>' + "".join(f'<li><a href="#{_guide_slug(g)}">{g}</a></li>' for g, _ in GUIDE_GROUPS) + '</ul></nav>'
+_gp_secs = "".join(
+    f'<section class="gp-sec" aria-labelledby="{_guide_slug(g)}"><h2 id="{_guide_slug(g)}">{g}</h2><div class="grid g3">'
+    + "".join(f'<a class="card" href="{h}"><span class="tag">Guide</span><h3>{t}</h3><p>{dsc}</p></a>' for h, t, dsc in gs)
+    + '</div></section>' for g, gs in GUIDE_GROUPS)
+pages["guides.html"] = page("guides.html", "Guides – MoneyBySharma",
+    "All the MoneyBySharma guides in one place, grouped by topic: everyday money, borrowing and protection, saving and investing, and home and household.",
+    ph("Guides", "Guides", "Every MoneyBySharma guide, grouped by topic. Pick a topic or scroll through the list. Information only – not financial advice.")
+    + W(_gp_jump + _gp_secs + '<p class="hint gp-more">Looking for something to try? See the <a href="calculators/index.html">calculators</a>, or the <a href="gilts-hub.html">Gilts</a>, <a href="home-battery-hub.html">Home battery</a> and <a href="ev-hub.html">EV</a> hubs.</p>'))
 from search_index import build_search
 # tools.html, paper-trading.html and tools/garmin-insights/ are noindex and omitted from search and the sitemap.
 SEARCH_EXTRA = [

@@ -27,10 +27,7 @@ body a[target="_blank"]::after{content:"\2197";content:"\2197" / "";font-size:.7
 header.site .dd-link{color:inherit;text-decoration:none}
 header.site .dd-desc{display:block;font-size:.75rem;color:var(--muted);font-weight:400;margin-top:.1rem;max-width:22rem;white-space:normal}
 nav.main summary a.dd-link{display:inline;padding:0;border:0;font:inherit;color:inherit}
-header.site .dd-h{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.65rem 0 .1rem}
-nav.main .dd-grp>ul{padding-left:.4rem}
-@media(min-width:960px){nav.main .dd-cols details[open]>ul{display:flex;gap:1.6rem;align-items:flex-start;padding:.7rem 1.1rem}nav.main .dd-cols .dd-grp{display:block}nav.main .dd-cols .dd-grp>ul{display:block;padding:0;white-space:nowrap}nav.main .dd-cols .dd-h{padding-top:0}}
-@media(max-width:959.98px){header.site.menu-open{max-height:100vh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}header.site.menu-open nav.main{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}nav.main .dd-grp.acc>.dd-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:.35rem .2rem;border-top:1px solid var(--line);cursor:pointer}nav.main .dd-grp.acc>.dd-h::after{content:"";width:.45rem;height:.45rem;margin-right:.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}nav.main .dd-grp.acc.open>.dd-h::after{transform:rotate(-135deg)}nav.main .dd-grp.acc:not(.open)>ul{display:none}}
+@media(max-width:959.98px){header.site.menu-open{max-height:100vh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}header.site.menu-open nav.main{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}}
 .fb-bar{display:flex;align-items:center;justify-content:center;gap:.5rem;height:40px;box-sizing:border-box;padding:0 1rem;white-space:nowrap;background:var(--teal);color:#fff;text-decoration:none;font-size:.92rem;line-height:1.3;text-align:center}
 .fb-bar:hover{background:#0b3a35;color:#fff}
 header.site a.fb-bar,header.site a.fb-bar:hover{color:#fff}
@@ -51,14 +48,6 @@ header.site .logo svg{width:30px;height:30px;max-width:none;flex:none}
 @media(min-width:1024px){header.site .nav{gap:.55rem}nav.main>ul{gap:.35rem}nav.main>ul>li>a,nav.main details>summary{font-size:.88rem}}
 @media(min-width:1024px) and (max-width:1099.98px){header.site .wrap.nav{padding-left:.9rem;padding-right:.9rem}}
 @media(min-width:960px) and (max-width:1023.98px){header.site .nav>.logo{flex:1 0 100%}header.site .nav>nav.main{order:2;flex:1 1 auto}header.site .nav>.hs-toggle{order:3;margin-left:auto}}
-@media(min-width:960px) and (max-width:1279.98px){nav.main li.dd-cols{position:static}nav.main .dd-cols details[open]>ul{
-    top:100%;
-    left:1.1rem;
-    right:1.1rem;
-    width:auto;
-    max-width:calc(100vw - 2.2rem);
-    box-sizing:border-box;
-  }}
 /* search-inline (copied verbatim into the Garmin page by garmin_chrome.py) */
 header.site .nav>.logo,header.site .nav>.hs-toggle,header.site .nav>.menu-btn{order:1}
 header.site .nav>.hs{order:2;display:none;flex:0 0 100%;min-width:0;max-width:100%;margin:0;padding:0 0 .75rem}

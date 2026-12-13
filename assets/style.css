@@ -203,15 +203,6 @@ header.site .nav>.hs-toggle:hover,header.site .nav>.hs-toggle[aria-expanded=true
 .sp-list{padding:0;margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:12px}.sp-list:empty{display:none}
 .sp-list .sx-item+.sx-item{border-top:1px solid var(--line)}
 /* end search-inline */
-/* guides menu groups */
-.dd-h{display:block;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:.65rem 0 .1rem}
-nav.main .dd-grp>ul{padding-left:.4rem}
-@media(min-width:960px){
- nav.main .dd-cols details[open]>ul{display:flex;gap:1.6rem;align-items:flex-start;padding:.7rem 1.1rem}
- nav.main .dd-cols .dd-grp{display:block}
- nav.main .dd-cols .dd-grp>ul{display:block;padding:0;white-space:nowrap}
- nav.main .dd-cols .dd-h{padding-top:0}
-}
 /* gap pages: interest growth, payslip, scams */
 .grow-fig{margin:1rem 0;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow);max-width:560px}
 .grow-fig svg{display:block;width:100%;height:auto}
@@ -229,10 +220,6 @@ nav.main .dd-grp>ul{padding-left:.4rem}
 @media(max-width:959.98px){
  header.site.menu-open{max-height:100vh;max-height:100dvh;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
  header.site.menu-open nav.main{padding-bottom:max(.75rem,env(safe-area-inset-bottom))}
- nav.main .dd-grp.acc>.dd-h{display:flex;align-items:center;justify-content:space-between;min-height:44px;padding:.35rem .2rem;border-top:1px solid var(--line);cursor:pointer}
- nav.main .dd-grp.acc>.dd-h::after{content:"";width:.45rem;height:.45rem;margin-right:.35rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s}
- nav.main .dd-grp.acc.open>.dd-h::after{transform:rotate(-135deg)}
- nav.main .dd-grp.acc:not(.open)>ul{display:none}
 }
 /* deals & savings */
 .dl-jump{font-size:.95rem;line-height:1.9}
@@ -426,18 +413,6 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
   header.site .nav>nav.main{order:2;flex:1 1 auto}
   header.site .nav>.hs-toggle{order:3;margin-left:auto}
 }
-/* Keep the wide Guides menu inside the viewport, just below the header. */
-@media(min-width:960px) and (max-width:1279.98px){
-  nav.main li.dd-cols{position:static}
-  nav.main .dd-cols details[open]>ul{
-    top:100%;
-    left:1.1rem;
-    right:1.1rem;
-    width:auto;
-    max-width:calc(100vw - 2.2rem);
-    box-sizing:border-box;
-  }
-}
 /* Calculator pages (calculators/*.html): short answer, inputs beside results, SVG chart, tables */
 .cp{margin:1.4rem 0 2rem}
 .cp-short{background:#fff;border:1px solid var(--line);border-left:5px solid var(--accent);border-radius:var(--radius);padding:1rem 1.2rem;box-shadow:var(--shadow)}
@@ -496,3 +471,11 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
 .calc-cards .tag{font-size:.78rem;font-weight:700;color:#8a4b00;text-transform:uppercase;letter-spacing:.04em;margin-top:auto}
 @media(max-width:520px){.cp-in,.cp-out{padding:.95rem .9rem}.cp-tbl{font-size:.86rem}.cp-tbl th,.cp-tbl td{padding:.45rem .5rem}}
 @media print{.cp-btns,.cp-actions,#cp-copy-msg,.cp-adv>summary::before{display:none!important}.cp-adv{display:block}.cp-grid{grid-template-columns:1fr 1.6fr}.cp-in,.cp-out,.cp-short{box-shadow:none}#cp-table{max-height:none;overflow:visible}.cp-sec,.cp-out{break-inside:avoid}.related{display:none}}
+/* Guides page (guides.html): topic jump links and grouped guide cards */
+.gp-jump ul{list-style:none;margin:1.4rem 0 .4rem;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.gp-jump a{display:inline-block;padding:.45rem .9rem;border:1px solid var(--teal);border-radius:999px;color:var(--teal);background:#fff;font-weight:600;text-decoration:none;font-size:.95rem}
+.gp-jump a:hover,.gp-jump a:focus-visible{background:var(--teal-50)}
+.gp-sec h2{color:var(--teal);border-bottom:3px solid var(--accent);padding-bottom:.3rem;scroll-margin-top:5rem}
+.gp-sec .card h3{margin:.4rem 0 .3rem;color:var(--teal)}
+.gp-sec .card p{margin-bottom:0}
+.gp-more{margin-top:2rem}
