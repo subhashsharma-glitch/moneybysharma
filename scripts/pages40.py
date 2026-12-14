@@ -133,9 +133,5 @@ pages[_OP] = page(_OP,
 <p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>, <a href="ev-tariffs-off-peak-charging.html">EV tariffs and off-peak charging</a>.</p>
 <script type="application/json" id="oct-baked">''' + _baked + '''</script>
 '''), scripts=("octopus-powerwall.js",))
-# Link from the Home battery hub.
-_hub = pages["home-battery-hub.html"]
-_card = '<a class="card" href="' + _OP + '"><span class="tag">Guide</span><h2 style="margin:.4rem 0">Octopus + Tesla Powerwall 3: which tariff and settings to choose</h2><p>Intelligent Octopus Go, Octopus Flux or Agile with solar, a Powerwall 3 and an export tariff: how each works, the battery settings that go with it, live Octopus rates and a yearly cost estimator.</p><span class="btn">Read the guide →</span></a>\n</div>\n'
-if _card not in _hub:
-    _i = _hub.rfind("</div>\n")
-    pages["home-battery-hub.html"] = _hub[:_i] + _card + _hub[_i + len("</div>\n"):]
+# The Home battery hub card for this page lives in scripts/pages37.py (hub generator). Do not splice into pages['home-battery-hub.html'] here:
+# by now that string is the whole page including the footer, and a splice lands inside it.
