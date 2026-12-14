@@ -1,5 +1,5 @@
 # Broadband & phones page (exec'd from build.py)
-DCHK = "7 December 2026"  # deals table on this page checked on this date
+DCHK = "14 December 2026"  # deals table on this page checked on this date
 LCHK = "13 October 2026"  # provider and network A–Z links checked on this date
 S.update({
  "ofchk": ("Ofcom – Broadband and mobile coverage checker", "https://checker.ofcom.org.uk/"),
@@ -29,8 +29,8 @@ NETS = [("EE","https://ee.co.uk/mobile","Network"),("O2","https://www.o2.co.uk/"
  ("Talkmobile","https://talkmobile.co.uk/","MVNO"),("Tesco Mobile","https://www.tescomobile.com/","MVNO"),("VOXI","https://www.voxi.co.uk/","MVNO")]
 _bb = "".join(f'<li><a href="{u}">{n}</a></li>' for n,u in BB)
 _nt = "".join(f'<tr><td><a href="{u}">{n}</a></td><td>{k}</td></tr>' for n,u,k in NETS)
-BBDEALS = [("BT","Full Fibre 300","https://www.bt.com/broadband","£27.99 a month, £31.99 from 31 March 2027, £35.99 from 31 March 2028; 24-month contract; free activation"),
- ("Plusnet","Fibre and Full Fibre","https://www.plus.net/broadband/","24-month contract; Reward Card of £50 to £120 depending on package (offers end 10 December 2026); the monthly price rises by £4 each 31 March. Monthly prices vary by package and address, so see Plusnet's page")]
+BBDEALS = [("BT","Full Fibre 2","https://www.bt.com/broadband/deals","£25.99 a month, £29.99 from March 2027, £33.99 from March 2028; 24-month contract"),
+ ("Plusnet","Full Fibre","https://www.plus.net/broadband/","Deals from £23.99 a month with no activation fee; 24-month contract; Reward Card of up to £75 depending on package; the monthly price rises by £4 each 31 March. Prices vary by package and address, so see Plusnet's page")]
 _dl = "".join(f'<tr><td><a href="{u}">{n}</a></td><td>{p}</td><td>{x}</td></tr>' for n,p,u,x in BBDEALS)
 pages["broadband-phones.html"] = page("broadband-phones.html","Broadband &amp; phones – MoneyBySharma",
  "UK broadband and mobile explained: connection types, what speed you need, the 2027 digital landline switchover, Ofcom price-rise and switching rules, social tariffs, compensation, an A–Z of providers and dated deals.",
