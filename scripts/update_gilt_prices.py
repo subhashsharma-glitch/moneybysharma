@@ -21,18 +21,28 @@ HL_URL = "https://www.hl.co.uk/shares/corporate-bonds-gilts/bond-prices/uk-gilts
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120 Safari/537.36"}
 OUT = "data/gilt-prices.json"
 
-def get(url):
-    """curl first (the DMO site often drops Python's urllib), urllib as a fallback."""
-    import subprocess
+def get(url, want=None):
+    """Fetch with curl (the DMO site often drops Python's urllib), trying a few user agents because the DMO's bot
+    check sometimes blocks one and not another; urllib as a last resort. want(text) -> True when the page looks right."""
+    import subprocess, time
+    agents = ["Mozilla/5.0", UA["User-Agent"], "Mozilla/5.0 (MoneyBySharma build)"]
+    last = ""
+    for attempt in range(2):
+        for ua in agents:
+            try:
+                r = subprocess.run(["curl", "-sS", "-L", "-m", "60", "-A", ua, url], capture_output=True, timeout=90)
+                if r.returncode == 0 and r.stdout:
+                    last = r.stdout.decode("utf-8", "replace")
+                    if want is None or want(last): return last
+            except Exception:
+                pass
+        time.sleep(5)
     try:
-        r = subprocess.run(["curl", "-sS", "-L", "-m", "60", "-A", UA["User-Agent"], url], capture_output=True, timeout=90)
-        if r.returncode == 0 and r.stdout: return r.stdout.decode("utf-8", "replace")
-    except Exception:
-        pass
-    try:
-        return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "replace")
+        last = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "replace")
+        if want is None or want(last): return last
     except Exception as e:
         fail("couldn't fetch %s (%s)" % (url, e))
+    return last
 
 def fail(msg):
     print("update_gilt_prices: " + msg + " – nothing changed.", file=sys.stderr)
@@ -48,7 +58,7 @@ def coupon(name):
     return round(c, 4)
 
 def dmo(path=None):
-    xml = (open(path, encoding="utf-8").read() if path else get(DMO_URL)).strip()
+    xml = (open(path, encoding="utf-8").read() if path else get(DMO_URL, lambda t: "<View_GILTS_IN_ISSUE" in t)).strip()
     if not xml.startswith("<"): fail("DMO D1A report didn't return XML")
     try: root = ET.fromstring(xml)
     except ET.ParseError: fail("DMO D1A report isn't valid XML (perhaps a bot check page)")
@@ -67,7 +77,7 @@ def dmo(path=None):
     return out, cob
 
 def hl():
-    s = get(HL_URL)
+    s = get(HL_URL, lambda t: "GB00" in t)
     t = re.sub(r"<script.*?<\/script>|<style.*?</style>", "", s, flags=re.S)
     t = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " | ", t)))
     t = re.sub(r"(\|\s*)+", "| ", t)

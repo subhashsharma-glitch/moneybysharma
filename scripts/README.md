@@ -59,13 +59,34 @@ The @moneybysharma weekly topic calendar is data-driven:
 
 ## Gilt calculator and Gilt ladder calculator (calculators/gilt-calculator.html, calculators/gilt-ladder.html)
 
-Built by `scripts/pages39.py` (exec'd from pages32.py, so both join the calculators index, search and the sitemap); the sums are
-`DEFS.giltcalc` and `DEFS.giltladder` in `assets/calc-pro.js`. Data: `data/gilt-prices.json` = DMO gilts in issue (report D1A,
-conventional only) plus a dated snapshot of clean prices from Hargreaves Lansdown's UK gilt price list, matched by ISIN. To refresh:
+Built by `scripts/pages39.py` (exec'd from pages32.py, so both join the calculators index, search and the sitemap). The sums are
+`DEFS.giltcalc` and `DEFS.giltladder` in `assets/calc-pro.js`. Data: `data/gilt-prices.json`, which holds the DMO gilts in issue
+(report D1A, conventional gilts only) plus a dated snapshot of clean prices from Hargreaves Lansdown's UK gilt price list
+(https://www.hl.co.uk/shares/corporate-bonds-gilts/bond-prices/uk-gilts), matched by ISIN. The pages show the checked date and time
+and warn readers when the prices are more than 3 days old.
 
-    python3 scripts/update_gilt_prices.py --dry-run          # fetch, check, print; writes nothing
-    python3 scripts/update_gilt_prices.py                    # write the JSON (then rebuild)
-    python3 scripts/update_gilt_prices.py --dmo-file D1A.xml # if the DMO site shows a bot check, save the XML by hand first
+### Weekday price refresh (step by step, from a fresh clone)
 
-Never invents a value: it exits 1 and changes nothing if a page can't be parsed, a price is out of range or fewer than 80% of gilts
-get a price. The pages show the checked date and warn when prices are more than 3 days old. Tax dates: `_G39_TAX_CHK` in pages39.py.
+Run everything from the repo root, in a fresh clone or worktree of origin/main (not someone's working copy). Commit as
+"Subhash Sharma" <334298032+subhashsharma-glitch@users.noreply.github.com>, wrap git in `timeout`, never force-push.
+
+    timeout 60 git fetch origin && git checkout -B gilt-refresh origin/main
+    python3 scripts/update_gilt_prices.py --dry-run   # 1. fetch and check; prints the counts and a few prices; writes nothing
+    python3 scripts/update_gilt_prices.py             # 2. writes data/gilt-prices.json and tests/gilt-hl-ytm-check.json
+    python3 scripts/build.py && python3 scripts/garmin_chrome.py   # 3. rebuild the site
+    git status --short                                # 4. expect only: data/gilt-prices.json, tests/gilt-hl-ytm-check.json,
+                                                      #    calculators/gilt-calculator.html, calculators/gilt-ladder.html
+    git checkout -- <any other changed file>          # 5. revert unrelated churn (weekly topic, Kids Corner daily item, tools/garmin-insights)
+    git commit -am "Gilt prices: HL snapshot checked <YYYY-MM-DD HH:MM>"
+    timeout 60 git fetch origin && timeout 60 git rebase origin/main   # paper-trades pushes every 4 hours around :23
+    timeout 120 git push origin HEAD:main
+
+What the script checks (it never invents a value): if the DMO or HL page can't be fetched or parsed, any HL row's coupon or
+maturity doesn't match the DMO's, any price is outside 1–200, or fewer than 80% of gilts get a price, it prints the reason,
+exits 1 and changes nothing. In that case stop: don't commit, and the site keeps the last good snapshot. A gilt with no HL
+price is kept with "price": null, and the page asks the reader to type the price.
+
+The DMO site sometimes shows a bot-check page instead of the XML; the script retries with a few user agents. If it still
+fails, save the D1A XML from https://www.dmo.gov.uk/data/XmlDataReport?reportCode=D1A by hand and run
+`python3 scripts/update_gilt_prices.py --dmo-file D1A.xml`. The box clock is UK time, so the checked date/time is UK time.
+Tax dates on the pages are `_G39_TAX_CHK` in pages39.py; update them only after re-checking the GOV.UK/HMRC pages listed there.
