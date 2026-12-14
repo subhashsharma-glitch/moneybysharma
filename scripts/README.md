@@ -56,3 +56,16 @@ The @moneybysharma weekly topic calendar is data-driven:
 - **To add weeks:** append entries to `weeks` in the JSON (keep `week` numbers in order), then run `python3 scripts/build.py && python3 scripts/garmin_chrome.py`, check the page, commit and push. The sitemap and search index update automatically.
 - **Missing pages:** if `page` is empty or doesn't match a page in the build, the topic shows "Page coming soon" with no link (never a 404). The build prints the weeks that are "coming soon". When the guide exists, just rebuild.
 - **Current week:** highlighted at build time (fallback without JavaScript) and again in the browser by the Europe/London date, so the highlight moves each Monday without a rebuild. Rebuild occasionally anyway, so the no-JS fallback stays current.
+
+## Gilt calculator and Gilt ladder calculator (calculators/gilt-calculator.html, calculators/gilt-ladder.html)
+
+Built by `scripts/pages39.py` (exec'd from pages32.py, so both join the calculators index, search and the sitemap); the sums are
+`DEFS.giltcalc` and `DEFS.giltladder` in `assets/calc-pro.js`. Data: `data/gilt-prices.json` = DMO gilts in issue (report D1A,
+conventional only) plus a dated snapshot of clean prices from Hargreaves Lansdown's UK gilt price list, matched by ISIN. To refresh:
+
+    python3 scripts/update_gilt_prices.py --dry-run          # fetch, check, print; writes nothing
+    python3 scripts/update_gilt_prices.py                    # write the JSON (then rebuild)
+    python3 scripts/update_gilt_prices.py --dmo-file D1A.xml # if the DMO site shows a bot check, save the XML by hand first
+
+Never invents a value: it exits 1 and changes nothing if a page can't be parsed, a price is out of range or fewer than 80% of gilts
+get a price. The pages show the checked date and warn when prices are more than 3 days old. Tax dates: `_G39_TAX_CHK` in pages39.py.

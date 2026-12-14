@@ -330,6 +330,215 @@
       example: "A home of " + P + " with " + hd + " HD stream" + (hd === 1 ? "" : "s") + " and " + ca + " video call" + (ca === 1 ? "" : "s") + " at once uses about " + Math.round(r.base) + " Mbps at peak, so with headroom look for about " + need + " Mbps." };
   };
 
+  /* ---------- Gilt calculator and Gilt ladder calculator ----------
+     Own sums: coupon dates counted back from maturity, settlement the next working day (T+1, weekends skipped),
+     accrued interest on actual days in the coupon period (negative if bought ex-dividend), yields compounded
+     twice a year (the DMO convention), coupons taxed by UK tax year with any savings allowance left, gain to £100 untaxed. */
+  var GD = null; (function () { var el = $("gilt-data"); if (el) try { GD = JSON.parse(el.textContent); } catch (e) { GD = null; } })();
+  var DAY = 864e5, BYISIN = {};
+  if (GD) GD.gilts.forEach(function (x) { BYISIN[x.isin] = x; });
+  function utc(y, m, d) { return new Date(Date.UTC(y, m, d)); }
+  function pdate(s) { return new Date(s + "T00:00:00Z"); }
+  function isoD(dt) { return dt.toISOString().slice(0, 10); }
+  var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function nice(dt) { return dt.getUTCDate() + " " + MON[dt.getUTCMonth()] + " " + dt.getUTCFullYear(); }
+  function addM(dt, m) { var y = dt.getUTCFullYear(), mo = dt.getUTCMonth() + m, last = new Date(Date.UTC(y, mo + 1, 0)).getUTCDate(); return utc(y, mo, Math.min(dt.getUTCDate(), last)); }
+  function bizBack(dt, n) { var x = new Date(dt.getTime()); while (n > 0) { x = new Date(x.getTime() - DAY); var w = x.getUTCDay(); if (w !== 0 && w !== 6) n--; } return x; }
+  function settleDay() { var t = new Date(), x = utc(t.getFullYear(), t.getMonth(), t.getDate()); do { x = new Date(x.getTime() + DAY); } while (x.getUTCDay() === 0 || x.getUTCDay() === 6); return x; }
+  // Cash flows per £100 nominal from settlement to maturity
+  function gflows(cp, mat, settle, exIso) {
+    var k = 0, dates = [], d = mat;
+    while (d > settle) { dates.unshift(d); k++; d = addM(mat, -6 * k); }
+    if (!dates.length) return null;
+    var prev = d, next = dates[0], per = next - prev, c = cp / 2, ex = bizBack(next, 7);
+    if (exIso) { var e = pdate(exIso); if (e > prev && e < next) ex = e; }
+    var exdiv = settle >= ex, f0 = (next - settle) / per;
+    return { accrued: exdiv ? -c * (next - settle) / per : c * (settle - prev) / per, exdiv: exdiv, half: c, next: next, prev: prev,
+      flows: dates.map(function (dt, i) { return { date: dt, t: f0 + i, coupon: i === 0 && exdiv ? 0 : c, red: i === dates.length - 1 ? 100 : 0 }; }) };
+  }
+  function bisect(fn, lo, hi) { for (var i = 0; i < 200; i++) { var mid = (lo + hi) / 2; if (fn(mid) > 0) lo = mid; else hi = mid; } return (lo + hi) / 2; }
+  // Yield compounded twice a year: flows [{t (half-years), v}], cost now
+  function ySemi(flows, cost) { return bisect(function (y) { return flows.reduce(function (s, f) { return s + f.v / Math.pow(1 + y / 2, f.t); }, 0) - cost; }, -0.95, 3); }
+  // Annual effective yield: flows [{yr (years), v}]
+  function yAnnual(flows, cost) { return bisect(function (y) { return flows.reduce(function (s, f) { return s + f.v / Math.pow(1 + y, f.yr); }, 0) - cost; }, -0.95, 3); }
+  function taxYear(dt) { var y = dt.getUTCFullYear(); return dt >= utc(y, 3, 6) ? y : y - 1; }
+  var RISE = utc(2027, 3, 6); // 6 April 2027: announced savings rates (Budget 2026, not law yet)
+  function rateAt(band, dt) { var p = String(band).split(">"), a = parseFloat(p[0]), b = p.length > 1 ? parseFloat(p[1]) : a; return (dt >= RISE ? b : a) / 100; }
+  function taxCoupons(items, band, psa) { var used = {}; return items.map(function (it) { var x = Math.max(0, it.taxable != null ? it.taxable : it.amt), ty = taxYear(it.date), u = used[ty] || 0, free = Math.max(0, Math.min(x, psa - u)); used[ty] = u + free; return (x - free) * rateAt(band, it.date); }); }
+  // Coupon items for a holding: {date, amt (cash), taxable, fi (flow index)}. With the Accrued Income Scheme, accrued interest
+  // paid comes off the first coupon before tax; bought ex-dividend, the interest taken off the price is taxed at the next coupon date.
+  function couponItems(F, nom, ais) {
+    var out = [];
+    F.flows.forEach(function (f, i) {
+      var amt = nom * f.coupon / 100, taxable = amt;
+      if (i === 0 && ais) taxable = F.exdiv ? nom * -F.accrued / 100 : Math.max(0, amt - nom * F.accrued / 100);
+      if (amt > 0 || taxable > 0) out.push({ date: f.date, amt: amt, taxable: taxable, fi: i });
+    });
+    return out;
+  }
+  function aisOn(mode, nomTotal) { return mode === "yes" || (mode === "auto" && nomTotal > 5000); }
+  function avgRate(band, dates) { if (!dates.length) return rateAt(band, new Date()); return dates.reduce(function (s, dt) { return s + rateAt(band, dt); }, 0) / dates.length; }
+  var BANDS = [["0", "0% (allowances cover it, or ISA/SIPP)"], ["20", "20% basic rate"], ["40", "40% higher rate"], ["45", "45% additional rate"], ["20>24", "20%, then 24% from Apr 2027*"], ["40>44", "40%, then 44% from Apr 2027*"], ["45>49", "45%, then 49% from Apr 2027*"]];
+  function bandName(b) { for (var i = 0; i < BANDS.length; i++) if (BANDS[i][0] === b) return BANDS[i][1]; return b + "%"; }
+  function bandShort(b) { return String(b).replace(">", "% then ") + "%"; }
+  function yrFrac(dt) { var y = dt.getUTCFullYear(); return y + (dt - utc(y, 0, 1)) / (utc(y + 1, 0, 1) - utc(y, 0, 1)); }
+  function p2(x) { return isFinite(x) ? (x * 100).toFixed(2) + "%" : "\u2013"; }
+  function priceAge() { if (!GD || !GD.pricesChecked) return ""; var t = new Date(), today = utc(t.getFullYear(), t.getMonth(), t.getDate()), n = Math.round((today - pdate(GD.pricesChecked)) / DAY); return n > 3 ? " These prices are " + n + " days old." : ""; }
+  function stackBars(el, cats, series, opt) {
+    var w = Math.max(280, el.clientWidth || 600), narrow = w < 520, h = narrow ? 250 : 300, pl = narrow ? 50 : 62, pr = 10, pt = 14, pb = 30, iw = w - pl - pr, ih = h - pt - pb;
+    var tot = cats.map(function (_, i) { return series.reduce(function (a, s) { return a + Math.max(0, s.values[i]); }, 0); });
+    var ymax = niceMax(Math.max.apply(null, tot.concat([0])));
+    function Y(v) { return pt + ih * (1 - v / ymax); }
+    var o = svgEl(w, h, opt.label), n = cats.length, gw = iw / n, bw = Math.max(2, Math.min(46, gw * 0.72)), k = Math.max(1, Math.ceil(n / (narrow ? 6 : 12)));
+    for (var gn = gridN(0, ymax), i = 0; i <= gn; i++) { var gv = ymax * i / gn, gy = Y(gv); o += '<line x1="' + pl + '" x2="' + (w - pr) + '" y1="' + gy.toFixed(1) + '" y2="' + gy.toFixed(1) + '" stroke="' + COL.line + '"/>' + tx(pl - 6, gy + 4, opt.yFmt(gv), { anchor: "end", size: narrow ? 11 : 12 }); }
+    cats.forEach(function (c, j) { var x = pl + gw * (j + 0.5) - bw / 2, base = 0;
+      series.forEach(function (s) { var v = Math.max(0, s.values[j]); if (v <= 0) return; var y0 = Y(base + v), y1 = Y(base); o += '<rect x="' + x.toFixed(1) + '" y="' + y0.toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + Math.max(0.5, y1 - y0).toFixed(1) + '" fill="' + s.color + '"/>'; base += v; });
+      if (j % k === 0) o += tx(pl + gw * (j + 0.5), h - 9, String(c), { anchor: "middle", size: narrow ? 11 : 12 }); });
+    el.innerHTML = o + "</svg>";
+  }
+
+  DEFS.giltcalc = function (g) {
+    var mat = g.s("gc-mat"); if (!mat) return { ok: false };
+    var md = pdate(mat), st = settleDay();
+    if (!(md > st)) return { ok: false, msg: "This gilt matures before a purchase made now would settle. Pick a later date." };
+    var price = g.n("gc-price"), cp = g.n("gc-coupon"), band = g.s("gc-band"), mode = g.s("gc-mode"), amt = g.n("gc-amt"), psa = Math.max(0, g.n("gc-psa") || 0), fee = Math.max(0, g.n("gc-fee") || 0), aisM = g.s("gc-ais") || "auto";
+    if (!(price > 0)) return { ok: false, msg: "Enter the clean price your broker shows to see the result." };
+    if (!(cp >= 0) || !(amt > 0)) return { ok: false };
+    var pick = BYISIN[g.s("gc-pick")], same = pick && Math.abs(pick.coupon - cp) < 1e-9 && pick.maturity === mat;
+    var F = gflows(cp, md, st, same ? pick.exDiv : null), dirty = price + F.accrued, name = same ? pick.name : cp + "% gilt maturing " + nice(md);
+    var nom = mode === "nominal" ? amt : Math.floor((amt - fee) / dirty * 1e4) / 100;
+    if (!(nom > 0)) return { ok: false, msg: "The amount doesn't cover the dealing charge." };
+    var cost = nom * dirty / 100 + fee, ais = aisOn(aisM, nom);
+    function taxByFlow(n2, b, aisF) { var its = couponItems(F, n2, aisF), tx2 = taxCoupons(its, b, psa), per = F.flows.map(function () { return 0; }); its.forEach(function (it, q) { per[it.fi] += tx2[q]; }); return per; }
+    function run(b, pr) {
+      var dp = pr + F.accrued, cst = mode === "nominal" ? nom * dp / 100 + fee : cost, n2 = mode === "nominal" ? nom : Math.floor((amt - fee) / dp * 1e4) / 100;
+      var per = taxByFlow(n2, b, aisOn(aisM, n2)), txTot = per.reduce(function (s, x) { return s + x; }, 0), cpn = F.flows.reduce(function (s, f) { return s + n2 * f.coupon / 100; }, 0);
+      var net = F.flows.map(function (f, i) { return { t: f.t, v: n2 * (f.coupon + f.red) / 100 - per[i] }; });
+      var gry = ySemi(F.flows.map(function (f) { return { t: f.t, v: f.coupon + f.red }; }), dp), ns = ySemi(net, cst), ne = Math.pow(1 + ns / 2, 2) - 1;
+      var tE = psa > 0 ? (cpn > 0 ? txTot / cpn : 0) : avgRate(b, F.flows.filter(function (f) { return f.coupon > 0; }).map(function (f) { return f.date; }));
+      return { gry: gry, gryA: Math.pow(1 + gry / 2, 2) - 1, net: ne, eq: tE < 1 ? ne / (1 - tE) : NaN, tax: txTot, cost: cst, nom: n2 };
+    }
+    var r = run(band, price), taxes = taxByFlow(nom, band, ais);
+    var cg = F.flows.reduce(function (s, f) { return s + nom * f.coupon / 100; }, 0), tt = taxes.reduce(function (s, x) { return s + x; }, 0), gain = nom - nom * price / 100, back = cg - tt + nom;
+    var rows = [], cum = 0, cumG = 0, ptsN = [[yrFrac(st), 0]], ptsG = [[yrFrac(st), 0]];
+    F.flows.forEach(function (f, i) {
+      var c = nom * f.coupon / 100, tax = taxes[i], red = nom * f.red / 100, get = c - tax + red, x = yrFrac(f.date);
+      ptsN.push([x, cum]); ptsG.push([x, cumG]); cum += get; cumG += c + red; ptsN.push([x, cum]); ptsG.push([x, cumG]);
+      rows.push({ cells: [nice(f.date), i === 0 && F.exdiv ? "\u2013 (bought ex-dividend)" : money(c), tax ? "\u2212" + money(tax) : money(0), red ? money(red) : "", money(get), money(cum)] });
+    });
+    rows.push({ tot: 1, cells: ["Total", money(cg), tt ? "\u2212" + money(tt) : money(0), money(nom), money(back), ""] });
+    var bl = BANDS.map(function (b) { return b[0]; }), prices = uniqSort([price - 2, price - 1, price, price + 1, price + 2].filter(function (x) { return x > 0; }));
+    var acc = F.accrued < 0 ? "minus " + money(-F.accrued) + " accrued interest (bought ex-dividend)" : "+ " + money(F.accrued) + " accrued interest";
+    return { ok: true, head: p2(r.net), unit: "a year after tax", sub: "Holding " + money(nom) + " nominal of " + name + " until " + nice(md) + ": coupons of " + money(cg) + " before tax (" + money(tt) + " tax at " + bandShort(band) + "), plus " + (gain >= 0 ? "a gain of " + money(gain) + " with no Capital Gains Tax" : "a capital loss of " + money(-gain)) + " when it repays " + money(nom) + ".",
+      extra: ais ? (F.exdiv ? "Accrued Income Scheme: you're buying ex-dividend, so the " + money(nom * -F.accrued / 100) + " taken off the price is taxed as income on " + nice(F.next) + "." : "Accrued Income Scheme: the " + money(nom * F.accrued / 100) + " of accrued interest you pay is taken off the first coupon before tax.") : (F.accrued !== 0 && aisM === "auto" ? "The Accrued Income Scheme isn't applied, as the nominal is £5,000 or less. If your gilts and other securities add up to more than £5,000 nominal, change this under More options." : ""),
+      cards: [["Yield before tax", p2(r.gryA), "A yearly rate. Gross redemption yield as usually quoted: " + p2(r.gry)], ["Equivalent savings rate", p2(r.eq), "The AER a savings account would need to match it after the same tax"], ["You pay", money(cost), "Dirty price " + money(dirty) + " per £100: clean " + money(price) + " " + acc + (fee ? ", plus " + money(fee) + " dealing" : "")],
+        ["Nominal you'd hold", money(nom), "Repaid in full on " + nice(md)], ["Coupons before tax", money(cg), "Tax on them: " + money(tt)], [gain >= 0 ? "Gain at maturity (no CGT)" : "Loss at maturity", money(Math.abs(gain)), "£100 repaid against a clean price of " + money(price)], ["Total back after tax", money(back), "That's " + money(back - cost) + " more than you pay"]],
+      chart: function (el) { lineChart(el, [{ color: COL.grey, dash: "6 4", pts: ptsG }, { color: COL.teal, width: 3, fill: 1, pts: ptsN }], { label: "Line chart: money back over time. After tax it adds up to " + money(back) + " by " + nice(md) + ", against " + money(cost) + " paid.", xFmt: function (v) { return String(Math.round(v)); }, yFmt: kfmt, hline: { y: cost, label: "You pay " + m0(cost) } }); },
+      legend: [{ name: "Money back after tax, added up", color: COL.teal, value: money(back) }, { name: "Before tax", color: COL.grey, dash: 1, value: money(cg + nom) }, { name: "What you pay", color: COL.red, dash: 1, value: money(cost) }],
+      table: { cols: ["Date", "Coupon", "Tax", "Repayment", "You get", "Running total"], rows: rows },
+      sens: [{ title: "Other tax rates", note: "Same gilt, price and amount. * Rates announced at Budget 2026 for savings income from 6 April 2027; not law yet.", cols: ["Tax on coupons", "Yield after tax", "Equivalent savings rate", "Tax over the life"], rows: bl.map(function (b) { var q = run(b, price); return { hi: b === band, cells: [bandName(b) + (b === band ? " (yours)" : ""), p2(q.net), b === "0" ? p2(q.net) : p2(q.eq), money(q.tax)] }; }) },
+        { title: "If the price were different", note: "Same gilt and tax rate. Clean price per £100 nominal. Yields are yearly rates; the gross redemption yield is shown the way gilt yields are usually quoted.", cols: ["Clean price", "Gross redemption yield (as quoted)", "Yield before tax", "Yield after tax", "Equivalent savings rate"], rows: prices.map(function (x) { var q = run(band, x); return { hi: Math.abs(x - price) < 1e-9, cells: [money(x) + (Math.abs(x - price) < 1e-9 ? " (yours)" : ""), p2(q.gry), p2(q.gryA), p2(q.net), p2(q.eq)] }; }) }],
+      example: money(mode === "nominal" ? cost : amt, 0) + " in " + name + " at a clean price of " + money(price) + " buys about " + money(nom, 0) + " nominal. Held to " + nice(md) + ", it yields about " + p2(r.gryA) + " a year before tax and " + p2(r.net) + " after " + bandShort(band) + " tax on the coupons." };
+  };
+
+  var GL_KEY = null;
+  function glSync(y1, y2, st) {
+    var key = y1 + "-" + y2 + "-" + isoD(st), box = $("gl-rungs"); if (!box) return;
+    if (key === GL_KEY) return; GL_KEY = key;
+    var h = "";
+    for (var y = y1; y <= y2; y++) {
+      var gs = GD.gilts.filter(function (x) { return +x.maturity.slice(0, 4) === y && pdate(x.maturity) > st; });
+      if (!gs.length) { h += '<div class="gl-rung gl-none"><span class="gl-y">' + y + '</span><span class="gl-nog">No conventional gilt matures in ' + y + ". This year gets coupons only.</span></div>"; continue; }
+      h += '<div class="gl-rung"><label class="gl-y" for="gl-r-' + y + '">' + y + '</label><select id="gl-r-' + y + '" data-noq>' + gs.map(function (x, i) { return '<option value="' + x.isin + '"' + (i ? "" : " selected") + ">" + esc(x.name) + " (" + nice(pdate(x.maturity)) + ")</option>"; }).join("") +
+        '</select><label class="sr" for="gl-p-' + y + '">Clean price for the ' + y + ' gilt (£ per £100)</label><span class="gl-pw"><span aria-hidden="true">£</span><input id="gl-p-' + y + '" type="number" step="0.001" min="1" inputmode="decimal" data-noq data-isin="' + gs[0].isin + '" value="' + (gs[0].price == null ? "" : gs[0].price) + '"></span></div>';
+    }
+    box.innerHTML = h;
+  }
+  DEFS.giltladder = function (g) {
+    if (!GD) return { ok: false, msg: "The gilt list didn't load. Try reloading the page." };
+    var mode = g.s("gl-mode"), amt = g.n("gl-amt"), need = g.n("gl-need"), y1 = parseInt(g.s("gl-first"), 10), y2 = parseInt(g.s("gl-last"), 10), band = g.s("gl-band"), psa = Math.max(0, g.n("gl-psa") || 0), fee = Math.max(0, g.n("gl-fee") || 0), aisM = g.s("gl-ais") || "auto";
+    var wa = $("gl-amt-w"), wn = $("gl-need-w"); if (wa && wn) { wa.hidden = mode === "need"; wn.hidden = mode !== "need"; }
+    if (!(y2 >= y1)) return { ok: false, msg: "The last year needs to be the same as the first year or later." };
+    if (mode === "need" ? !(need > 0) : !(amt > 0)) return { ok: false };
+    var st = settleDay(); glSync(y1, y2, st);
+    var R = [];
+    for (var y = y1; y <= y2; y++) {
+      var sel = $("gl-r-" + y); if (!sel) continue;
+      var gi = BYISIN[sel.value], pin = $("gl-p-" + y);
+      if (pin.getAttribute("data-isin") !== gi.isin) { pin.setAttribute("data-isin", gi.isin); pin.value = gi.price == null ? "" : gi.price; }
+      var pr = parseFloat(pin.value); if (!(pr > 0)) return { ok: false, msg: "Enter a clean price for the " + y + " gilt." };
+      var F = gflows(gi.coupon, pdate(gi.maturity), st, gi.exDiv); R.push({ year: y, g: gi, price: pr, F: F, dirty: pr + F.accrued });
+    }
+    if (!R.length) return { ok: false, msg: "No conventional gilt matures in the years you picked." };
+    function inYear(F, yy, what) { return F.flows.reduce(function (s, f) { return s + (f.date.getUTCFullYear() === yy ? f[what] : 0); }, 0); }
+    var k = R.length, X = null;
+    if (mode === "even") { R.forEach(function (r) { r.nom = Math.max(0, Math.floor((amt / k - fee) / r.dirty * 1e4) / 100); }); }
+    else {
+      for (var i = k - 1; i >= 0; i--) { var r = R[i], later = 0; for (var j = i + 1; j < k; j++) later += R[j].u * inYear(R[j].F, r.year, "coupon") / 100; r.u = Math.max(0, (1 - later) / ((100 + inYear(r.F, r.year, "coupon")) / 100)); }
+      var c1 = R.reduce(function (s, r) { return s + r.u * r.dirty / 100; }, 0);
+      X = mode === "need" ? need : (amt - fee * k) / c1;
+      if (!(X > 0)) return { ok: false, msg: "The amount doesn't cover the dealing charges." };
+      R.forEach(function (r) { r.nom = Math.floor(r.u * X * 100) / 100; });
+    }
+    var L = R.filter(function (r) { return r.nom > 0; });
+    if (!L.length) return { ok: false, msg: "The amount is too small to buy any gilts after dealing charges." };
+    var nomAll = L.reduce(function (s, r) { return s + r.nom; }, 0), ais = aisOn(aisM, nomAll);
+    function build(b) {
+      var items = [];
+      L.forEach(function (r, ri) { couponItems(r.F, r.nom, ais).forEach(function (it) { it.ri = ri; items.push(it); }); });
+      items.sort(function (a, c) { return a.date - c.date; });
+      var tx3 = taxCoupons(items, b, psa); items.forEach(function (it, q) { it.tax = tx3[q]; });
+      return items;
+    }
+    var cost = L.reduce(function (s, r) { return s + r.nom * r.dirty / 100 + fee; }, 0);
+    function summary(b) {
+      var items = build(b), fl = [], flG = [];
+      items.forEach(function (it) { var yr = (it.date - st) / (365.25 * DAY); fl.push({ yr: yr, v: it.amt - it.tax }); flG.push({ yr: yr, v: it.amt }); });
+      L.forEach(function (r) { var md = pdate(r.g.maturity), yr = (md - st) / (365.25 * DAY); fl.push({ yr: yr, v: r.nom }); flG.push({ yr: yr, v: r.nom }); });
+      var tax = items.reduce(function (s, it) { return s + it.tax; }, 0), cpn = items.reduce(function (s, it) { return s + it.amt; }, 0);
+      var net = yAnnual(fl, cost), gross = yAnnual(flG, cost), tE = psa > 0 ? (cpn > 0 ? tax / cpn : 0) : avgRate(b, items.filter(function (it) { return it.amt > 0; }).map(function (it) { return it.date; }));
+      return { items: items, net: net, gross: gross, eq: tE < 1 ? net / (1 - tE) : NaN, tax: tax, cpn: cpn };
+    }
+    var S = summary(band), nomT = L.reduce(function (s, r) { return s + r.nom; }, 0), gain = L.reduce(function (s, r) { return s + r.nom * (100 - r.price) / 100; }, 0), back = S.cpn - S.tax + nomT;
+    var y0 = st.getUTCFullYear(), last = Math.max.apply(null, L.map(function (r) { return +r.g.maturity.slice(0, 4); })), yrs = [], byY = {};
+    for (var yy = y0; yy <= last; yy++) { yrs.push(yy); byY[yy] = { c: 0, t: 0, red: 0 }; }
+    S.items.forEach(function (it) { var b = byY[it.date.getUTCFullYear()]; b.c += it.amt; b.t += it.tax; });
+    L.forEach(function (r) { byY[+r.g.maturity.slice(0, 4)].red += r.nom; });
+    while (yrs.length > 1 && !(byY[yrs[0]].c + byY[yrs[0]].red > 0)) yrs.shift();
+    var run = 0, rows = yrs.map(function (yy) { var b = byY[yy], get = b.c - b.t + b.red; run += get; return { cells: [String(yy), money(b.c, 0), b.t ? "\u2212" + money(b.t, 0) : money(0, 0), b.red ? money(b.red, 0) : "", money(b.c + b.red, 0), money(get, 0), money(run, 0)] }; });
+    rows.push({ tot: 1, cells: ["Total", money(S.cpn, 0), S.tax ? "\u2212" + money(S.tax, 0) : money(0, 0), money(nomT, 0), money(S.cpn + nomT, 0), money(back, 0), ""] });
+    var rungRows = L.map(function (r, ri) {
+      var its = S.items.filter(function (it) { return it.ri === ri; }), cpnN = its.reduce(function (s, it) { return s + it.amt - it.tax; }, 0), c0 = r.nom * r.dirty / 100 + fee;
+      var yl = yAnnual(its.map(function (it) { return { yr: (it.date - st) / (365.25 * DAY), v: it.amt - it.tax }; }).concat([{ yr: (pdate(r.g.maturity) - st) / (365.25 * DAY), v: r.nom }]), c0);
+      return { cells: [String(r.year), r.g.name, money(r.price), money(r.nom, 0), money(c0, 0), money(cpnN, 0), money(r.nom * (100 - r.price) / 100, 0), p2(yl)] };
+    });
+    var bl = BANDS.map(function (b) { return b[0]; }), span = L[0].year === L[L.length - 1].year ? String(L[0].year) : L[0].year + " to " + L[L.length - 1].year;
+    var gaps = []; for (var q = y1; q <= y2; q++) if (!$("gl-r-" + q)) gaps.push(q);
+    var lead = mode === "need" ? "To get about " + m0(X) + " a year before tax from " + span + ", you'd put in about " + m0(cost) + " today, across " + L.length + " gilts."
+      : m0(cost) + " spread across " + L.length + " gilts maturing " + span + (mode === "level" ? ", sized so each year pays back about " + m0(X) + " before tax," : "") + " brings back " + m0(S.cpn - S.tax) + " in coupons after tax, plus " + m0(nomT) + " as the gilts repay.";
+    return { ok: true, extra: ais ? "Accrued Income Scheme applied: the accrued interest you pay on each gilt is taken off its first coupon before tax." : "The Accrued Income Scheme isn't applied, as the total nominal is £5,000 or less. Change this under More options if your securities add up to more.", head: p2(S.net), unit: "a year after tax", sub: lead + (gaps.length ? " No gilt matures in " + gaps.join(", ") + "." : ""),
+      cards: [["You put in", m0(cost), "Clean prices plus accrued interest" + (fee ? " and dealing charges" : "")], ["Total back after tax", m0(back), m0(back - cost) + " more than you put in"], ["Coupons before tax", m0(S.cpn), "Tax on them: " + m0(S.tax)], [gain >= 0 ? "Gain as the gilts repay (no CGT)" : "Loss as the gilts repay", m0(Math.abs(gain)), "£100 repaid for each £100 nominal"], ["Yield before tax", p2(S.gross), "A year, for the whole ladder"], ["Equivalent savings rate", p2(S.eq), "The AER a savings account would need, after the same tax"]].concat(X ? [["Cash each year from " + span, m0(X), "Before tax, in the years a gilt repays"]] : []),
+      chart: function (el) { stackBars(el, yrs, [{ name: "Gilts repaid", color: COL.teal, values: yrs.map(function (yy) { return byY[yy].red; }) }, { name: "Coupons after tax", color: COL.accent, values: yrs.map(function (yy) { return byY[yy].c - byY[yy].t; }) }], { label: "Bar chart: cash back each year from " + yrs[0] + " to " + yrs[yrs.length - 1] + ". In total " + m0(nomT) + " repaid and " + m0(S.cpn - S.tax) + " in coupons after tax.", yFmt: kfmt }); },
+      legend: [{ name: "Gilts repaid", color: COL.teal, value: m0(nomT) }, { name: "Coupons after tax", color: COL.accent, value: m0(S.cpn - S.tax) }],
+      table: { cols: ["Year", "Coupons", "Tax", "Repaid", "Cash before tax", "Cash after tax", "Running total"], rows: rows },
+      sens: [{ title: "Rung by rung", note: "The gilt in each year, what it costs and what it brings back after tax at " + bandShort(band) + ".", cols: ["Year", "Gilt", "Clean price", "Nominal", "Cost", "Coupons after tax", "Gain at maturity", "Yield after tax"], rows: rungRows },
+        { title: "Other tax rates", note: "Same gilts and amounts. * Rates announced at Budget 2026 for savings income from 6 April 2027; not law yet.", cols: ["Tax on coupons", "Yield after tax", "Tax over the life", "Total back after tax"], rows: bl.map(function (b) { var q2 = summary(b); return { hi: b === band, cells: [bandName(b) + (b === band ? " (yours)" : ""), p2(q2.net), m0(q2.tax), m0(q2.cpn - q2.tax + nomT)] }; }) }],
+      example: lead.replace(/\.$/, "") + ". That's about " + p2(S.net) + " a year after " + bandShort(band) + " tax." };
+  };
+  if (KEY === "giltcalc" || KEY === "giltladder") {
+    form.addEventListener("reset", function () { GL_KEY = null; });
+    var pnote = function () { return GD ? "Filled in from " + GD.priceSourceShort + ", checked " + GD.pricesCheckedNice + ". Prices change every trading day: use the price your broker shows." + priceAge() : ""; };
+    var ph = $("gc-price-h"); if (ph) ph.textContent = pnote();
+    var rh = $("gl-rungs-h"); if (rh) rh.textContent = "We fill in the first gilt to mature in each year, with its price from " + (GD ? GD.priceSourceShort + " (checked " + GD.pricesCheckedNice + ")" : "the price list") + ". That's a starting point, not a recommendation: change the gilt or type your broker's price." + priceAge();
+    // Drop gilts that mature before a purchase now would settle
+    var stl = settleDay(), gp = $("gc-pick");
+    if (gp) [].slice.call(gp.options).forEach(function (o) { var x = BYISIN[o.value]; if (x && !(pdate(x.maturity) > stl)) o.parentNode.removeChild(o); });
+    if (gp) gp.addEventListener("change", function () { var x = BYISIN[gp.value]; if (!x) return; $("gc-coupon").value = x.coupon; $("gc-mat").value = x.maturity; $("gc-price").value = x.price == null ? "" : x.price; if (ph) ph.textContent = x.price == null ? "No price on file for this gilt: enter the price your broker shows." : pnote(); });
+    var mo = $("gc-mode"), ah = $("gc-amt-h"), al = document.querySelector('label[for="gc-amt"]');
+    var modeTxt = function () { if (!mo) return; var nm = mo.value === "nominal"; if (al) al.textContent = nm ? "Nominal to hold (£)" : "Amount to invest (£)"; if (ah) ah.textContent = nm ? "The face value. It's what the gilt repays at maturity." : "The cash you'd spend, including accrued interest and any dealing charge."; };
+    if (mo) { mo.addEventListener("change", modeTxt); form.addEventListener("reset", function () { setTimeout(modeTxt, 0); }); modeTxt(); }
+  }
+
   /* ---------- render ---------- */
   var def = DEFS[KEY]; if (!def) return;
   var last = null;

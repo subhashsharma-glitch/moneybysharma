@@ -276,6 +276,7 @@ for _c in _C32:
     _c32_link(_c["guide"], _block, _c["fn"])
     _C32_INDEX_ITEMS.append((_c["fn"],) + _c["index"] + (_spec["key"],))
 
+exec(open("scripts/pages39.py").read())  # Gilt calculator + Gilt ladder calculator (own pages; join the index below)
 _c32_lis = "\n".join(
     f'<li><a class="card" href="/calculators/{fn.rsplit("/",1)[-1]}"><span class="cc-pic">{_CP_PIC[_CP_CHART[k][0]]}</span><h2>{name}</h2><p>{blurb}</p><span class="tag">{_CP_CHART[k][1]} · table · link to share</span></a></li>'
     for fn, name, blurb, k in _C32_INDEX_ITEMS
