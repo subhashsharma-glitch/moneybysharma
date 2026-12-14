@@ -5,7 +5,7 @@ Stdlib only. Run from the repo root:  python3 scripts/update_octopus_rates.py
  - Every figure comes straight from https://api.octopus.energy/v1/products/ (no keys needed).
  - Import rates are incl. VAT; export rates carry no VAT.
  - On ANY fetch or parse failure the script exits non-zero and leaves the JSON file untouched.
- - If nothing but the timestamp would change, the file is left alone (no noisy commits).
+ - The file is rewritten on every successful run, so updated_at is a visible 'rates checked' time even when no rate has changed.
  - Agile: average price for each UK half-hour of the day over the last 28 complete UK days of published prices.
 Used by .github/workflows/octopus-rates.yml (daily after Octopus publishes next-day Agile prices) and by hand.
 """
@@ -169,12 +169,6 @@ def main():
         "note": "Import rates are p/kWh including VAT, standing charges p/day including VAT, export rates p/kWh (no VAT). slots = 48 half-hours from 00:00 UK local time.",
         "import": imp, "export": exp,
     }
-    # keep the file as is when only the timestamp would change
-    try: old = json.load(open(OUT))
-    except Exception: old = None
-    def core(d): return None if d is None else {k: v for k, v in d.items() if k != "updated_at"}
-    if core(old) == core(data):
-        print("octopus rates unchanged (" + data["rates_for_uk_date"] + ")"); return 0
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     tmp = OUT + ".tmp"
     with open(tmp, "w") as f: json.dump(data, f, indent=1, sort_keys=False); f.write("\n")

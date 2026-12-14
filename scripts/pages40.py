@@ -1,11 +1,8 @@
-# pages40.py - "Octopus + Tesla Powerwall 3: which tariff and settings to choose" (PREVIEW, 14 Dec 2026).
-# Requested by Max (Chief of Staff) for Subhash; preview only: noindex, off the sitemap, out of site search.
-# Exec'd from build.py AFTER the search index is built (so it stays out of search), like the other preview pages.
+# pages40.py - "Octopus + Tesla Powerwall 3: which tariff and settings to choose" (LIVE, approved by Subhash 14 Dec 2026).
+# Exec'd from build.py before the search index so the page joins site search and the sitemap.
 # Rates: data/octopus-rates-F.json, written by scripts/update_octopus_rates.py (refreshed daily by .github/workflows/octopus-rates.yml).
 # The page loads that JSON at runtime (assets/octopus-powerwall.js) so it stays current without a rebuild; the same JSON is
 # baked into the page as a dated fallback, which is why the workflow commits this page's HTML together with the JSON.
-# Going live (after Subhash approves): move the exec line in build.py to before the search index (next to pages37), delete the PREVIEW_PAGES/noindex lines at the bottom,
-# and drop the 'Draft preview' card. The page then joins search and the sitemap.
 import json as _json
 _OP = "home-battery-octopus-powerwall-3.html"
 _OPD = _json.load(open("data/octopus-rates-F.json"))
@@ -27,7 +24,6 @@ pages[_OP] = page(_OP,
     "For homes with solar, a Tesla Powerwall 3 and an export tariff. How the Octopus options differ, what to set in the Tesla app for each, and a simple estimate of the yearly cost. Information only, not advice.")
  + W('''
 <style>.oct-cards{display:none;gap:.7rem;margin:.6rem 0}.oct-card{background:#e7f2ef;border-radius:10px;padding:.8rem .9rem}.oct-card h4{margin:0 0 .2rem;font-family:Georgia,serif;color:#0f4c45;font-size:1rem}.oct-card .big{font-family:Georgia,serif;font-size:1.6rem;color:#0f4c45;margin:.1rem 0 .4rem}.oct-card dl{margin:0;display:grid;grid-template-columns:1fr auto;gap:.15rem .8rem;font-size:.9rem}.oct-card dt{color:#4a5a57}.oct-card dd{margin:0;text-align:right}@media(max-width:720px){.oct-cards{display:grid}.oct-tbl{display:none}}</style>
-<div class="card" style="background:#fff7ec;border-left:5px solid #d9822b;margin:1rem 0"><p style="margin:0"><strong>Draft preview.</strong> This page is not published yet. It is hidden from search engines and not in the sitemap.</p></div>
 <p class="hint"><strong>This is information, not financial advice.</strong> MoneyBySharma is not authorised or regulated by the Financial Conduct Authority (FCA). Nothing here is a personal recommendation to choose any tariff, supplier, battery or installer. Tariffs, rates and eligibility rules change, and your own use will differ from our example. Check Octopus Energy's own pages before you switch.</p>
 
 <h2 id="who">Who this page is for</h2>
@@ -137,10 +133,7 @@ pages[_OP] = page(_OP,
 <p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>, <a href="ev-tariffs-off-peak-charging.html">EV tariffs and off-peak charging</a>.</p>
 <script type="application/json" id="oct-baked">''' + _baked + '''</script>
 '''), scripts=("octopus-powerwall.js",))
-# Preview only: noindex, not in the sitemap, not in site search (this file is exec'd after the search index is built).
-PREVIEW_PAGES.add(_OP)
-pages[_OP] = pages[_OP].replace('<link rel="icon"', '<meta name="robots" content="noindex"><link rel="icon"', 1)
-# Link from the Home battery hub (preview branch only, until the page is approved).
+# Link from the Home battery hub.
 _hub = pages["home-battery-hub.html"]
 _card = '<a class="card" href="' + _OP + '"><span class="tag">Guide</span><h2 style="margin:.4rem 0">Octopus + Tesla Powerwall 3: which tariff and settings to choose</h2><p>Intelligent Octopus Go, Octopus Flux or Agile with solar, a Powerwall 3 and an export tariff: how each works, the battery settings that go with it, live Octopus rates and a yearly cost estimator.</p><span class="btn">Read the guide →</span></a>\n</div>\n'
 if _card not in _hub:
