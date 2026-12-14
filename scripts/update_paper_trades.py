@@ -116,7 +116,9 @@ STAGE = ["data/paper-trades.json", "assets/search-index.json", "paper-trading.ht
          "feedback.html", "assets/feedback.js", "scripts/pages17.py",
          "assets/weekly.js",
          # PWA: sw.js only changes if the precached shell changes (its cache name is a hash), listed so a refresh never trips on it
-         "sw.js", "offline.html", "manifest.webmanifest"]
+         "sw.js", "offline.html", "manifest.webmanifest",
+         # Octopus + Powerwall 3 page: its data file is refreshed daily by .github/workflows/octopus-rates.yml, which commits the JSON and this page together
+         "data/octopus-rates-F.json", "home-battery-octopus-powerwall-3.html"]
 # Date-driven outputs: the weekly-topics calendar rolls over each Sunday (scripts/pages20.py), and deals expire (pages16), so a rebuild of an
 # unchanged origin/main can legitimately change these. They are only allowed if a rebuild BEFORE the new export is
 # copied in (a "rollover pre-build") already changes them, and that pre-build changes nothing outside this list.

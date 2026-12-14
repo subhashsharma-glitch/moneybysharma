@@ -153,7 +153,7 @@ def page(fn, title, desc, body, head="", scripts=()):
         if h == "gilts-hub.html" and fn in ("gilts-hub.html", "gilts.html", "what-is-a-gilt.html", "gilts-cgt-and-coupon-tax.html", "gilts-vs-fixed-rate-bonds-and-savings.html", "how-to-buy-gilts.html"):
             return True
         # Home battery top-level link stays current on the hub, the energy guide and the four battery articles (not the calculator)
-        if h == "home-battery-hub.html" and fn in ("home-battery-hub.html", "energy.html", "home-battery-payback-explained.html", "home-battery-time-of-use-tariffs.html", "home-battery-smart-export-guarantee.html", "home-battery-cost-vat-quotes.html"):
+        if h == "home-battery-hub.html" and fn in ("home-battery-hub.html", "energy.html", "home-battery-payback-explained.html", "home-battery-time-of-use-tariffs.html", "home-battery-smart-export-guarantee.html", "home-battery-cost-vat-quotes.html", "home-battery-octopus-powerwall-3.html"):
             return True
         # EV top-level link stays current on the hub, the electric cars guide and the four EV articles (not the calculator)
         if h == "ev-hub.html" and fn in ("ev-hub.html", "electric-cars.html", "ev-charging-cost-per-mile-explained.html", "ev-home-vs-public-charging-cost.html", "ev-tariffs-off-peak-charging.html", "ev-charging-calculator-limits.html"):
@@ -639,6 +639,7 @@ SEARCH_ENTRIES, SEARCH_BYTES = build_search(pages, SEARCH_EXTRA)
 print("search index:", len(SEARCH_ENTRIES), "entries,", SEARCH_BYTES, "bytes")
 if not HI_LIVE: exec(open("scripts/pages26.py").read())  # preview: after search so it stays out of it
 if not ENERGY_LIVE: exec(open("scripts/pages35.py").read())  # preview: energy articles, after search so they stay out of it
+exec(open("scripts/pages40.py").read())  # PREVIEW: Octopus + Powerwall 3 page (noindex, off the sitemap, out of search; after the search index; reads data/octopus-rates-F.json)
 exec(open("scripts/pages30.py").read())  # Kids Corner (sub-folder pages, kept out of search)
 exec(open("scripts/pages38.py").read())  # Pocket Town (Kids Corner Phase 1; in sitemap via KC_URLS, out of search like other KC pages)
 exec(open("scripts/pages33.py").read())  # email-confirmed thank-you page (after search so it stays out of it)
