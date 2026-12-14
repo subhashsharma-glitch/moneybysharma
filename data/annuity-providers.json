@@ -1,8 +1,8 @@
 {
  "source": "Which? annuity rates article (figures from the MoneyHelper annuity comparison tool)",
  "source_url": "https://www.which.co.uk/money/pensions-and-retirement/accessing-your-pensions/annuities/annuity-rates-aQGfH6W5n2rm",
- "quotes_dated": "2026-12-07",
- "checked": "2026-12-07",
+ "quotes_dated": "2026-12-14",
+ "checked": "2026-12-14",
  "purchase_price": 100000,
  "basis": "Healthy person, £100,000 purchase, CB23 postcode, paid annually in arrears; joint life partner is the same age and receives 50%. Which? says the figures are a guide only.",
  "scenarios": {
@@ -10,24 +10,24 @@
    "Single life, level": {
     "Aviva": 7850,
     "Canada Life": 8073,
-    "Just": 6723,
-    "Legal & General": 7862,
+    "Just": 6751,
+    "Legal & General": 7829,
     "Scottish Widows": 8187,
     "Standard Life": 8025
    },
    "Joint life (50%), level": {
     "Aviva": 7505,
     "Canada Life": 7697,
-    "Just": 6565,
-    "Legal & General": 7555,
+    "Just": 6630,
+    "Legal & General": 7562,
     "Scottish Widows": 7743,
     "Standard Life": 7604
    },
    "Joint life (50%), rising 3% a year": {
     "Aviva": 5341,
     "Canada Life": 5601,
-    "Just": 4771,
-    "Legal & General": 5543,
+    "Just": 4825,
+    "Legal & General": 5535,
     "Scottish Widows": 5715,
     "Standard Life": 5512
    }
@@ -36,24 +36,24 @@
    "Single life, level": {
     "Aviva": 8617,
     "Canada Life": 8786,
-    "Just": 7571,
-    "Legal & General": 8710,
+    "Just": 7640,
+    "Legal & General": 8678,
     "Scottish Widows": 9078,
     "Standard Life": 8762
    },
    "Joint life (50%), level": {
     "Aviva": 8293,
     "Canada Life": 8411,
-    "Just": 7080,
-    "Legal & General": 8315,
+    "Just": 7099,
+    "Legal & General": 8311,
     "Scottish Widows": 8592,
     "Standard Life": 8210
    },
    "Joint life (50%), rising 3% a year": {
     "Aviva": 6179,
     "Canada Life": 6382,
-    "Just": 5376,
-    "Legal & General": 6363,
+    "Just": 5390,
+    "Legal & General": 6327,
     "Scottish Widows": 6559,
     "Standard Life": 6186
    }
