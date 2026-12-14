@@ -406,9 +406,9 @@
         "</button></li>";
     }).join("");
     var g = DATA.galleryLink || {};
-    var off = '<p class="pt-offmap"><a href="' + esc(g.href || "../#meet-the-kids") + '">' +
-      esc(g.label || copy("copy.galleryLink", "See the kids' drawings")) + "</a>" +
-      (g.blurb ? " — " + esc(g.blurb) : "") + "</p>";
+    var off = '<div class="pt-offmap pt-agecard"><span class="pt-agecard-ic" aria-hidden="true">\uD83D\uDD8D\uFE0F</span><div class="pt-agecard-tx"><strong>' +
+      esc(g.label || copy("copy.galleryLink", "Ages 7 to 11")) + "</strong>" + (g.blurb ? "<span>" + esc(g.blurb) + "</span>" : "") +
+      '</div><a class="pt-btn pt-btn-orange" href="' + esc(g.href || "../ages-7-11/") + '">Open the ages 7 to 11 page</a></div>';
     /* H1 and the welcome paragraph live in the page hero only. Do not repeat them here. */
     return '<div class="pt-map-wrap">' + mapArt() +
       '<ul class="pt-map-zones">' + items + "</ul></div>" + off;

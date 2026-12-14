@@ -1,5 +1,8 @@
 # Kids Corner (exec'd from build.py after the search index). Data: data/kids-corner.json
-# Pages live in sub-folders (kids-corner/, kids-corner/<id>/), so relative links from page() get a ../ prefix.
+# Pages live in sub-folders (kids-corner/ages-7-11/, ...), so relative links from page() get a ../ prefix.
+# 14 Dec 2026 (Subhash): Kids Corner opens Pocket Town. The three per-child pages became ONE generic page for ages 7 to 11
+# (kids-corner/ages-7-11/, no names anywhere). The old URLs (/kids-corner/, /saachi/, /vedaant/, /arjun/, the Planet Junglor book)
+# are static redirect stubs: meta refresh + JS + canonical, noindex, not in the sitemap or the search index. GitHub Pages has no server redirects.
 import os as _kc_os, re as _kc_re
 KC = json.load(open("data/kids-corner.json"))
 KC_CSS = '''<style>
@@ -28,14 +31,6 @@ KC_CSS = '''<style>
 def _kc_fix(h, depth):
     pre = "../" * depth
     return _kc_re.sub(r'(\s(?:href|src|action)=")(?!https?:|mailto:|#|/|data:|\.\./)([^"]*)"', lambda m: f'{m.group(1)}{pre}{m.group(2)}"', h)
-def _kc_post(p, kid):
-    pdf = f'<p><a class="btn" href="kids-corner/{kid["id"]}/printables/{p["pdf"]}" download>{p.get("pdf_label","Download the printable (PDF)")}</a></p>' if p.get("pdf") else ""
-    if p.get("book"):
-        pdf = (f'<p><a class="btn" href="kids-corner/{kid["id"]}/{p["book"]["slug"]}/">📖 Read the picture book</a></p>'
-               + (f'<p class="kc-meta"><a href="kids-corner/{kid["id"]}/printables/{p["pdf"]}" download>{p.get("pdf_label","Download the printable (PDF)")}</a></p>' if p.get("pdf") else ""))
-    return (f'<article class="card kc-post" id="{p["date"]}-{_kc_re.sub(r"[^a-z0-9]+","-",p["title"].lower()).strip("-")}"><span class="tag">{html.escape(p.get("kind","Post"))}</span>'
-            f'<h3>{html.escape(p["title"])}</h3><p class="kc-meta">{d(p["date"])}</p>{"<p>"+html.escape(p["summary"])+"</p>" if p.get("summary") else ""}{"" if p.get("book") else p.get("body_html","")}{pdf}</article>')
-KC_SOON = '<div class="card kc-soon"><span class="tag soon">Coming soon</span><h3>{n}’s first post is on its way</h3><p>Check back soon for a drawing, a story or a mini lesson from {n}.</p></div>'
 def _kc_write(fn, title, desc, body, depth, scripts=()):
     h = page(fn, title, desc, body, head=KC_CSS, scripts=scripts)
     h = _kc_fix(h, depth)
@@ -71,26 +66,77 @@ KC_DAILY = (
 )
 print("kids challenge of the day:", _kc_kind, "item", _kc_today.timetuple().tm_yday % 30)
 
-kids_cards = "".join(f'<a class="card kc-kid" href="kids-corner/{k["id"]}/"><span class="kc-av" aria-hidden="true">{k["name"][0]}</span><h3>{k["name"]}</h3><p>Age {k["age"]} · {len(k["posts"])} {("drawing" if k.get("gallery") else "post")}{"s" if len(k["posts"])!=1 else ""}</p><span class="btn">{"Visit " + k["name"] + "’s Gallery" if k.get("gallery") else "Visit " + k["name"] + "’s page"}</span></a>' for k in KC["kids"])
-_kc_write("kids-corner/", "Kids Corner – MoneyBySharma",
- "Kids Corner: a space where the Sharma kids share what's on their mind – a drawing, a story or a mini lesson to read and download.",
- ph("Kids Corner", "Kids Corner", "A space where the Sharma kids share what’s on their mind.") + W(f'''
-<div class="kc-hero"><p style="margin:0">Welcome to Kids Corner! This is where Saachi, Vedaant and Arjun share whatever is on their mind. It might be a drawing, a story or a mini lesson about something they have learned. You can read every post here, and some come with a printable PDF you can download and keep.</p></div>
+KC_AGE_CSS = """<style>
+.kc-jump ul{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;margin:1.2rem 0 0;padding:0}
+.kc-jump a{display:inline-block;padding:.5rem .9rem;border-radius:999px;border:2px solid var(--teal);color:var(--teal);font-weight:700;text-decoration:none;min-height:2.5rem;box-sizing:border-box}
+.kc-jump a:hover{background:var(--teal-50)}
+.kc-sec{margin:2rem 0 0}.kc-sec>h2{margin-bottom:.3rem}
+.kc-lvl{margin:1.4rem 0 .2rem;font-family:var(--serif);color:var(--teal)}
+.kc-sheets{display:grid;grid-template-columns:1fr;gap:1rem;margin:.8rem 0 1.5rem}
+@media(min-width:640px){.kc-sheets{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.kc-sheets{grid-template-columns:1fr 1fr 1fr}}
+.kc-sheet{display:flex;flex-direction:column;gap:.5rem;min-width:0;overflow-wrap:anywhere}
+.kc-sheet h4{margin:.2rem 0 0;font-family:var(--serif);color:var(--teal);font-size:1.15rem}
+.kc-sheet p{margin:0}.kc-sheet .kc-pic{display:block;background:#fff;border:1px solid var(--line);border-radius:10px;padding:.4rem;box-sizing:border-box}
+.kc-sheet .kc-pic img{display:block;width:100%;height:auto;max-height:22rem;object-fit:contain}
+.kc-sheet .btn{margin-top:auto;text-align:center;align-self:flex-start}
+.kc-story{display:grid;grid-template-columns:1fr;gap:1rem;align-items:center}
+@media(min-width:760px){.kc-story{grid-template-columns:1fr 1.2fr}}
+.kc-story img{display:block;width:100%;height:auto;border-radius:10px}
+.kc-btns{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 0}
+.kc-back{margin:2rem 0}
+</style>"""
+_AG = KC["page"]; _AGS = _AG["slug"]; _ABASE = f"kids-corner/{_AGS}/"
+def _kc_sheet(p):
+    full = f'{_ABASE}{p["img"]}'
+    return (f'<article class="card kc-sheet" id="{p["slug"]}"><span class="tag">{html.escape(p.get("kind","Drawing"))}</span>'
+            f'<a class="kc-pic" href="{full}" title="Open the drawing full size"><img src="{full}" alt="{html.escape(p["alt"])}" width="{p["w"]}" height="{p["h"]}" loading="lazy"></a>'
+            f'<h4>{html.escape(p["title"])}</h4><p>{html.escape(p["summary"])}</p>'
+            f'<a class="btn" href="{_ABASE}printables/{p["pdf"]}" download>🖍 Colour it in (PDF)</a></article>')
+_BK = KC["book"]
+_lv_html = "".join(
+    f'<h3 class="kc-lvl" id="level-{lv["id"]}">{html.escape(lv["title"])}</h3><p class="hint" style="margin-top:0">{html.escape(lv["blurb"])}</p>'
+    f'<div class="kc-sheets">{"".join(_kc_sheet(p) for p in lv["posts"])}</div>' for lv in KC["levels"])
+_AGE_BODY = (
+ '<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › <a href="kids-corner/pocket-town/#map">Kids Corner</a> › Ages 7 to 11</div>'
+ '<h1>Ages 7 to 11</h1><p>Read a story, colour in a drawing and try the Challenge of the day. Pick what you like and take your time.</p></div></div>'
+ + W(f"""<nav class="kc-jump" aria-label="On this page"><ul><li><a href="#kc-daily">Challenge of the day</a></li><li><a href="#story">Read a story</a></li><li><a href="#colour-in">Colour in a drawing</a></li><li><a href="kids-corner/pocket-town/#map">Pocket Town</a></li></ul></nav>
 {KC_DAILY}
-<h2>Meet the kids</h2><div class="grid g3">{kids_cards}</div>
-<p class="hint" style="margin:1.5rem 0 2rem">Posts are written by the kids with a grown-up’s help. Printables are free to download for personal and classroom use.</p>'''), 1, scripts=("kc-challenge.js",))
-for k in KC["kids"]:
-    posts = sorted(k["posts"], key=lambda p: p["date"], reverse=True)
-    lst = "".join(_kc_post(p, k) for p in posts) or KC_SOON.format(n=k["name"])
-    gal = k.get("gallery")
-    ttl = f'{k["name"]}’s Gallery' if gal else f'{k["name"]}’s page'
-    lead = f'Age {k["age"]} · Drawings by {k["name"]}. Tap a drawing to see it full size.' if gal else f'Age {k["age"]} · Drawings, stories and mini lessons from {k["name"]}.'
-    inner = f'<h2>Drawings</h2><div class="kc-posts kc-gal">{lst}</div>' if gal else f'<h2>Latest posts</h2><div class="kc-posts">{lst}</div>'
-    _kc_write(f'kids-corner/{k["id"]}/', f'{ttl} – Kids Corner – MoneyBySharma',
-     f"{ttl} in Kids Corner on MoneyBySharma: drawings by {k['name']}." if gal else f"{k['name']}'s page in Kids Corner on MoneyBySharma: drawings, stories and mini lessons, with printables to download.",
-     f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › <a href="kids-corner/">Kids Corner</a> › {ttl}</div><h1>{ttl}</h1><p>{lead}</p></div></div>'
-     + W(f'{inner}<p style="margin-bottom:2rem"><a href="kids-corner/">← Back to Kids Corner</a></p>'), 2)
-KC_URLS = ["kids-corner/"] + [f'kids-corner/{k["id"]}/' for k in KC["kids"]]
+<section class="kc-sec" id="story" aria-labelledby="story-h"><h2 id="story-h">Read a story</h2>
+<div class="card kc-story"><img src="{_ABASE}{_BK["cover"]}" alt="{html.escape(_BK["cover_alt"])}" width="1200" height="675" loading="lazy"><div><span class="tag">{html.escape(_BK["kind"])}</span><h3 style="margin:.4rem 0">{html.escape(_BK["title"])}</h3><p>{html.escape(_BK["summary"])}</p>
+<div class="kc-btns"><a class="btn" href="{_ABASE}{_BK["slug"]}/">📖 Read the picture book</a><a class="btn btn-alt" href="{_ABASE}printables/{_BK["pdf"]}" download>Download the story (PDF)</a></div></div></div></section>
+<section class="kc-sec" id="colour-in" aria-labelledby="colour-in-h"><h2 id="colour-in-h">Colour in a drawing</h2>
+<p>Every drawing has a colouring sheet to print, with a grown-up’s help. Start with the first level and move down when you are ready for more detail.</p>{_lv_html}</section>
+<section class="card kc-hero kc-back" id="back-to-pocket-town" aria-labelledby="bpt-h"><h2 id="bpt-h" style="margin-top:0">Want some money games?</h2><p>Pocket Town is a little map with short games about coins, saving and choosing. Prices are made up and nothing is locked.</p><p style="margin-bottom:0"><a class="btn" href="kids-corner/pocket-town/#map">Go to Pocket Town</a></p></section>
+<p class="hint" style="margin:1.5rem 0 2rem">Printables are for personal and classroom use.</p>"""))
+_h = page(_ABASE, "Ages 7 to 11 – Kids Corner – MoneyBySharma",
+ "Kids Corner for ages 7 to 11: a picture-book story to read, drawings to colour in with printable PDFs, and a Challenge of the day.",
+ _AGE_BODY, head=KC_CSS + KC_AGE_CSS, scripts=("kc-challenge.js",))
+_kc_os.makedirs(_ABASE, exist_ok=True)
+open(_ABASE + "index.html", "w", encoding="utf-8").write(_kc_fix(_h, 2))
+KC_URLS = [_ABASE]
+
+_SITE = "https://moneybysharma.co.uk/"
+def _kc_redirect(fn, target, canon):
+    """Static redirect stub (GitHub Pages has no server redirects): meta refresh + JS (keeps any #hash) + canonical, noindex, off the sitemap and search."""
+    t = html.escape(target, quote=True)
+    page_html = ('<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<meta name="robots" content="noindex,follow"><title>Kids Corner – MoneyBySharma</title>'
+        f'<link rel="canonical" href="{_SITE}{canon}"><meta http-equiv="refresh" content="0; url={t}">'
+        f'<script>(function(){{var t={json.dumps(target)};if(location.hash&&t.indexOf("#")<0)t+=location.hash;location.replace(t)}})()</script>'
+        '<style>body{font-family:system-ui,sans-serif;margin:0;padding:2rem 1.25rem;color:#1b2b29;background:#e7f2ef}h1{font-family:Georgia,serif;color:#0f4c45}a{color:#0f4c45;font-weight:700}</style></head>'
+        '<body><h1>This page has moved</h1>'
+        f'<p><a href="{t}">Carry on to Kids Corner</a></p></body></html>\n')
+    _kc_os.makedirs(_kc_os.path.dirname(fn), exist_ok=True)
+    open(fn, "w", encoding="utf-8").write(page_html)
+KC_REDIRECTS = {
+ "kids-corner/index.html": ("pocket-town/#map", "kids-corner/pocket-town/"),
+ "kids-corner/saachi/index.html": (f"../{_AGS}/", _ABASE),
+ "kids-corner/vedaant/index.html": (f"../{_AGS}/", _ABASE),
+ "kids-corner/arjun/index.html": (f"../{_AGS}/", _ABASE),
+ "kids-corner/vedaant/planet-junglor/index.html": (f"../../{_AGS}/{_BK['slug']}/", f"{_ABASE}{_BK['slug']}/"),
+}
+for _rf, (_rt, _rc) in KC_REDIRECTS.items(): _kc_redirect(_rf, _rt, _rc)
 
 # ---------- Picture-book readers (post["book"]) ----------
 BK_CSS = """<style>
@@ -127,22 +173,21 @@ document.addEventListener('keydown',function(e){if(/INPUT|TEXTAREA/.test(e.targe
 var sx=null,sy=0,st=document.querySelector('.bk-stage');st.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
 st.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(dx<0?i+1:i-1);sx=null});
 var h=parseInt((location.hash.match(/^#p(\d+)$/)||[])[1]||0,10);P[0].classList.add('on');go(h<P.length?h:0,true)})();</script>"""
-for k in KC["kids"]:
-    for p in k["posts"]:
-        b = p.get("book")
-        if not b: continue
-        base = f'kids-corner/{k["id"]}/'
+_p = _BK; _b = _BK
+if True:
+    if True:
+        base = _ABASE
         img = lambda f, a, w=1200, h=675, lazy=True: f'<img src="{base}{f}" alt="{html.escape(a)}" width="{w}" height="{h}"{" loading=lazy" if lazy else ""}>'
-        secs = [f'<section class="bk-pg bk-cover on" aria-label="Cover">{img(b["cover"], b["cover_alt"], lazy=False)}<div class="bk-tx"><h2>{html.escape(p["title"])}</h2><p class="bk-by">{html.escape(b["credit"])}</p></div></section>']
-        n = len(b["pages"])
-        for j, pg in enumerate(b["pages"], 1):
-            end = f'<h2 style="text-align:center">{html.escape(b["end"])}</h2>' if j == n else ""
+        secs = [f'<section class="bk-pg bk-cover on" aria-label="Cover">{img(_b["cover"], _b["cover_alt"], lazy=False)}<div class="bk-tx"><h2>{html.escape(_p["title"])}</h2><p class="bk-by">{html.escape(_b["credit"])}</p></div></section>']
+        n = len(_b["pages"])
+        for j, pg in enumerate(_b["pages"], 1):
+            end = f'<h2 style="text-align:center">{html.escape(_b["end"])}</h2>' if j == n else ""
             secs.append(f'<section class="bk-pg{" bk-end" if j==n else ""}" aria-label="Page {j}">{img(pg["img"], pg["alt"], pg["w"], pg["h"])}<div class="bk-tx">' + "".join(f"<p>{html.escape(t)}</p>" for t in pg["text"]) + end + '</div></section>')
-        dl = f'<p><a class="btn" href="{base}printables/{p["pdf"]}" download>⬇ Download the picture book (PDF)</a></p>' if p.get("pdf") else ""
-        secs.append(f'<section class="bk-pg bk-end" aria-label="The end"><div class="bk-tx"><h2>{html.escape(b["end"])}</h2><p>Thanks for reading {html.escape(p["title"])}! Want to keep it? Download the printable picture book.</p>{dl}<p><a href="{base}">← Back to {k["name"]}’s page</a> · <a href="kids-corner/">Kids Corner</a></p></div></section>')
-        body = (f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › <a href="kids-corner/">Kids Corner</a> › <a href="{base}">{k["name"]}</a> › {html.escape(p["title"])}</div><h1>{html.escape(p["title"])}</h1><p>A picture book by {k["name"]}. Use the buttons, your arrow keys, or swipe to turn the pages.</p></div></div>'
+        dl = f'<p><a class="btn" href="{base}printables/{_p["pdf"]}" download>⬇ Download the picture book (PDF)</a></p>' if _p.get("pdf") else ""
+        secs.append(f'<section class="bk-pg bk-end" aria-label="The end"><div class="bk-tx"><h2>{html.escape(_b["end"])}</h2><p>Thanks for reading {html.escape(_p["title"])}! Want to keep it? Download the printable picture book.</p>{dl}<p><a href="{base}">← Back to the ages 7 to 11 page</a> · <a href="kids-corner/pocket-town/#map">Pocket Town</a></p></div></section>')
+        body = (f'<div class="page-head"><div class="wrap"><div class="crumb"><a href="index.html">Home</a> › <a href="kids-corner/pocket-town/#map">Kids Corner</a> › <a href="{base}">Ages 7 to 11</a> › {html.escape(_p["title"])}</div><h1>{html.escape(_p["title"])}</h1><p>A picture book from Kids Corner. Use the buttons, your arrow keys, or swipe to turn the pages.</p></div></div>'
                 + W(f'<div class="bk"><div class="bk-stage" aria-live="polite">{"".join(secs)}</div><div class="bk-nav"><button class="btn prev" type="button">← Back</button><div><div class="bk-dots" role="group" aria-label="Pages"></div><p class="bk-count"></p></div><button class="btn next" type="button">Next →</button></div><p class="bk-hint">Tip: use ← → keys or swipe.</p></div>'))
-        fn = f'{base}{b["slug"]}/'
-        h = page(fn, f'{p["title"]} – a picture book by {k["name"]} – Kids Corner – MoneyBySharma', f'{p["title"]}: {p["summary"]}', body, head=KC_CSS + BK_CSS + BK_JS)
-        h = _kc_fix(h, 3); _kc_os.makedirs(fn, exist_ok=True); open(fn + "index.html", "w").write(h)
+        fn = f'{base}{_b["slug"]}/'
+        h = page(fn, f'{_p["title"]} – a picture book – Kids Corner – MoneyBySharma', f'{_p["title"]}: {_p["summary"]}', body, head=KC_CSS + BK_CSS + BK_JS)
+        h = _kc_fix(h, 3); _kc_os.makedirs(fn, exist_ok=True); open(fn + "index.html", "w", encoding="utf-8").write(h)
         KC_URLS.append(fn)

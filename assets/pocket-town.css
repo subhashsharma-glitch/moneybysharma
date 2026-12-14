@@ -24,6 +24,12 @@
 .pt-ph{font-size:.85rem;color:#4a5a57;margin:1.5rem 0 0;padding:.6rem .8rem;background:#f3f5f4;border-radius:8px}
 .pt-offmap{margin:1rem 0 0;padding:.8rem 0 0;border-top:1px dashed #b7c9c4}
 .pt-offmap a{font-weight:700;color:var(--pt-teal);min-height:44px;display:inline-flex;align-items:center}
+.pt-agecard{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1rem;margin:1.2rem 0 0;padding:1rem 1.1rem;border:2px solid var(--pt-teal);border-radius:16px;background:var(--pt-mist)}
+.pt-agecard-ic{font-size:2rem;line-height:1}
+.pt-agecard-tx{flex:1 1 14rem;min-width:0;display:flex;flex-direction:column;gap:.15rem;overflow-wrap:anywhere}
+.pt-agecard-tx strong{font-family:Georgia,serif;font-size:1.15rem;color:var(--pt-teal)}
+.pt-agecard .pt-btn,.pt-agecard a.pt-btn{color:var(--pt-ink);text-decoration:none;flex:0 1 auto}
+@media(max-width:520px){.pt-agecard .pt-btn{width:100%}}
 
 /* Map */
 .pt-map-wrap{background:linear-gradient(#dceee9 0 42%, #c8df9a 42% 100%);border:2px solid var(--pt-teal);border-radius:18px;overflow:hidden;position:relative}
@@ -126,3 +132,5 @@
 
 .pt-takeout{gap:.45rem;text-align:left}
 .pt-bin{width:20px;height:20px;flex:none;max-width:none;display:block}
+
+.page-head .pt-age-link{margin:1rem 0 0}.page-head .pt-age-link .btn{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}

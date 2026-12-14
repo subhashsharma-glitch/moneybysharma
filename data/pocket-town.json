@@ -4,7 +4,7 @@
   "copy": {
     "townName": "Pocket Town",
     "welcome": "Hello! I'm Pocket, your guide around Pocket Town. Tap any place on the map to look around. You can try everything — nothing is locked.",
-    "mapHint": "Tap a place to go there. Drawings by Saachi, Vedaant and Arjun are on a separate page, from the link beside the map.",
+    "mapHint": "Tap a place to go there. Stories, drawings to colour in and the Challenge of the day are on the ages 7 to 11 page, from the link beside the map.",
     "comingSoon": "Coming soon",
     "resetLabel": "Reset progress on this device",
     "resetConfirm": "This clears your badges and game progress on this tablet or phone. It cannot be undone. Nothing is stored anywhere else.",
@@ -27,7 +27,7 @@
     "backToMap": "Back to the map",
     "madeUpPrices": "Prices in the games are made up, and the shops are not real.",
     "practiceNote": "These games are for practice and good questions. They do not use real money.",
-    "galleryLink": "See the kids' drawings"
+    "galleryLink": "Ages 7 to 11: stories and drawings to colour in"
   },
   "hints": {
     "map": "Tap any place on the map. Every open place is ready to try.",
@@ -36,7 +36,7 @@
     "till": "Welcome to the Corner Shop. Here you can run the till: pay with coins, or give the right change.",
     "save": "This is a Save-Up Race. Pick a goal, save each week, and decide what to do when a surprise comes along.",
     "need": "Let's sort some cards into Need, Want, or Wait a day.",
-    "gallery": "Want to see real drawings by Saachi, Vedaant and Arjun? You can visit their gallery any time.",
+    "gallery": "Want stories, drawings to colour in and a daily challenge? You can visit the ages 7 to 11 page any time.",
     "soon": "This part of town is not ready yet. Try the Corner Shop or Piggy Hill for now, and come back soon!"
   },
   "avatars": [
@@ -221,9 +221,9 @@
     }
   ],
   "galleryLink": {
-    "href": "../#meet-the-kids",
-    "label": "See the kids' drawings",
-    "blurb": "Visit Saachi, Vedaant and Arjun's drawings, stories and colouring sheets."
+    "href": "../ages-7-11/",
+    "label": "Ages 7 to 11: stories and drawings to colour in",
+    "blurb": "A picture-book story, drawings to colour in, and the Challenge of the day."
   },
   "games": {
     "till": {

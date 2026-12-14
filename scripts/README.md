@@ -90,3 +90,12 @@ The DMO site sometimes shows a bot-check page instead of the XML; the script ret
 fails, save the D1A XML from https://www.dmo.gov.uk/data/XmlDataReport?reportCode=D1A by hand and run
 `python3 scripts/update_gilt_prices.py --dmo-file D1A.xml`. The box clock is UK time, so the checked date/time is UK time.
 Tax dates on the pages are `_G39_TAX_CHK` in pages39.py; update them only after re-checking the GOV.UK/HMRC pages listed there.
+
+## Kids Corner (changed 14 Dec 2026)
+
+- The "Kids Corner" menu and footer links go to Pocket Town (`kids-corner/pocket-town/#map`). Pocket Town has a link and a card for the ages 7 to 11 page.
+- ONE generic page, `kids-corner/ages-7-11/`, holds the Challenge of the day, the Planet Junglor picture book and the colour-in drawings (three levels). Data: `data/kids-corner.json`. No child is named anywhere: titles, summaries, alt text, file names, PDFs. The build stops if a name appears under kids-corner/ (guard at the end of pages38.py).
+- Printables: `python3 scripts/make_kids_pdfs.py` rebuilds the PDFs from `scripts/content/kids-colour-art/` and the book data.
+- `/kids-corner/`, the three old per-child folders and the old book URL are redirect stubs (meta refresh + JS + canonical, noindex, not in the sitemap or search), written by pages30.py. GitHub Pages has no server redirects.
+- Pocket Town copy comes from /workspace/kids/pocket-town/content.json; pages38.py overrides the gallery wording on every build, so the old names cannot come back through that file.
+- The daily rotation of the Challenge of the day now shows up in `kids-corner/ages-7-11/index.html`, which update_paper_trades.py lists as an allowed rollover file.

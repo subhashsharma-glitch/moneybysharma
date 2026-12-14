@@ -122,8 +122,9 @@ STAGE = ["data/paper-trades.json", "assets/search-index.json", "paper-trading.ht
 # copied in (a "rollover pre-build") already changes them, and that pre-build changes nothing outside this list.
 # deals.html: scripts/pages16.py drops deals and time-limited points once their "expires"/"until" date has passed
 # (expired items are not search-indexed separately; any search-index change is already covered above).
-# kids-corner/index.html: the Challenge of the day noscript text rotates by UK day of year.
-ROLLOVER = ["index.html", "weekly-topics.html", "deals.html", "assets/search-index.json", "sw.js", "kids-corner/index.html",
+# kids-corner/ages-7-11/index.html: the Challenge of the day noscript text rotates by UK day of year
+# (it was kids-corner/index.html until 14 Dec 2026, now a static redirect to Pocket Town; both listed so either layout is safe).
+ROLLOVER = ["index.html", "weekly-topics.html", "deals.html", "assets/search-index.json", "sw.js", "kids-corner/index.html", "kids-corner/ages-7-11/index.html",
          # gilt-vs-savings bakes the same today()+365 low-coupon default as gilts.html; only committed if a date-only rebuild already changes it
          "calculators/gilt-vs-savings.html"]
 def placeholder(d):

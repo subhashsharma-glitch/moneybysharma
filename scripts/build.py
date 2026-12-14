@@ -68,13 +68,14 @@ exec(open("scripts/gap_sections.py").read())
 NAV = [("index.html","Home"),("savings.html","Savings"),("investments.html","Investments"),("pensions.html","Pensions"),("mortgages.html","Mortgages"),("gilts.html","Gilts"),("energy.html","Energy"),("energy-providers.html","Energy providers"),("electric-cars.html","Electric cars"),("jargon.html","Jargon buster"),("resources.html","Resources"),("about.html","About")]
 NAVG = [("index.html","Home"),
  # Header order set by Subhash on 13 Dec 2026 (preview): Home, Guides, Gilts, Calculators, Home battery, EV, Kids Corner.
+ # Kids Corner opens Pocket Town (14 Dec 2026, Subhash). /kids-corner/ itself is only a redirect stub to Pocket Town (pages30.py).
  # About, Resources and the Learn dropdown moved out of the header; all of their links are in the footer (FOOT_COLS).
  ("guides.html","Guides"),
  ("gilts-hub.html","Gilts"),
  ("calculators/index.html","Calculators"),
  ("home-battery-hub.html","Home battery"),
  ("ev-hub.html","EV"),
- ("kids-corner/","Kids Corner")]
+ ("kids-corner/pocket-town/#map","Kids Corner")]
 # Home insurance article (pages26.py): False = preview (noindex, no menu/sitemap/search/Article schema). Set True to go live.
 HI_LIVE = True
 # Guides listed on guides.html, in the same groups and order as the old Guides dropdown (13 Dec 2026).
@@ -121,7 +122,7 @@ XLINK = f'<a class="x-follow" href="https://x.com/moneybysharma" target="_blank"
 # Footer columns (13 Dec 2026, preview). Headings are our own. Includes every link moved out of the header:
 # About, Resources, and the Learn items (How money works, The power of compounding, Cash vs inflation, Jargon buster, Weekly topics).
 FOOT_COLS = [
- ("Start here", [("index.html","Home"),("guides.html","All guides"),("calculators/index.html","Calculators"),("search.html","Search the site"),("kids-corner/","Kids Corner")]),
+ ("Start here", [("index.html","Home"),("guides.html","All guides"),("calculators/index.html","Calculators"),("search.html","Search the site"),("kids-corner/pocket-town/#map","Kids Corner")]),
  ("Guides by topic", [("guides.html#everyday-money","Everyday money"),("guides.html#borrowing-protection","Borrowing &amp; protection"),("guides.html#saving-investing","Saving &amp; investing"),("guides.html#home-household","Home &amp; household")]),
  ("Tools &amp; hubs", [("calculators/index.html","All calculators"),("gilts-hub.html","Gilts hub"),("home-battery-hub.html","Home battery hub"),("ev-hub.html","EV hub")]),
  ("Learn &amp; resources", [("how-money-works.html","How money works"),("power-of-compounding.html","The power of compounding"),("cash-vs-inflation.html","Cash vs inflation"),("jargon.html","Jargon buster"),("weekly-topics.html","Weekly topics"),("resources.html","Resources"),("money-matters-cheat-sheet.html","Money Matters cheat sheet")]),
@@ -136,7 +137,7 @@ def _foot_cols(fn):
                 # Kids Corner keeps the X link it already had in its footer (no new outbound link is added there).
                 lis.append(f'<li>{XLINK}</li>')
                 continue
-            cur = ' aria-current=page' if href == fn else ''
+            cur = ' aria-current=page' if (href == fn or (href == "kids-corner/pocket-town/#map" and fn.startswith("kids-corner/"))) else ''
             lis.append(f'<li><a href="{href}"{cur}>{t}</a></li>')
         if FEEDBACK_ENABLED and h == "About MoneyBySharma": lis.insert(1, '<li><a href="feedback.html">Feedback</a></li>')
         out.append(f'<nav class="ft-col" aria-labelledby="ft-h{i}"><h2 id="ft-h{i}">{h}</h2><ul>{"".join(lis)}</ul></nav>')
@@ -157,6 +158,8 @@ def page(fn, title, desc, body, head="", scripts=()):
         # EV top-level link stays current on the hub, the electric cars guide and the four EV articles (not the calculator)
         if h == "ev-hub.html" and fn in ("ev-hub.html", "electric-cars.html", "ev-charging-cost-per-mile-explained.html", "ev-home-vs-public-charging-cost.html", "ev-tariffs-off-peak-charging.html", "ev-charging-calculator-limits.html"):
             return True
+        # Kids Corner stays current on every Kids Corner page (the link goes to Pocket Town #map)
+        if h == "kids-corner/pocket-town/#map" and fn.startswith("kids-corner/"): return True
         return False
     def _li(h,t): return f'<li><a href="{h}"{" aria-current=page" if _current(h) else ""}>{t}</a></li>'
     nav = f'<li class="fb-mob"><a href="feedback.html"{" aria-current=page" if fn=="feedback.html" else ""}>Send feedback</a></li>' if FEEDBACK_ENABLED else ''
@@ -630,6 +633,8 @@ SEARCH_EXTRA = [
  ("assets/downloads/ai-team-guide.pdf", "Grok Bot: How to Build Your First AI Team — and How to Manage It (PDF)", "Resources", 3, "A 15-page plain-English guide to setting up and managing a small team of AI assistants in Grok Bot: roles, connectors, memory, routines, approvals, safety and privacy, with a worksheet and cheat sheet."),
  ("assets/explained-simply-money-matters.pdf", "Explained Simply: Money Matters (PDF)", "Resources", 3, "A 15-page plain-English guide to UK money: payslips, tax, savings, borrowing, student loans, pensions, insurance, investing and scams."),
  ("assets/money-matters-cheat-sheet-2026-27.pdf", "Money Matters cheat sheet 2026/27 (PDF)", "Resources", 3, "The key UK personal finance figures for 2026/27 with sources: tax bands, National Insurance, ISA and pension allowances, FSCS, scam reporting numbers, Bank Rate, CPI and more.")]
+# Kids Corner ages 7 to 11 page (pages30.py): the one Kids Corner page in site search (14 Dec 2026, Subhash). No names.
+SEARCH_EXTRA.append(("kids-corner/ages-7-11/", "Kids Corner: ages 7 to 11", "Kids Corner", 0, "Kids Corner for ages 7 to 11: a picture-book story to read, drawings to colour in with printable PDFs, and a Challenge of the day. Starter sheets, next step and super detailed. Planet Junglor."))
 SEARCH_ENTRIES, SEARCH_BYTES = build_search(pages, SEARCH_EXTRA)
 print("search index:", len(SEARCH_ENTRIES), "entries,", SEARCH_BYTES, "bytes")
 if not HI_LIVE: exec(open("scripts/pages26.py").read())  # preview: after search so it stays out of it
