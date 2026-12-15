@@ -130,7 +130,7 @@ pages[_OP] = page(_OP,
 <li>''' + _ol(_OCT["tc"], "Octopus Energy: Smart tariffs terms and conditions") + ''' (IOG terms updated 11 November 2026; Flux terms updated 15 February 2024), ''' + _ol(_OCT["mpan"], "Octopus: How do I get an export MPAN?") + ''', ''' + _ol(_OCT["iflux"], "Intelligent Octopus Flux FAQ") + ''' (checked ''' + _OPCHK + ''').</li>
 <li>''' + _ol(_OCT["pw3"], "Tesla: Powerwall 3 datasheet (UK, 2026)") + ''' (checked ''' + _OPCHK + ''').</li>
 </ul>
-<p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>, <a href="ev-tariffs-off-peak-charging.html">EV tariffs and off-peak charging</a>.</p>
+<p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>, <a href="ev-tariffs-off-peak-charging.html">EV tariffs and off-peak charging</a>, <a href="home-battery-export-price-planner.html">Octopus export price planner</a>.</p>
 <script type="application/json" id="oct-baked">''' + _baked + '''</script>
 '''), scripts=("octopus-powerwall.js",))
 # The Home battery hub card for this page lives in scripts/pages37.py (hub generator). Do not splice into pages['home-battery-hub.html'] here:
