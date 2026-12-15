@@ -1,0 +1,111 @@
+{
+ "_about": "Export tariff providers for the export price planner (scripts/pages42.py, assets/export-providers.js). Providers with type 'octopus-api' are read live from their public API in the visitor's browser. Providers with type 'static' list tariffs here; every rate must come from the provider's own official page, with its source URL and the date checked. Never add a tariff whose rate can't be confirmed. A tariff may have 'bands' (UK local time, p per kWh including VAT) for time-varying rates; otherwise 'rate_p_per_kwh' is one flat price.",
+ "version": 1,
+ "checked": "2026-12-15",
+ "providers": [
+  {
+   "id": "edf",
+   "name": "EDF",
+   "type": "static",
+   "usesRegion": false,
+   "checked": "2026-12-15",
+   "source_name": "EDF: Smart Export Guarantee tariffs",
+   "source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+   "note": "Residential tariffs only. EDF publishes one national rate for each export tariff. We found no EDF export tariff with different rates by time of day.",
+   "tariffs": [
+    {
+     "id": "export-exclusive-12m-v3",
+     "name": "Export Exclusive 12m V3",
+     "rate_p_per_kwh": 18,
+     "kind": "flat",
+     "term_months": 12,
+     "summary": "18p per kWh. For EDF electricity customers who buy a new solar panel or battery installation through EDF's installer, Contact Solar.",
+     "eligibility": [
+      "Residential customer supplied with electricity by EDF.",
+      "Submitted a Contact Solar solar or battery lead form on or after 2 March 2026 that leads to a new installation of solar panels or a battery (or both). Solar panels are required, with no other generation technology.",
+      "A half-hourly export smart meter, 50 kW or less of installed capacity, an MCS or Flexi-Orb certificate and a DNO letter.",
+      "No Feed-in Tariff or Smart Export Guarantee payments from another supplier. The tariff can be used once per Contact Solar purchase."
+     ],
+     "price_note": "No exit fees. Your term sheet shows whether the price is fixed or variable.",
+     "source_url": "https://www.edfenergy.com/solar/solar-tariffs",
+     "rate_source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "terms_url": "https://www.edfenergy.com/sites/default/files/2026-03/R1480%20AW1%20V2.pdf",
+     "eligibility_url": "https://www.edfenergy.com/eligibilityandfeatures?tab=battery-solar-heat-pump-tariffs",
+     "checked": "2026-12-15"
+    },
+    {
+     "id": "export-12m-v2",
+     "name": "Export 12m V2",
+     "rate_p_per_kwh": 13,
+     "kind": "flat",
+     "term_months": 12,
+     "summary": "13p per kWh on a one-year fixed tariff. For residential customers supplied with electricity by EDF.",
+     "eligibility": [
+      "Residential customer supplied with electricity by EDF at the property.",
+      "Solar, wind, hydro, anaerobic digestion or micro-CHP generation, exporting only to EDF.",
+      "A half-hourly export smart meter, 50 kW or less of installed capacity, an MCS certificate and a DNO letter.",
+      "No Feed-in Tariff or Smart Export Guarantee payments from another supplier. If you switch electricity supplier during the term, EDF says it will move you to its Export Variable tariff."
+     ],
+     "price_note": "No exit fees.",
+     "source_url": "https://www.edfenergy.com/solar/solar-tariffs",
+     "rate_source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "terms_url": "https://www.edfenergy.com/sites/default/files/2025-10/R1458%20AW1%20V6.pdf",
+     "eligibility_url": "https://www.edfenergy.com/eligibilityandfeatures?tab=battery-solar-heat-pump-tariffs",
+     "checked": "2026-12-15"
+    },
+    {
+     "id": "seg-export-variable-value",
+     "name": "SEG Export Variable Value",
+     "rate_p_per_kwh": 5.6,
+     "kind": "flat",
+     "variable": true,
+     "summary": "5.6p per kWh, variable. Exclusive to EDF electricity customers.",
+     "eligibility": [
+      "Customer receiving their electricity from EDF.",
+      "Solar, wind, hydro, anaerobic digestion (up to 5 MW) or micro-CHP (up to 50 kW), with an MCS certificate (or an equivalent EDF accepts) and a DNO letter.",
+      "A half-hourly export meter, or quarterly readings you send EDF if the meter can't send them.",
+      "No Feed-in Tariff or Smart Export Guarantee payments from another supplier."
+     ],
+     "price_note": "Variable: EDF says the price can go up or down and that it will write to you at least 5 days before a change. No exit fees. Terms apply to new sales from 17 October 2025.",
+     "source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "rate_source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "terms_url": "https://www.edfenergy.com/sites/default/files/2025-10/R1271%20Export%20Variable%20AW1%20V5.pdf",
+     "eligibility_url": "https://www.edfenergy.com/eligibilityandfeatures?tab=battery-solar-heat-pump-tariffs",
+     "checked": "2026-12-15"
+    },
+    {
+     "id": "seg-export-variable",
+     "name": "SEG Export Variable",
+     "rate_p_per_kwh": 2,
+     "kind": "flat",
+     "variable": true,
+     "summary": "2.0p per kWh, variable. Open to anyone, whether or not they are an EDF customer.",
+     "eligibility": [
+      "Open to customers of EDF or of another supplier.",
+      "Solar, wind, hydro, anaerobic digestion (up to 5 MW) or micro-CHP (up to 50 kW), with an MCS certificate (or an equivalent EDF accepts) and a DNO letter.",
+      "A half-hourly export meter, or quarterly readings you send EDF if the meter can't send them.",
+      "No Feed-in Tariff or Smart Export Guarantee payments from another supplier."
+     ],
+     "price_note": "Variable: EDF says the price can go up or down and that it will write to you at least 5 days before a change. EDF lists 2.0p from 28 October 2026 (3.0p from 1 December 2022 to 27 October 2026). No exit fees.",
+     "source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "rate_source_url": "https://www.edfenergy.com/energy-efficiency/smart-export-tariff",
+     "terms_url": "https://www.edfenergy.com/sites/default/files/2025-10/R1271%20Export%20Variable%20AW1%20V5.pdf",
+     "eligibility_url": "https://www.edfenergy.com/eligibilityandfeatures?tab=battery-solar-heat-pump-tariffs",
+     "checked": "2026-12-15"
+    }
+   ]
+  },
+  {
+   "id": "octopus",
+   "name": "Octopus Energy",
+   "type": "octopus-api",
+   "usesRegion": true,
+   "checked": "2026-12-15",
+   "api": "https://api.octopus.energy/v1",
+   "brand": "OCTOPUS_ENERGY",
+   "source_name": "Octopus Energy public API and Outgoing Octopus page",
+   "source_url": "https://octopus.energy/smart/outgoing/",
+   "note": "Tariffs, rates and regions are read live from Octopus's public API each time you visit."
+  }
+ ]
+}

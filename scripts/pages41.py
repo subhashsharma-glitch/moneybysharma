@@ -71,6 +71,7 @@ details.ep-card>summary{cursor:pointer;font-family:Georgia,"Iowan Old Style","Ti
 
 <h2 id="intro">What this tool shows</h2>
 <p>Some Octopus Energy export tariffs, such as Agile Outgoing Octopus, pay a different price for electricity you send to the grid in every half hour. A home battery can hold power back and send it out when the price is higher. This page loads the current prices live from Octopus, draws a bar for each half hour, and points out the highest-paying window. Pick your region and export tariff in the settings. Fixed export tariffs also work: they pay the same all day, so the page tells you there is no window to find.</p>
+<p>Want to look at other providers too, such as EDF? Try the <a href="home-battery-export-planner-providers.html">export price planner that compares providers</a>.</p>
 <p>Want to compare whole tariffs, such as Intelligent Octopus Go, Octopus Flux and Agile, for a home with solar and a Tesla Powerwall 3? See <a href="home-battery-octopus-powerwall-3.html">Octopus + Tesla Powerwall 3: which tariff and settings to choose</a>.</p>
 
 <h2 id="planner">Today's and tomorrow's export prices</h2>
@@ -139,5 +140,5 @@ details.ep-card>summary{cursor:pointer;font-family:Georgia,"Iowan Old Style","Ti
 <li>''' + _epl(_EPS["out"], "Octopus Energy: Outgoing Octopus") + ''' for the export tariffs, including Agile Outgoing, and the smart meter requirement (checked ''' + _EPCHK + ''').</li>
 <li>The 90% round trip, the 20% reserve, the 5 kW export limit and the 7p import rate are our own starting assumptions, not figures from Octopus or Tesla.</li>
 </ul>
-<p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="home-battery-octopus-powerwall-3.html">Octopus + Powerwall 3</a>, <a href="home-battery-smart-export-guarantee.html">the Smart Export Guarantee and home batteries</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>.</p>
+<p class="hint">See also: <a href="home-battery-hub.html">Home battery hub</a>, <a href="home-battery-octopus-powerwall-3.html">Octopus + Powerwall 3</a>, <a href="home-battery-export-planner-providers.html">Export price planner: compare providers</a>, <a href="home-battery-smart-export-guarantee.html">the Smart Export Guarantee and home batteries</a>, <a href="calculators/home-battery.html">Home battery payback calculator</a>.</p>
 '''), scripts=("export-price-planner.js",))

@@ -153,7 +153,7 @@ def page(fn, title, desc, body, head="", scripts=()):
         if h == "gilts-hub.html" and fn in ("gilts-hub.html", "gilts.html", "what-is-a-gilt.html", "gilts-cgt-and-coupon-tax.html", "gilts-vs-fixed-rate-bonds-and-savings.html", "how-to-buy-gilts.html"):
             return True
         # Home battery top-level link stays current on the hub, the energy guide and the four battery articles (not the calculator)
-        if h == "home-battery-hub.html" and fn in ("home-battery-hub.html", "energy.html", "home-battery-payback-explained.html", "home-battery-time-of-use-tariffs.html", "home-battery-smart-export-guarantee.html", "home-battery-cost-vat-quotes.html", "home-battery-octopus-powerwall-3.html", "home-battery-export-price-planner.html"):
+        if h == "home-battery-hub.html" and fn in ("home-battery-hub.html", "energy.html", "home-battery-payback-explained.html", "home-battery-time-of-use-tariffs.html", "home-battery-smart-export-guarantee.html", "home-battery-cost-vat-quotes.html", "home-battery-octopus-powerwall-3.html", "home-battery-export-price-planner.html", "home-battery-export-planner-providers.html"):
             return True
         # EV top-level link stays current on the hub, the electric cars guide and the four EV articles (not the calculator)
         if h == "ev-hub.html" and fn in ("ev-hub.html", "electric-cars.html", "ev-charging-cost-per-mile-explained.html", "ev-home-vs-public-charging-cost.html", "ev-tariffs-off-peak-charging.html", "ev-charging-calculator-limits.html"):
@@ -617,6 +617,7 @@ exec(open("scripts/pages36.py").read())  # Gilts hub (before search so it joins 
 exec(open("scripts/pages37.py").read())  # Home battery + EV hubs (before search so they join search and the sitemap; not in GUIDES, so no sign-up form)
 exec(open("scripts/pages40.py").read())  # Octopus + Powerwall 3 page (before search so it joins search and the sitemap; reads data/octopus-rates-F.json)
 exec(open("scripts/pages41.py").read())  # Octopus export price planner (before search so it joins search and the sitemap; live prices load in the browser)
+exec(open("scripts/pages42.py").read())  # Export price planner: compare providers (EDF + Octopus; reads data/export-tariffs.json)
 if ENERGY_LIVE: exec(open("scripts/pages35.py").read())  # live: eight energy articles (before search so they join it and the sitemap; not in GUIDES, same as the gilt articles)
 # Guides page (13 Dec 2026, preview): every guide from the old Guides dropdown, grouped by the same topics.
 def _guide_slug(g): return g.lower().replace("&amp;", "").replace("  ", " ").strip().replace(" ", "-")
