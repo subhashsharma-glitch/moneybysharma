@@ -3,7 +3,7 @@
  "region": "F",
  "region_name": "Yorkshire (includes York)",
  "source": "https://api.octopus.energy/v1/products/",
- "updated_at": "2026-12-15T13:26+00:00",
+ "updated_at": "2026-12-15T15:02+00:00",
  "rates_for_uk_date": "2026-12-15",
  "agile_period": {
   "from": "2026-11-17",
