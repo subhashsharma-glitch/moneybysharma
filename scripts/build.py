@@ -594,7 +594,7 @@ else:  # taken down: feedback.html is a noindex stub redirecting home (not in pa
 exec(open("scripts/pages18.py").read())
 exec(open("scripts/pages19.py").read())
 # Weekly topics Weeks 13-15 pages (pages43.py): False = preview (noindex, nofollow, preview banner, out of sitemap/search, weekly-topics keeps "Page coming soon").
-W1315_LIVE = False
+W1315_LIVE = True
 exec(open("scripts/pages20.py").read())
 exec(open("scripts/pages27.py").read())  # key dates box + festive banner (home page)
 exec(open("scripts/pages21.py").read())
