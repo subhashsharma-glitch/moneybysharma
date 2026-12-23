@@ -32,7 +32,8 @@
     "coveredOthersNeed", "tillLevelsDone", "piggyHillGamesPlayed",
     "playedSave", "playedNeed", "tillL1", "tillL2", "tillL3",
     "rushFinished", "rushQuickTrick", "mysterySolved", "mysterySecondWay",
-    "tricksSpotted", "wiseChoices"
+    "tricksSpotted", "wiseChoices",
+    "stallFinished", "stallProfit", "stallFairTest", "partyPlanned", "partyTwistSolved"
   ];
   var AVATAR_IDS = (DATA.avatars || []).map(function (a) { return a.id; });
   var BADGE_IDS = (DATA.badges || []).map(function (b) { return b.id; });
@@ -97,7 +98,9 @@
         need: clampLevel(levels.need),
         rush: clampLevel(levels.rush),
         mystery: clampLevel(levels.mystery),
-        trick: clampLevel(levels.trick)
+        trick: clampLevel(levels.trick),
+        stall: clampLevel(levels.stall),
+        party: clampLevel(levels.party)
       },
       badges: Array.isArray(p.badges) ? p.badges.filter(function (id) { return BADGE_IDS.indexOf(id) >= 0; }).slice(0, 40) : [],
       counts: out
@@ -326,6 +329,7 @@
     if (DATA.hints && DATA.hints[view]) return DATA.hints[view];
     if (view === "number-lab" || view === "soon-lab") return zoneWelcome("number-lab");
     if (view === "detective-lane" || view === "soon-detective") return zoneWelcome("detective-lane");
+    if (view === "market-square" || view === "soon-market") return copy("hints.market-square", zoneWelcome("market-square"));
     if (view.indexOf("soon") === 0) return copy("hints.soon", copy("copy.comingSoon", ""));
     if (view === "shop" || view === "hill") return copy("hints.map", "");
     return copy("hints.map", "");
@@ -378,6 +382,14 @@
   }
 
   function render() {
+    var keepKey = ptFocusKey();
+    renderInner();
+    if (keepKey && (!document.activeElement || document.activeElement === document.body)) {
+      var again = root.querySelector(keepKey);
+      if (again && !again.disabled) { try { again.focus({ preventScroll: true }); } catch (e) { again.focus(); } }
+    }
+  }
+  function renderInner() {
     var view = parseView();
     if (view !== "rush") stopRushTimer();
     if (view === "map") markVisit();
@@ -390,11 +402,13 @@
     else if (view === "rush") inner = viewRush();
     else if (view === "mystery") inner = viewMystery();
     else if (view === "trick") inner = viewTrick();
+    else if (view === "stall") inner = viewStall();
+    else if (view === "party") inner = viewParty();
     else if (view === "shop") inner = viewZone("corner-shop");
     else if (view === "hill") inner = viewZone("piggy-hill");
     else if (view === "number-lab" || view === "soon-lab") inner = viewZone("number-lab");
     else if (view === "detective-lane" || view === "soon-detective") inner = viewZone("detective-lane");
-    else if (view === "soon-market" || view === "market-square") inner = viewSoon("market-square");
+    else if (view === "soon-market" || view === "market-square") inner = viewZone("market-square");
     else inner = viewMap();
     root.innerHTML = guide(view) + toolbar(view) + breakBanner() + live() + inner;
     var heading = root.querySelector("h2, h1");
@@ -418,7 +432,7 @@
       var soon = !z.games || !z.games.length;
       var target = z.id === "corner-shop" ? "shop" : z.id === "piggy-hill" ? "hill" :
         z.id === "number-lab" ? "number-lab" : z.id === "detective-lane" ? "detective-lane" :
-        z.id === "market-square" ? "soon-market" : "map";
+        z.id === "market-square" ? "market-square" : "map";
       return '<li><button type="button" class="pt-zone pt-z-' + esc(z.id) + (soon ? " is-soon" : "") +
         '" data-go="' + target + '">' + esc(z.name) +
         (soon ? "<span>" + esc(copy("copy.comingSoon", "Coming soon")) + "</span>" : "<span>" + esc(z.blurb) + "</span>") +
@@ -1526,6 +1540,718 @@
       "</div></div>";
   }
 
+
+  /* ---------- Phase 3: Market Square (Lemonade Stall + Party Budget Puzzle) ----------
+     Deterministic: whole pence only, fixed lookup tables, no randomness, no timers.
+     Run 1 for the level 3 fair test lives in this JS variable only (never stored). */
+  var stallRun1 = null; /* { level, days: [{ pricePence, made, ...result }], totals } */
+  var stallSeq = { profit: 0, even: 0, loss: 0, left: 0, soldout: 0, allsold: 0, beRight: 0, beWrong: 0 };
+  var partySeq = { estRight: 0, estWrong: 0, planned: 0 };
+
+  function pickSeq(arr, key) {
+    if (!arr || !arr.length) return "";
+    if (typeof arr === "string") return arr;
+    var i = stallSeq[key] || 0;
+    stallSeq[key] = i + 1;
+    return arr[i % arr.length];
+  }
+  function zoneOfGame(gid) {
+    var g = DATA.games[gid];
+    return g && g.zone ? g.zone : "map";
+  }
+  function backToZoneBar(gid) {
+    var zid = zoneOfGame(gid);
+    var z = zoneById(zid);
+    return '<div class="pt-bar pt-ms-back">' + btn("", zid, "← " + esc(z ? z.name : copy("copy.backToMap", "Back to the map"))) + "</div>";
+  }
+
+  /* ===== Lemonade Stall ===== */
+  function stallGame() { return DATA.games.stall || {}; }
+  function stallLevel(n) { return (stallGame().levels || {})[String(n)] || {}; }
+  function stallSim(lv, day, pricePence, made) {
+    var demand = parseInt(day.demandByPricePence[String(pricePence)], 10);
+    if (!isFinite(demand)) demand = 0;
+    pricePence = parseInt(pricePence, 10) || 0;
+    made = parseInt(made, 10) || 0;
+    var sold = Math.min(made, demand);
+    var leftover = made - sold;
+    var missed = Math.max(0, demand - made);
+    var income = sold * pricePence;
+    var cost = made * (parseInt(lv.unitCostPence, 10) || 0) + (parseInt(lv.fixedCostPerDayPence, 10) || 0);
+    return { demand: demand, sold: sold, leftover: leftover, missed: missed, income: income, cost: cost, profit: income - cost };
+  }
+  function stallTotals(days) {
+    var t = { made: 0, sold: 0, leftover: 0, income: 0, cost: 0, profit: 0 };
+    days.forEach(function (d) {
+      t.made += d.made; t.sold += d.sold; t.leftover += d.leftover;
+      t.income += d.income; t.cost += d.cost; t.profit += d.profit;
+    });
+    return t;
+  }
+  function startStall(level) {
+    level = clampLevel(level || (current() && current().levels.stall) || 1);
+    var lv = stallLevel(level);
+    var d = lv.defaultRun || {};
+    session.stall = {
+      level: level, day: 0,
+      pricePence: d.pricePence || (lv.priceOptionsPence || [100])[0],
+      made: d.made || (lv.makeOptions || [1])[0],
+      opened: false, days: [], done: false, runNo: 1,
+      be: { idx: 0, picked: null, ok: null, hint: false },
+      savedRun1: false, comparing: false, fair: null
+    };
+    setLevelTried("stall", level);
+  }
+  function stallProfitText(p) {
+    return p < 0 ? "−" + fmt(-p) : fmt(p);
+  }
+  function openStallDay() {
+    var s = session.stall;
+    if (!s || s.opened || s.done) return;
+    var g = stallGame(), lv = stallLevel(s.level);
+    var day = lv.days[s.day];
+    var r = stallSim(lv, day, s.pricePence, s.made);
+    var rec = { day: day.day, label: day.label, weather: day.weatherLabel, pricePence: s.pricePence, made: s.made };
+    Object.keys(r).forEach(function (k) { rec[k] = r[k]; });
+    s.days.push(rec);
+    s.opened = true;
+    var fb = [];
+    if (r.profit > 0) fb.push(fill(pickSeq(g.feedbackProfit, "profit"), { profit: fmt(r.profit) }));
+    else if (r.profit === 0) fb.push(fill(pickSeq(g.feedbackBreakEven, "even"), { zero: fmt(0) }));
+    else fb.push(fill(pickSeq(g.feedbackLoss, "loss"), { loss: fmt(-r.profit) }));
+    if (r.leftover > 0) fb.push(fill(pickSeq(g.feedbackLeftover, "left"), { leftover: r.leftover }));
+    else if (r.missed > 0) fb.push(fill(pickSeq(g.feedbackSoldOut, "soldout"), { missed: r.missed }));
+    else fb.push(pickSeq(g.feedbackAllSoldNoMissed, "allsold"));
+    s.dayFeedback = fb;
+    render();
+    focusEl("#pt-stall-result");
+  }
+  function nextStallDay() {
+    var s = session.stall;
+    if (!s || !s.opened) return;
+    if (s.day + 1 >= 5) {
+      s.done = true;
+      bumpCount("stallFinished", 1);
+      if (stallTotals(s.days).profit > 0) bumpCount("stallProfit", 1);
+      render();
+      focusEl("#pt-stall-summary");
+      return;
+    }
+    s.day += 1;
+    s.opened = false;
+    s.dayFeedback = null;
+    render();
+  }
+  function newStallRun() {
+    var s = session.stall;
+    if (!s) return;
+    var lv = stallLevel(s.level), d = lv.defaultRun || {};
+    var runNo = s.runNo + 1;
+    s.day = 0; s.opened = false; s.days = []; s.done = false; s.dayFeedback = null;
+    s.pricePence = d.pricePence || s.pricePence;
+    s.made = d.made || s.made;
+    s.runNo = runNo; s.comparing = false; s.fair = null; s.savedRun1 = false;
+    render();
+  }
+  function keepStallRun1() {
+    var s = session.stall;
+    if (!s || !s.done) return;
+    stallRun1 = {
+      level: s.level,
+      days: s.days.map(function (d) { var c = {}; Object.keys(d).forEach(function (k) { c[k] = d[k]; }); return c; }),
+      totals: stallTotals(s.days)
+    };
+    s.savedRun1 = true;
+    render();
+  }
+  function compareStallRuns() {
+    var s = session.stall;
+    if (!s || !s.done || !stallRun1 || stallRun1.level !== s.level) return;
+    var g = stallGame();
+    var priceChanged = false, madeChanged = false;
+    for (var i = 0; i < 5; i++) {
+      if (stallRun1.days[i].pricePence !== s.days[i].pricePence) priceChanged = true;
+      if (stallRun1.days[i].made !== s.days[i].made) madeChanged = true;
+    }
+    var lv = stallLevel(s.level);
+    function ft(k) { return lv[k] != null ? lv[k] : g[k]; }
+    var labels = ft("fairTestChangedLabels") || {};
+    var msg;
+    if (priceChanged && madeChanged) msg = fill(ft("fairTestFeedbackMany"), { changed: labels.both || "two things" });
+    else if (priceChanged) msg = fill(ft("fairTestFeedbackOne"), { changed: labels.price || "the price" });
+    else if (madeChanged) msg = fill(ft("fairTestFeedbackOne"), { changed: labels.made || "how many cups you made" });
+    else msg = ft("fairTestFeedbackNone");
+    s.fair = msg;
+    s.comparing = true;
+    bumpCount("stallFairTest", 1);
+    render();
+    focusEl("#pt-stall-compare");
+  }
+  function answerBreakEven(choice) {
+    var s = session.stall;
+    if (!s) return;
+    var lv = stallLevel(s.level);
+    var prompts = lv.breakEvenPrompts || [];
+    var q = prompts[s.be.idx % prompts.length];
+    if (!q) return;
+    s.be.picked = choice;
+    var ok = String(choice) === String(q.answer);
+    s.be.ok = ok;
+    if (ok) {
+      s.be.msg = fill(pickSeq(lv.breakEvenFeedbackRight, "beRight"), { answer: q.answer });
+      bumpCount("stallFairTest", 1);
+    } else {
+      s.be.msg = pickSeq(lv.breakEvenFeedbackWrong, "beWrong");
+    }
+    render();
+    focusEl("#pt-be-fb");
+  }
+
+  function stallChoiceButtons(values, current, act, labelFn) {
+    return values.map(function (v) {
+      var on = v === current;
+      return '<button type="button" class="pt-btn pt-ms-choice' + (on ? " pt-btn-teal" : "") + '" data-act="' + act +
+        '" data-p="' + v + '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(labelFn(v)) + "</button>";
+    }).join("");
+  }
+
+  /* Inline SVG profit bar chart. series: [{ name, values:[5], colour, isRun2 }] */
+  function stallChart(series, lv, grouped) {
+    var ch = lv.chart || {};
+    var W = 600, H = 320, L = 78, R = 14, T = 34, B = 58;
+    var plotW = W - L - R, plotH = H - T - B;
+    var all = [];
+    series.forEach(function (sr) { sr.values.forEach(function (v) { all.push(v); }); });
+    var maxV = Math.max.apply(null, all.concat([0]));
+    var minV = Math.min.apply(null, all.concat([0]));
+    var step = 500;
+    var span = Math.max(maxV - minV, 1);
+    if (span > 4000) step = 1000;
+    if (span > 9000) step = 2000;
+    var top = Math.ceil(maxV / step) * step;
+    var bot = Math.floor(minV / step) * step;
+    if (top === 0 && bot === 0) top = step;
+    if (top === maxV && maxV > 0) top += step; /* room for labels above tallest bar */
+    if (bot === minV && minV < 0) bot -= step;
+    function y(v) { return T + (top - v) / (top - bot) * plotH; }
+    var zeroY = y(0);
+    var cats = ch.xCategories || ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"];
+    var slot = plotW / 5;
+    var out = [];
+    out.push('<svg class="pt-stall-chart" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+      esc(grouped ? (ch.ariaLabel || "A bar chart comparing profit each day for Run 1 and Run 2") : (ch.ariaLabel || "A bar chart of profit for each of the five days")) +
+      '" focusable="false">');
+    out.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="#ffffff"/>');
+    /* gridlines and axis labels */
+    for (var gv = bot; gv <= top; gv += step) {
+      if (gv === 0) continue;
+      var gy = y(gv);
+      out.push('<line x1="' + L + '" y1="' + gy.toFixed(1) + '" x2="' + (W - R) + '" y2="' + gy.toFixed(1) + '" stroke="#d5e4e0" stroke-width="1"/>');
+      out.push('<text x="' + (L - 8) + '" y="' + (gy + 6).toFixed(1) + '" text-anchor="end" font-size="17" fill="#1a1a1a">' + esc(stallProfitText(gv)) + "</text>");
+    }
+    out.push('<text x="' + (L - 8) + '" y="' + (zeroY + 6).toFixed(1) + '" text-anchor="end" font-size="17" font-weight="700" fill="#1a1a1a">£0</text>');
+    for (var d = 0; d < 5; d++) {
+      var cx = L + slot * d + slot / 2;
+      var n = series.length;
+      var bw = grouped ? Math.min(38, slot * 0.36) : Math.min(58, slot * 0.55);
+      series.forEach(function (sr, si) {
+        var v = sr.values[d];
+        var bx = n === 1 ? cx - bw / 2 : cx - bw * n / 2 - 2 + si * (bw + 4);
+        var neg = v < 0;
+        var colour = grouped ? (sr.isRun2 ? "#d9822b" : "#0f4c45") : (neg ? "#d9822b" : "#0f4c45");
+        var vy = y(v);
+        var bh = Math.abs(vy - zeroY);
+        if (v !== 0) {
+          out.push('<rect x="' + bx.toFixed(1) + '" y="' + Math.min(vy, zeroY).toFixed(1) + '" width="' + bw.toFixed(1) + '" height="' + bh.toFixed(1) +
+            '" fill="' + colour + '" stroke="#0f4c45" stroke-width="' + (colour === "#d9822b" ? "1.5" : "0") + '"/>');
+        }
+        var ly = neg ? Math.max(vy, zeroY) + 20 : Math.min(vy, zeroY) - 7;
+        out.push('<text x="' + (bx + bw / 2).toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle" font-size="' + (grouped ? 15 : 18) +
+          '" font-weight="700" fill="#1a1a1a">' + esc(stallProfitText(v)) + "</text>");
+      });
+      var short = String(cats[d] || "").slice(0, 3);
+      out.push('<text x="' + cx.toFixed(1) + '" y="' + (H - B + 26) + '" text-anchor="middle" font-size="18" fill="#1a1a1a">' + esc(short) + "</text>");
+    }
+    /* zero line on top of bars */
+    out.push('<line x1="' + L + '" y1="' + zeroY.toFixed(1) + '" x2="' + (W - R) + '" y2="' + zeroY.toFixed(1) + '" stroke="#1a1a1a" stroke-width="2.5"/>');
+    out.push('<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (H - B) + '" stroke="#1a1a1a" stroke-width="1.5"/>');
+    if (grouped) {
+      out.push('<rect x="' + L + '" y="6" width="18" height="18" fill="#0f4c45"/><text x="' + (L + 24) + '" y="21" font-size="17" fill="#1a1a1a">Run 1</text>');
+      out.push('<rect x="' + (L + 90) + '" y="6" width="18" height="18" fill="#d9822b" stroke="#0f4c45" stroke-width="1.5"/><text x="' + (L + 114) + '" y="21" font-size="17" fill="#1a1a1a">Run 2</text>');
+    } else if (minV < 0) {
+      out.push('<rect x="' + L + '" y="6" width="18" height="18" fill="#0f4c45"/><text x="' + (L + 24) + '" y="21" font-size="17" fill="#1a1a1a">Profit</text>');
+      out.push('<rect x="' + (L + 90) + '" y="6" width="18" height="18" fill="#d9822b" stroke="#0f4c45" stroke-width="1.5"/><text x="' + (L + 114) + '" y="21" font-size="17" fill="#1a1a1a">Loss (below £0)</text>');
+    }
+    out.push("</svg>");
+    return '<figure class="pt-stall-fig"><figcaption class="pt-stall-cap">' + esc(ch.title || "Profit each day") + "</figcaption>" + out.join("") +
+      '<p class="pt-sub pt-stall-fignote">The table above shows the same numbers.</p></figure>';
+  }
+
+
+  /* Narrow screens: stacked day cards so no table needs sideways scrolling. */
+  function stallStack(lv, days, caption) {
+    var weather = !!lv.showForecast;
+    var t = stallTotals(days);
+    function pv(v) { return v < 0 ? fmt(-v) : fmt(v); }
+    function card(title, sub, d, isTotal) {
+      var rows = [];
+      if (!isTotal) rows.push(["Price", fmt(d.pricePence)], ["Made", d.made]);
+      rows.push(["Sold", d.sold], ["Left over", d.leftover], ["Money in", fmt(d.income)], ["Costs", fmt(d.cost)]);
+      rows.push([d.profit < 0 ? "Loss" : "Profit", pv(d.profit)]);
+      return '<div class="pt-stack-card' + (isTotal ? " is-total" : "") + (d.profit < 0 ? " is-loss" : "") + '"><p class="pt-stack-h">' + esc(title) +
+        (sub ? ' <span class="pt-stack-sub">' + esc(sub) + "</span>" : "") + "</p><dl>" +
+        rows.map(function (r) { return "<div><dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd></div>"; }).join("") + "</dl></div>";
+    }
+    return '<div class="pt-stack" role="group" aria-label="' + esc(caption) + '"><p class="pt-stack-cap">' + esc(caption) + "</p>" +
+      days.map(function (d) { return card(d.label, weather ? d.weather : "", d, false); }).join("") +
+      card("5 days", "", t, true) + "</div>";
+  }
+  function stallCompareStack(r1, r2, caption) {
+    function pv(v) { return v < 0 ? fmt(-v) : fmt(v); }
+    function side(name, d, cls) {
+      return '<div class="pt-stack-side ' + cls + '"><p class="pt-stack-run">' + name + "</p><dl>" +
+        "<div><dt>Price</dt><dd>" + esc(fmt(d.pricePence)) + "</dd></div><div><dt>Made</dt><dd>" + d.made + "</dd></div>" +
+        "<div><dt>" + (d.profit < 0 ? "Loss" : "Profit") + "</dt><dd>" + esc(pv(d.profit)) + "</dd></div></dl></div>";
+    }
+    function tot(name, t, cls) {
+      return '<div class="pt-stack-side ' + cls + '"><p class="pt-stack-run">' + name + "</p><dl><div><dt>" + (t.profit < 0 ? "Loss" : "Profit") + "</dt><dd>" +
+        esc(pv(t.profit)) + "</dd></div></dl></div>";
+    }
+    var cards = [];
+    for (var i = 0; i < 5; i++) {
+      cards.push('<div class="pt-stack-card"><p class="pt-stack-h">' + esc(r1.days[i].label) + ' <span class="pt-stack-sub">' + esc(r1.days[i].weather) + "</span></p>" +
+        '<div class="pt-stack-pair">' + side("Run 1", r1.days[i], "is-r1") + side("Run 2", r2.days[i], "is-r2") + "</div></div>");
+    }
+    cards.push('<div class="pt-stack-card is-total"><p class="pt-stack-h">5 days</p><div class="pt-stack-pair">' + tot("Run 1", r1.totals, "is-r1") + tot("Run 2", r2.totals, "is-r2") + "</div></div>");
+    return '<div class="pt-stack pt-stack-cmp" role="group" aria-label="' + esc(caption) + '">' + cards.join("") + "</div>";
+  }
+
+  function stallTable(lv, days, caption) {
+    var cols = (lv.table && lv.table.columns) || ["Day", "Price", "Made", "Sold", "Left over", "Money in", "Costs", "Profit"];
+    var weather = cols.indexOf("Weather") >= 0;
+    var t = stallTotals(days);
+    var head = cols.map(function (c) { return '<th scope="col">' + esc(c) + "</th>"; }).join("");
+    var rows = days.map(function (d) {
+      return '<tr><th scope="row">' + esc(d.label) + "</th>" + (weather ? "<td>" + esc(d.weather) + "</td>" : "") +
+        "<td>" + esc(fmt(d.pricePence)) + "</td><td>" + d.made + "</td><td>" + d.sold + "</td><td>" + d.leftover + "</td><td>" +
+        esc(fmt(d.income)) + "</td><td>" + esc(fmt(d.cost)) + "</td><td>" + esc(stallProfitText(d.profit)) + "</td></tr>";
+    }).join("");
+    var foot = '<tr><th scope="row">5 days</th>' + (weather ? "<td></td>" : "") + "<td></td><td>" + t.made + "</td><td>" + t.sold + "</td><td>" + t.leftover +
+      "</td><td>" + esc(fmt(t.income)) + "</td><td>" + esc(fmt(t.cost)) + "</td><td>" + esc(stallProfitText(t.profit)) + "</td></tr>";
+    return '<div class="pt-table-wrap pt-wide-only" tabindex="0" role="region" aria-label="' + esc(caption) + '"><table class="pt-table"><caption>' + esc(caption) +
+      "</caption><thead><tr>" + head + "</tr></thead><tbody>" + rows + '</tbody><tfoot>' + foot + "</tfoot></table></div>" + stallStack(lv, days, caption);
+  }
+
+  function stallCompareTable(lv, r1, r2) {
+    var rows = [];
+    for (var i = 0; i < 5; i++) {
+      var a = r1.days[i], b = r2.days[i];
+      rows.push('<tr><th scope="row">' + esc(a.label) + "</th><td>" + esc(a.weather) + "</td><td>" + esc(fmt(a.pricePence)) + "</td><td>" + a.made +
+        "</td><td>" + esc(stallProfitText(a.profit)) + '</td><td class="pt-cmp-r2">' + esc(fmt(b.pricePence)) + "</td><td>" + b.made +
+        "</td><td>" + esc(stallProfitText(b.profit)) + "</td></tr>");
+    }
+    var t1 = r1.totals, t2 = r2.totals;
+    var foot = '<tr><th scope="row">5 days</th><td></td><td></td><td></td><td>' + esc(stallProfitText(t1.profit)) + '</td><td class="pt-cmp-r2"></td><td></td><td>' +
+      esc(stallProfitText(t2.profit)) + "</td></tr>";
+    var cap = lv.compareTitle || stallGame().compareTitle || "Run 1 and Run 2 side by side";
+    return '<div class="pt-table-wrap pt-wide-only" tabindex="0" role="region" aria-label="Run 1 and Run 2 side by side"><table class="pt-table pt-cmp-table">' +
+      "<thead>" +
+      '<tr><th scope="col" rowspan="2">Day</th><th scope="col" rowspan="2">Weather</th><th scope="colgroup" colspan="3" class="pt-cmp-h1">Run 1</th><th scope="colgroup" colspan="3" class="pt-cmp-h2">Run 2</th></tr>' +
+      '<tr><th scope="col">Price</th><th scope="col">Made</th><th scope="col">Profit</th><th scope="col" class="pt-cmp-r2">Price</th><th scope="col">Made</th><th scope="col">Profit</th></tr>' +
+      "</thead><tbody>" + rows.join("") + "</tbody><tfoot>" + foot + "</tfoot></table></div>" + stallCompareStack(r1, r2, cap);
+  }
+
+  function breakEvenBlock(s, lv) {
+    var prompts = lv.breakEvenPrompts || [];
+    if (!prompts.length) return "";
+    var q = prompts[s.be.idx % prompts.length];
+    var answered = s.be.picked != null;
+    var choices = (q.choices || []).map(function (c) {
+      var cls = "pt-btn pt-ms-choice";
+      if (answered && s.be.ok && String(c) === String(q.answer)) cls += " pt-btn-teal";
+      return '<button type="button" class="' + cls + '" data-act="be-pick" data-id="' + esc(c) + '"' +
+        (answered && s.be.ok ? " disabled" : "") + ' aria-pressed="' + (String(s.be.picked) === String(c) ? "true" : "false") + '">' + esc(c) + " cups</button>";
+    }).join("");
+    var fb = "";
+    if (answered) {
+      fb = '<div class="pt-fb ' + (s.be.ok ? "is-ok" : "is-fix") + '" id="pt-be-fb" tabindex="-1"><p>' + esc(s.be.msg) + "</p>" +
+        (s.be.ok ? '<ul class="pt-be-working">' + (q.working || []).map(function (w) { return "<li>" + esc(w) + "</li>"; }).join("") + "</ul>" : "") + "</div>";
+    }
+    var hint = s.be.hint ? '<div class="pt-hint"><p>' + esc(q.hint) + "</p></div>" : "";
+    var nextBtn = "";
+    if (answered && s.be.ok && s.be.idx + 1 < prompts.length) nextBtn = '<button type="button" class="pt-btn pt-btn-teal" data-act="be-next">Next break-even check</button>';
+    else if (answered && s.be.ok) nextBtn = '<button type="button" class="pt-btn" data-act="be-next">Try the checks again</button>';
+    return '<section class="pt-be" aria-labelledby="pt-be-h"><h3 class="pt-h" id="pt-be-h">Break-even check ' + ((s.be.idx % prompts.length) + 1) + " of " + prompts.length + "</h3>" +
+      "<p>" + esc(lv.breakEvenIntro || "") + "</p>" +
+      '<div class="pt-prompt-box"><p>' + esc(q.prompt) + "</p></div>" +
+      '<div class="pt-ms-choices" role="group" aria-label="Choose how many cups">' + choices + "</div>" + fb + hint +
+      '<div class="pt-bar">' + (!s.be.hint && !(answered && s.be.ok) ? '<button type="button" class="pt-btn" data-act="be-hint">Show a hint</button>' : "") + nextBtn + "</div>" +
+      (lv.breakEvenNote ? '<p class="pt-sub">' + esc(lv.breakEvenNote) + "</p>" : "") + "</section>";
+  }
+
+  function viewStall() {
+    if (!session.stall) startStall();
+    var g = stallGame();
+    var s = session.stall;
+    var lv = stallLevel(s.level);
+    var L = g.labels || {};
+    var days = lv.days || [];
+    var day = days[s.day] || {};
+    var compare = !!lv.compareRuns;
+    var hasRun1 = compare && stallRun1 && stallRun1.level === s.level;
+    var html = '<div class="pt-panel pt-stall"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+      "<p>" + esc(g.intro) + "</p>" +
+      '<p class="pt-ts-fictional">' + esc(g.fictionalNote || "") + " " + esc(g.deterministicNote || "") + "</p>" +
+      levelPicker("stall", s.level) +
+      '<h3 class="pt-h pt-ms-lvtitle">' + esc(lv.title || "") + ' <span class="pt-ms-lvl">' + esc(lv.label || "") + "</span></h3>" +
+      "<p>" + esc(lv.blurb || "") + "</p>" +
+      '<p class="pt-sub">' + esc(lv.unitCostText || "") + " " + esc(lv.fixedCostText || "") + "</p>";
+
+    if (compare && hasRun1) {
+      html += '<p class="pt-ms-runpill">Run 1 is kept for this visit. ' + (s.runNo > 1 ? "This is Run 2." : (s.done ? "Press Start Run 2 when you are ready." : "You are on Run 1.")) + "</p>";
+    }
+
+    if (!s.done) {
+      html += '<p class="pt-progress">Day ' + (s.day + 1) + " of 5 · " + esc(day.label || "") + "</p>";
+      if (lv.showForecast) {
+        html += '<div class="pt-forecast"><span class="pt-forecast-ic" aria-hidden="true">' + esc(day.icon || "") + "</span><div><strong>Morning forecast: " +
+          esc(day.weatherLabel || "") + "</strong><p>" + esc(day.forecastText || "") + "</p>" +
+          (lv.forecastNote ? '<p class="pt-sub" style="margin:0">' + esc(lv.forecastNote) + "</p>" : "") + "</div></div>";
+      }
+      if (!s.opened) {
+        html += '<fieldset class="pt-ms-field"><legend>' + esc(g.priceLabel || "Price for each one") + "</legend>" +
+          '<div class="pt-ms-choices">' + stallChoiceButtons(lv.priceOptionsPence || [], s.pricePence, "stall-price", function (v) { return fmt(v); }) + "</div></fieldset>" +
+          '<fieldset class="pt-ms-field"><legend>' + esc(g.makeLabel || "How many to make") + " (" + esc(lv.itemNamePlural || "") + ")</legend>" +
+          '<div class="pt-ms-choices">' + stallChoiceButtons(lv.makeOptions || [], s.made, "stall-made", function (v) { return String(v); }) + "</div></fieldset>" +
+          '<p class="pt-ms-plan">Your plan for ' + esc(day.label || "today") + ": " + esc(fmt(s.pricePence)) + " each, " + s.made + " " + esc(s.made === 1 ? lv.itemName : lv.itemNamePlural) + ".</p>" +
+          '<div class="pt-bar"><button type="button" class="pt-btn pt-btn-teal" data-act="stall-open">' + esc(g.openDayButton || "Open the stall") + "</button></div>";
+      } else {
+        var r = s.days[s.days.length - 1];
+        var facts = [
+          [g.priceLabel || "Price", fmt(r.pricePence)],
+          ["Made", r.made + " " + (r.made === 1 ? lv.itemName : lv.itemNamePlural)],
+          [L.demand || "Customers who wanted one", r.demand],
+          [L.sold || "Sold", r.sold],
+          [L.leftover || "Left over", r.leftover],
+          ["Customers who missed out", r.missed],
+          [L.income || "Money in (income)", fmt(r.income)],
+          [L.cost || "Costs", fmt(r.cost)],
+          [r.profit < 0 ? (L.loss || "Loss") : (L.profit || "Profit"), r.profit < 0 ? fmt(-r.profit) : fmt(r.profit)]
+        ];
+        html += '<section class="pt-day-result' + (r.profit < 0 ? " is-loss" : "") + '" id="pt-stall-result" tabindex="-1" aria-labelledby="pt-stall-result-h">' +
+          '<h3 class="pt-h" id="pt-stall-result-h">' + esc(g.dayResultTitle || "End of the day") + ": " + esc(r.label) +
+          (lv.showForecast ? " (" + esc(r.weather) + ")" : "") + "</h3>" +
+          '<dl class="pt-facts">' + facts.map(function (f) { return "<div><dt>" + esc(f[0]) + "</dt><dd>" + esc(f[1]) + "</dd></div>"; }).join("") + "</dl>" +
+          '<p class="pt-sub" style="margin:.3rem 0">' + esc(g.profitRule || "") + "</p>" +
+          '<div class="pt-fb ' + (r.profit < 0 ? "is-fix" : "is-ok") + '">' + (s.dayFeedback || []).map(function (m) { return "<p>" + esc(m) + "</p>"; }).join("") + "</div>" +
+          (lv.dailyReflection ? '<p class="pt-reflect">💭 ' + esc(lv.dailyReflection) + "</p>" : "") +
+          "</section>" +
+          '<div class="pt-bar"><button type="button" class="pt-btn pt-btn-teal" data-act="stall-next">' +
+          esc(s.day + 1 >= 5 ? "See my 5 days" : (g.nextDayButton || "Next day")) + "</button></div>";
+      }
+      if (s.days.length && !s.opened) {
+        html += stallTable(lv, s.days, "So far this run");
+      } else if (s.days.length > 1 && s.opened) {
+        html += stallTable(lv, s.days, "So far this run");
+      }
+    } else {
+      var t = stallTotals(s.days);
+      var sum = t.profit > 0 ? fill(g.runSummaryProfit, { profit: fmt(t.profit) }) :
+        t.profit === 0 ? fill(g.runSummaryBreakEven, { zero: fmt(0) }) : fill(g.runSummaryLoss, { loss: fmt(-t.profit) });
+      html += '<section class="pt-day-result' + (t.profit < 0 ? " is-loss" : "") + '" id="pt-stall-summary" tabindex="-1"><h3 class="pt-h">' +
+        esc(g.runResultTitle || "Your 5 days") + (compare ? (hasRun1 && s.runNo > 1 ? " (Run 2)" : " (Run 1)") : "") + "</h3>" +
+        '<div class="pt-fb ' + (t.profit < 0 ? "is-fix" : "is-ok") + '"><p>' + esc(sum) + "</p></div></section>";
+      if (s.comparing && hasRun1) {
+        var r2 = { days: s.days, totals: t };
+        html += '<section id="pt-stall-compare" tabindex="-1" class="pt-compare"><h3 class="pt-h">' + esc(lv.compareTitle || g.compareTitle || "Run 1 and Run 2 side by side") + "</h3>" +
+          stallCompareTable(lv, stallRun1, r2);
+        if ((lv.chart || {}).show) {
+          html += stallChart([
+            { name: "Run 1", values: stallRun1.days.map(function (d) { return d.profit; }) },
+            { name: "Run 2", values: s.days.map(function (d) { return d.profit; }), isRun2: true }
+          ], lv, true);
+        }
+        html += '<div class="pt-fb is-ok"><p><strong>' + esc(lv.fairTestIntro || g.fairTestIntro || "") + "</strong> " + esc(s.fair || "") + "</p></div>" +
+          '<ul class="pt-reflect-list">' + (lv.fairTestPrompts || g.fairTestPrompts || []).map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul></section>";
+      } else {
+        html += stallTable(lv, s.days, g.runResultTitle || "Your 5 days");
+        if ((lv.chart || {}).show) {
+          html += stallChart([{ name: "Profit", values: s.days.map(function (d) { return d.profit; }) }], lv, false);
+        }
+      }
+      if (lv.showDemandTableAfterRun && lv.demandTable) {
+        html += '<div class="pt-table-wrap"><table class="pt-table"><caption>How many customers wanted a ' + esc(lv.itemName || "one") + " at each price</caption>" +
+          '<thead><tr><th scope="col">Price</th><th scope="col">Customers who wanted one</th></tr></thead><tbody>' +
+          lv.demandTable.map(function (row) { return '<tr><th scope="row">' + esc(row.priceText || fmt(row.pricePence)) + "</th><td>" + esc(row.customersWant) + "</td></tr>"; }).join("") +
+          "</tbody></table></div>";
+      }
+      if (lv.demandRuleText) html += '<p class="pt-sub">' + esc(lv.demandRuleText) + "</p>";
+      var refl = lv.endReflection || g.endReflection || [];
+      if (refl.length) html += '<h3 class="pt-h pt-ms-lvtitle">Think about it</h3><ul class="pt-reflect-list">' + refl.map(function (q) { return "<li>" + esc(q) + "</li>"; }).join("") + "</ul>";
+      var acts = [];
+      if (compare) {
+        if (!hasRun1) {
+          if (s.savedRun1) acts.push('<p class="pt-ms-runpill">Run 1 is kept. Start Run 2 and try changing one thing.</p>');
+          else acts.push('<button type="button" class="pt-btn pt-btn-teal" data-act="stall-keep">' + esc(lv.saveRunButton || g.saveRunButton || "Keep this run as Run 1") + "</button>");
+        } else if (s.runNo > 1 && !s.comparing) {
+          acts.push('<button type="button" class="pt-btn pt-btn-teal" data-act="stall-compare">' + esc(lv.compareButton || g.compareButton || "Compare Run 1 and Run 2") + "</button>");
+        }
+        }
+      acts.push('<button type="button" class="pt-btn' + (acts.length ? "" : " pt-btn-teal") + '" data-act="stall-new">' +
+        esc(compare && hasRun1 && s.runNo <= 1 ? "Start Run 2" : (g.newRunButton || "Try another 5 days")) + "</button>");
+      html += '<div class="pt-bar">' + acts.join("") + "</div>";
+      if (compare && g.compareRunsNote) html += '<p class="pt-sub">' + esc(g.compareRunsNote) + "</p>";
+      if (compare) html += breakEvenBlock(s, lv);
+    }
+    var gloss = g.glossary || {};
+    var gk = Object.keys(gloss);
+    if (gk.length) {
+      html += '<details class="pt-gloss"><summary>Word list</summary><dl>' + gk.map(function (k) { return "<dt>" + esc(k) + "</dt><dd>" + esc(gloss[k]) + "</dd>"; }).join("") + "</dl></details>";
+    }
+    html += "</div>" + backToZoneBar("stall");
+    return html;
+  }
+
+  /* ===== Reusable basket-with-budget component =====
+     Driven by items, budgetPence, guests and required. The item list/basket (basketItemsHtml)
+     is kept separate from the budget maths (basketTotals) and the budget check (basketBudgetCheck),
+     so a later game (Best Buy Detective) can reuse the item cards and basket with a different check. */
+  function basketUnitPrice(item, effects) {
+    var price = parseInt(item.pricePence, 10) || 0;
+    (effects || []).forEach(function (ef) {
+      if (!ef || ef.type !== "itemPriceDelta") return;
+      var match = (ef.itemId && ef.itemId === item.id) || (ef.tag && (item.tags || []).indexOf(ef.tag) >= 0);
+      if (match) price += parseInt(ef.deltaPence, 10) || 0;
+    });
+    return price;
+  }
+  function basketItemCost(item, guests, effects) {
+    var unit = basketUnitPrice(item, effects);
+    return item.pricingType === "perPerson" ? unit * guests : unit;
+  }
+  function basketTotals(cfg) {
+    /* cfg: { items, basket:[ids], guests, budgetPence, effects } */
+    var lines = [];
+    var total = 0;
+    (cfg.items || []).forEach(function (it) {
+      if (cfg.basket.indexOf(it.id) < 0) return;
+      var cost = basketItemCost(it, cfg.guests, cfg.effects);
+      total += cost;
+      lines.push({ item: it, cost: cost, unit: basketUnitPrice(it, cfg.effects) });
+    });
+    return { lines: lines, total: total, left: cfg.budgetPence - total, over: Math.max(0, total - cfg.budgetPence) };
+  }
+  function basketChecklist(cfg) {
+    /* returns [{ label, category, min, count, ok }] */
+    return (cfg.required || []).map(function (rq) {
+      var count = 0;
+      (cfg.items || []).forEach(function (it) { if (cfg.basket.indexOf(it.id) >= 0 && it.category === rq.category) count += 1; });
+      return { label: rq.label, category: rq.category, min: rq.min || 1, count: count, ok: count >= (rq.min || 1) };
+    });
+  }
+  function basketBudgetCheck(totals, checklist, budgetPence) {
+    var missing = checklist.filter(function (c) { return !c.ok; }).map(function (c) { return c.label; });
+    var status = totals.total > budgetPence ? "over" : (totals.total === budgetPence ? "on" : "under");
+    return { status: status, missing: missing, valid: status !== "over" && missing.length === 0, empty: totals.lines.length === 0 };
+  }
+  function basketItemsHtml(cfg, categories, labels, actPrefix) {
+    return (categories || []).map(function (cat) {
+      var its = (cfg.items || []).filter(function (it) { return it.category === cat.id; });
+      if (!its.length) return "";
+      return '<section class="pt-bk-cat" aria-labelledby="pt-bk-cat-' + esc(cat.id) + '"><h4 class="pt-bk-cat-h" id="pt-bk-cat-' + esc(cat.id) + '"><span aria-hidden="true">' +
+        esc(cat.icon || "") + "</span> " + esc(cat.label) + "</h4>" +
+        '<div class="pt-bk-grid">' + its.map(function (it) {
+          var on = cfg.basket.indexOf(it.id) >= 0;
+          var unit = basketUnitPrice(it, cfg.effects);
+          var per = it.pricingType === "perPerson";
+          var cost = basketItemCost(it, cfg.guests, cfg.effects);
+          var priceTxt = per ? fmt(unit) + " " + (labels.perPersonLabel || "per person") + " · " + fmt(cost) + " for " + cfg.guests : fmt(unit) + " " + (labels.flatLabel || "for the party");
+          return '<button type="button" class="pt-bk-item' + (on ? " is-in" : "") + '" data-act="' + actPrefix + '-toggle" data-id="' + esc(it.id) +
+            '" aria-pressed="' + (on ? "true" : "false") + '">' +
+            '<span class="pt-bk-ic" aria-hidden="true">' + esc(it.icon || "") + "</span>" +
+            '<span class="pt-bk-name">' + esc(it.name) + "</span>" +
+            '<span class="pt-bk-price">' + esc(priceTxt) + "</span>" +
+            (it.note ? '<span class="pt-bk-note">' + esc(it.note) + "</span>" : "") +
+            '<span class="pt-bk-state">' + (on ? "✓ In your basket" : "+ Tap to add") + "</span></button>";
+        }).join("") + "</div></section>";
+    }).join("");
+  }
+  function basketSummaryHtml(cfg, totals, checklist, labels, checklistTitle) {
+    var over = totals.left < 0;
+    var list = totals.lines.length
+      ? '<ul class="pt-bk-list">' + totals.lines.map(function (ln) {
+          return '<li><span>' + esc(ln.item.icon || "") + " " + esc(ln.item.name) +
+            (ln.item.pricingType === "perPerson" ? ' <span class="pt-bk-calc">(' + cfg.guests + " × " + esc(fmt(ln.unit)) + ")</span>" : "") +
+            '</span><span class="pt-bk-amt">' + esc(fmt(ln.cost)) + "</span>" +
+            '<button type="button" class="pt-bk-remove" data-act="party-toggle" data-id="' + esc(ln.item.id) + '" aria-label="Take ' + esc(ln.item.name) + ' out of the basket">✕</button></li>';
+        }).join("") + "</ul>"
+      : '<p class="pt-sub">' + esc(labels.emptyText || "Your basket is empty. Tap items to add them.") + "</p>";
+    return '<div class="pt-bk-summary' + (over ? " is-over" : "") + '">' +
+      '<h3 class="pt-h pt-ms-lvtitle">' + esc(labels.basketLabel || "Your basket") + "</h3>" + list +
+      '<dl class="pt-bk-totals">' +
+      "<div><dt>" + esc(labels.budgetLabel || "Budget") + "</dt><dd>" + esc(fmt(cfg.budgetPence)) + "</dd></div>" +
+      "<div><dt>" + esc(labels.guestsLabel || "Guests") + "</dt><dd>" + cfg.guests + "</dd></div>" +
+      '<div class="pt-bk-total"><dt>' + esc(labels.totalLabel || "Total") + '</dt><dd id="pt-bk-total">' + esc(fmt(totals.total)) + "</dd></div>" +
+      '<div class="pt-bk-left' + (over ? " is-over" : "") + '"><dt>' + esc(over ? (labels.overLabel || "Over by") : (labels.leftLabel || "Left to spend")) + '</dt><dd id="pt-bk-left">' +
+      esc(fmt(Math.abs(totals.left))) + "</dd></div></dl>" +
+      '<h4 class="pt-bk-cat-h">' + esc(checklistTitle || "Checklist") + '</h4><ul class="pt-bk-check">' +
+      checklist.map(function (c) {
+        return '<li class="' + (c.ok ? "is-ok" : "") + '"><span aria-hidden="true">' + (c.ok ? "✓" : "○") + "</span> " + esc(c.label) +
+          '<span class="pt-sr">' + (c.ok ? " (done)" : " (not yet)") + "</span></li>";
+      }).join("") + "</ul></div>";
+  }
+
+  /* ===== Party Budget Puzzle ===== */
+  function partyGame() { return DATA.games.party || {}; }
+  function partyLevel(n) { return (partyGame().levels || {})[String(n)] || {}; }
+  function startParty(level) {
+    level = clampLevel(level || (current() && current().levels.party) || 1);
+    var lv = partyLevel(level);
+    session.party = {
+      level: level, basket: [], guests: lv.guests, effects: [],
+      estimate: null, estimateMsg: null, checked: false, result: null,
+      planOk: false, finished: false, twistOffered: false, twist: null, twistMsg: null, twistSolved: false
+    };
+    setLevelTried("party", level);
+  }
+  function partyCfg() {
+    var p = session.party, lv = partyLevel(p.level);
+    return { items: lv.items || [], basket: p.basket, guests: p.guests, budgetPence: lv.budgetPence, effects: p.effects, required: lv.required || [] };
+  }
+  function checkParty() {
+    var p = session.party, g = partyGame(), lv = partyLevel(p.level);
+    var cfg = partyCfg();
+    var totals = basketTotals(cfg);
+    var checklist = basketChecklist(cfg);
+    var chk = basketBudgetCheck(totals, checklist, cfg.budgetPence);
+    var msgs = [];
+    p.checked = true;
+    if (chk.empty) {
+      msgs.push((g.feedback && g.feedback.empty) || "Tap some items to start your party.");
+      p.result = { ok: false, msgs: msgs, status: "empty" };
+      render(); focusEl("#pt-party-fb");
+      return;
+    }
+    if (p.estimate && !p.twist) {
+      var right = p.estimate === chk.status;
+      msgs.push(right ? pickSeq(g.estimateFeedbackRight, "estRight") : pickSeq(g.estimateFeedbackWrong, "estWrong"));
+    }
+    if (p.twist) {
+      if (chk.valid) {
+        msgs.push(lv.twistSolvedTemplate || "You changed your plan and stayed within budget.");
+        if (!p.twistSolved) { p.twistSolved = true; bumpCount("partyTwistSolved", 1); }
+      } else {
+        if (chk.status === "over") msgs.push(fill(lv.twistStillOverTemplate || g.overBudgetTemplate, { over: fmt(totals.over) }));
+        if (chk.missing.length) msgs.push(fill(g.missingRequiredTemplate, { missing: chk.missing.join(", ") }));
+      }
+    } else {
+      if (chk.status === "over") msgs.push(fill(g.overBudgetTemplate, { over: fmt(totals.over) }));
+      if (chk.missing.length) msgs.push(fill(g.missingRequiredTemplate, { missing: chk.missing.join(", ") }));
+      if (chk.valid) {
+        msgs.push(chk.status === "on" ? g.exactBudgetTemplate : fill(g.underBudgetTemplate, { left: fmt(totals.left) }));
+        msgs.push(pickSeq(g.feedback && g.feedback.planned, "planned"));
+        if (!p.planOk) bumpCount("partyPlanned", 1);
+      } else if (chk.status === "over") {
+        var om = g.feedback && g.feedback.over;
+        if (om) msgs.push(pickSeq(om, "planned"));
+      }
+    }
+    if (chk.valid && !p.twist) p.planOk = true;
+    p.result = { ok: chk.valid, msgs: msgs, status: chk.status, over: chk.status === "over" };
+    render();
+    focusEl("#pt-party-fb");
+  }
+  function applyTwist(id) {
+    var p = session.party, lv = partyLevel(p.level);
+    var tw = (lv.twists || []).filter(function (t) { return t.id === id; })[0];
+    if (!tw || !p.planOk) return;
+    var ef = tw.effect || {};
+    p.twist = tw;
+    p.effects = [ef];
+    p.guests = ef.type === "guests" ? (parseInt(ef.guests, 10) || lv.guests) : lv.guests;
+    p.checked = false; p.result = null; p.estimate = null; p.estimateMsg = null;
+    render();
+    focusEl("#pt-twist-box");
+  }
+
+  function viewParty() {
+    if (!session.party) startParty();
+    var g = partyGame(), p = session.party, lv = partyLevel(p.level);
+    var cfg = partyCfg();
+    var totals = basketTotals(cfg);
+    var checklist = basketChecklist(cfg);
+    var labels = {
+      basketLabel: g.basketLabel, budgetLabel: g.budgetLabel, guestsLabel: g.guestsLabel, totalLabel: g.totalLabel,
+      leftLabel: g.leftLabel, overLabel: g.overLabel, perPersonLabel: g.perPersonLabel, flatLabel: g.flatLabel,
+      emptyText: g.feedback && g.feedback.empty
+    };
+    var html = '<div class="pt-panel pt-party"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+      "<p>" + esc(g.intro) + "</p>" +
+      '<p class="pt-ts-fictional">' + esc(g.fictionalNote || "") + "</p>" +
+      levelPicker("party", p.level) +
+      '<h3 class="pt-h pt-ms-lvtitle">' + esc(lv.title || "") + ' <span class="pt-ms-lvl">' + esc(lv.label || "") + "</span></h3>" +
+      "<p>" + esc(lv.blurb || "") + "</p>" +
+      '<p class="pt-sub">' + esc(lv.guestsNote || "") + (lv.perPersonExplain ? " " + esc(lv.perPersonExplain) : "") + "</p>" +
+      '<p class="pt-hint">' + esc(g.tapHint || "Tap an item to add it. Tap it again to take it out.") + "</p>";
+    if (p.twist) {
+      html += '<section class="pt-twist" id="pt-twist-box" tabindex="-1"><h3 class="pt-h pt-ms-lvtitle">Twist: ' + esc(p.twist.title) + "</h3><p>" + esc(p.twist.text) + "</p>" +
+        '<p class="pt-sub" style="margin:0">' + esc(lv.twistKeepPlanNote || "") + (p.twist.hint ? " Hint: " + esc(p.twist.hint) : "") + "</p></section>";
+    }
+    html += '<div class="pt-bk">' +
+      '<div class="pt-bk-items">' + basketItemsHtml(cfg, g.categories, labels, "party") + "</div>" +
+      '<div class="pt-bk-side">' + basketSummaryHtml(cfg, totals, checklist, labels, g.checklistTitle) + "</div></div>";
+
+    if (!p.twist) {
+      html += '<section class="pt-estimate"><p>' + esc(g.estimatePrompt || "") + '</p><div class="pt-ms-choices" role="group" aria-label="Your guess">' +
+        (g.estimateChoices || []).map(function (c) {
+          var on = p.estimate === c.id;
+          return '<button type="button" class="pt-btn pt-ms-choice' + (on ? " pt-btn-teal" : "") + '" data-act="party-estimate" data-id="' + esc(c.id) +
+            '" aria-pressed="' + (on ? "true" : "false") + '">' + esc(c.label) + "</button>";
+        }).join("") + "</div></section>";
+    }
+    if (p.result) {
+      html += '<div class="pt-fb ' + (p.result.ok ? "is-ok" : "is-fix") + '" id="pt-party-fb" tabindex="-1">' +
+        p.result.msgs.map(function (m) { return "<p>" + esc(m) + "</p>"; }).join("") + "</div>";
+    }
+    var acts = [];
+    if (!p.finished) {
+      acts.push('<button type="button" class="pt-btn pt-btn-teal" data-act="party-check">' + esc(g.checkButton || "Check my party") + "</button>");
+      if (p.result && !p.result.ok) acts.push('<button type="button" class="pt-btn" data-act="party-keep">' + esc(g.keepPlanningButton || "Keep planning") + "</button>");
+      if (p.planOk && !p.twist && (lv.twists || []).length && lv.twistTrigger === "button") {
+        acts.push('<button type="button" class="pt-btn pt-btn-orange" data-act="party-twist-open">' + esc(lv.twistButton || "Ready for a twist?") + "</button>");
+      }
+      if (p.planOk || p.twistSolved) acts.push('<button type="button" class="pt-btn" data-act="party-finish">' + esc(g.finishButton || "Finish my party") + "</button>");
+    } else {
+      acts.push('<button type="button" class="pt-btn pt-btn-teal" data-act="party-restart">Plan another party</button>');
+    }
+    html += '<div class="pt-bar">' + acts.join("") + "</div>";
+    if (p.twistOffered && !p.twist && !p.finished) {
+      html += '<section class="pt-twist" id="pt-twist-pick" tabindex="-1"><p>' + esc(lv.twistIntro || "") + '</p><div class="pt-ms-choices">' +
+        (lv.twists || []).map(function (t) { return '<button type="button" class="pt-btn" data-act="party-twist" data-id="' + esc(t.id) + '">' + esc(t.title) + "</button>"; }).join("") +
+        "</div></section>";
+    }
+    if (p.finished) {
+      html += '<div class="pt-fb is-ok"><p>' + esc(pickFixed(g.feedback && g.feedback.planned)) + "</p><p>" + esc(g.comparePrompt || "") + "</p></div>";
+    }
+    html += "</div>" + backToZoneBar("party");
+    return html;
+  }
+  function pickFixed(a) { return Array.isArray(a) ? (a[0] || "") : (a || ""); }
+
+  function focusEl(sel) {
+    var el = document.querySelector(sel);
+    if (el) { el.setAttribute("tabindex", "-1"); try { el.focus({ preventScroll: false }); } catch (e) { el.focus(); } }
+  }
+  function ptFocusKey() {
+    var el = document.activeElement;
+    if (!el || !root.contains(el) || !el.getAttribute) return null;
+    var act = el.getAttribute("data-act");
+    if (!act) return null;
+    var k = '[data-act="' + act + '"]';
+    ["data-id", "data-p", "data-n"].forEach(function (a) { if (el.hasAttribute(a)) k += "[" + a + '="' + el.getAttribute(a) + '"]'; });
+    return k;
+  }
+
   /* ---------- bind + drag ---------- */
   function addCoin(p) {
     var t = session.till;
@@ -1613,6 +2339,8 @@
       else if (curV === "rush") startRush(n);
       else if (curV === "mystery") startMystery(n);
       else if (curV === "trick") startTrick(n);
+      else if (curV === "stall") { startStall(n); if (n !== 3) stallRun1 = null; }
+      else if (curV === "party") startParty(n);
       render();
       return;
     }
@@ -1784,12 +2512,57 @@
     }
     if (act === "restart-need") { startNeed(session.need.level); render(); return; }
     if (act === "reflect") { session.need.reflect = id; render(); return; }
+    /* Phase 3: Market Square */
+    if (act === "stall-price") { if (session.stall && !session.stall.opened) { session.stall.pricePence = parseInt(p, 10); render(); } return; }
+    if (act === "stall-made") { if (session.stall && !session.stall.opened) { session.stall.made = parseInt(p, 10); render(); } return; }
+    if (act === "stall-open") { openStallDay(); return; }
+    if (act === "stall-next") { nextStallDay(); return; }
+    if (act === "stall-new") { newStallRun(); return; }
+    if (act === "stall-keep") { keepStallRun1(); return; }
+    if (act === "stall-compare") { compareStallRuns(); return; }
+    if (act === "be-pick") { answerBreakEven(id); return; }
+    if (act === "be-hint") { if (session.stall) { session.stall.be.hint = true; render(); } return; }
+    if (act === "be-next") {
+      if (session.stall) {
+        var beLen = (stallLevel(session.stall.level).breakEvenPrompts || []).length || 1;
+        session.stall.be = { idx: (session.stall.be.idx + 1) % beLen, picked: null, ok: null, hint: false };
+        render();
+      }
+      return;
+    }
+    if (act === "party-toggle") {
+      if (session.party) {
+        var bi = session.party.basket.indexOf(id);
+        if (bi >= 0) session.party.basket.splice(bi, 1); else session.party.basket.push(id);
+        session.party.checked = false;
+        session.party.result = null;
+        render();
+        var lvEl = document.getElementById("pt-live");
+        if (lvEl) {
+          var tt = basketTotals(partyCfg());
+          lvEl.textContent = (bi >= 0 ? "Taken out. " : "Added. ") + "Total " + fmt(tt.total) + ". " +
+            (tt.left < 0 ? "Over by " + fmt(-tt.left) : "Left to spend " + fmt(tt.left)) + ".";
+        }
+      }
+      return;
+    }
+    if (act === "party-estimate") { if (session.party) { session.party.estimate = id; render(); } return; }
+    if (act === "party-check") { if (session.party) checkParty(); return; }
+    if (act === "party-keep") {
+      if (session.party) { session.party.result = null; render(); var first = root.querySelector(".pt-bk-item"); if (first) first.focus(); }
+      return;
+    }
+    if (act === "party-twist-open") { if (session.party && session.party.planOk) { session.party.twistOffered = true; render(); focusEl("#pt-twist-pick"); } return; }
+    if (act === "party-twist") { applyTwist(id); return; }
+    if (act === "party-finish") { if (session.party) { session.party.finished = true; session.party.twistOffered = false; render(); } return; }
+    if (act === "party-restart") { if (session.party) { startParty(session.party.level); render(); } return; }
   }
   function doReset() {
     if (!window.confirm(copy("copy.resetConfirm", "Clear the progress saved on this device?"))) return;
     try { localStorage.removeItem(KEY); } catch (e) {}
     state = { v: 1, active: 0, profiles: [] };
     session = { startedAt: Date.now() };
+    stallRun1 = null;
     go("map");
     render();
     var liveEl = document.getElementById("pt-live");

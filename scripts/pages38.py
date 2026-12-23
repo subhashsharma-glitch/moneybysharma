@@ -1,4 +1,4 @@
-# pages38.py – Pocket Town (Phase 2 preview). Map, avatar/badge shelf, six games, parent page, printables, privacy note.
+# pages38.py – Pocket Town (Phase 3 preview: Market Square). Map, avatar/badge shelf, six games, parent page, printables, privacy note.
 # Preview branch: noindex, nofollow; isolated from /workspace/kids/pocket-town/* so live main builds are unaffected.
 import html as _pt_html
 import json as _pt_json
@@ -36,8 +36,8 @@ PT = _pt_nameless(PT)
 
 _PT_PARENT_MD = _PTPath("data/pocket-town-parent.md")
 _PT_PRIV_MD = _PTPath("/workspace/kids/pocket-town/privacy-note.md")
-_PT_PREVIEW = False
-_PT_ASSET_VER = "2"
+_PT_PREVIEW = True
+_PT_ASSET_VER = "3"
 
 
 def _pt_esc(s):
@@ -181,7 +181,7 @@ _PT_JSON = _pt_json.dumps(PT, ensure_ascii=False).replace("<", "\\u003c")
 _PT_HEAD = f'<link rel="stylesheet" href="assets/pocket-town.css?v={_PT_ASSET_VER}">'
 _PT_BANNER = (
     '<div class="pt-preview-banner" role="note">'
-    '<strong>Preview only (noindex):</strong> Pocket Town Phase 2 — Number Lab, Detective Lane and printables. Not live on moneybysharma.co.uk yet.'
+    '<strong>Preview only (noindex):</strong> Pocket Town Phase 3 — Market Square: Lemonade Stall and Party Budget Puzzle. Not live on moneybysharma.co.uk yet.'
     '</div>'
     if _PT_PREVIEW else ""
 )

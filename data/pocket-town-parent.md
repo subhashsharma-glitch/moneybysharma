@@ -106,6 +106,34 @@ The child looks at made-up posters, shop pages, pretend game shops and messages,
 
 Look together at a real advert or shop window and ask, "What is it trying to make us feel?" Agree a family rule: stop, check, ask a grown-up before tapping links or buying anything online.
 
+### Lemonade Stall (Market Square)
+
+The child runs a pretend stall for five days in Market Square. Each day they choose a price and how many to make, then see what sold, the costs and the profit. At 8+ it is a sticker stall with whole-pound prices and no weather. At 9–10 a weather forecast changes how many customers come, and a chart shows profit each day. At 11+ there is a £3 daily stall fee, break-even checks, and a fair test that compares two runs. The stall always works the same way, with no luck involved, so children can change one thing at a time and see what happens. A loss or a rainy day is never a fail; it is a clue for next time.
+
+**Talk about it**
+
+- What is the difference between money in and profit?
+- What happened when you made more than people wanted?
+- If you changed only the price, what happened to your profit?
+
+**Try at home**
+
+Play shop with real coins and a made-up price list. Give the child a pretend budget to buy stock, then work out together: money in, take away costs, leaves profit.
+
+### Party Budget Puzzle (Market Square)
+
+The child plans a pretend party on a set budget by tapping food, fun and extras into a basket. A live total shows how much is left. Going over budget never fails; it asks, "You're over by £X. Which item could you swap?" At 8+ the budget is £10 with whole-pound prices. At 9–10 it is £25, and some items cost a price per person. At 11+ it is £30, and an optional twist can add two guests, raise snack prices or make the park shelter cost more.
+
+**Talk about it**
+
+- How did you decide what to leave out?
+- Can you plan a different party that still fits the budget?
+- When the twist came, what did you change, and why?
+
+**Try at home**
+
+Plan a real family treat, such as a picnic, with a pretend or real budget on paper. Let the child add up the prices and suggest swaps if it goes over.
+
 ## Printables
 
 All printables are print-only. Nothing is typed in or saved on the site. Names are written on paper.
@@ -118,7 +146,7 @@ All printables are print-only. Nothing is typed in or saved on the site. Names a
 
 ## Curriculum note
 
-Shopkeeper's Till supports national curriculum maths on coin and note values, using £ and p, and giving change (Key Stage 1 and Year 3), with decimal money at the top level (Year 4 and above). Save-Up Race supports planning ahead and repeated addition, leading to multiplication and simple charts. Need, Want or Wait? supports the Young Money themes of managing money and managing risk and feelings. Coin Maths Rush supports number bonds, counting in steps, doubles and halves, and simple percentages of amounts of money. Coin Mystery supports making amounts with different coins and finding more than one way. Trick Spotter supports the Young Money themes of making choices and understanding the wider world, including advertising and online safety. Kids Corner is practice, not a scheme of work.
+Shopkeeper's Till supports national curriculum maths on coin and note values, using £ and p, and giving change (Key Stage 1 and Year 3), with decimal money at the top level (Year 4 and above). Save-Up Race supports planning ahead and repeated addition, leading to multiplication and simple charts. Need, Want or Wait? supports the Young Money themes of managing money and managing risk and feelings. Kids Corner is practice, not a scheme of work. Coin Maths Rush supports number bonds, counting in steps, doubles and halves, and simple percentages of amounts of money. Coin Mystery supports making amounts with different coins and finding more than one way. Trick Spotter supports the Young Money themes of making choices and understanding the wider world, including advertising and online safety. Lemonade Stall supports multiplication and subtraction with money, reading a table and chart, and the enterprise side of the Young Money framework: income, costs, profit and break-even. Party Budget Puzzle supports adding amounts of money, multiplying a price per person, estimating and planning within a budget.
 
 ## Tips for talking about money at home
 
