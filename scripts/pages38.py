@@ -36,7 +36,7 @@ PT = _pt_nameless(PT)
 
 _PT_PARENT_MD = _PTPath("data/pocket-town-parent.md")
 _PT_PRIV_MD = _PTPath("/workspace/kids/pocket-town/privacy-note.md")
-_PT_PREVIEW = True
+_PT_PREVIEW = False
 _PT_ASSET_VER = "3"
 
 
