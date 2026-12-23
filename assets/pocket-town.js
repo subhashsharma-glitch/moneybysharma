@@ -324,8 +324,10 @@
     if (view === "avatar") return copy("hints.avatar", "");
     if (view === "badges") return copy("hints.badges", "");
     if (DATA.hints && DATA.hints[view]) return DATA.hints[view];
+    if (view === "number-lab" || view === "soon-lab") return zoneWelcome("number-lab");
+    if (view === "detective-lane" || view === "soon-detective") return zoneWelcome("detective-lane");
     if (view.indexOf("soon") === 0) return copy("hints.soon", copy("copy.comingSoon", ""));
-    if (view === "shop" || view === "hill" || view === "number-lab" || view === "detective-lane") return copy("hints.map", "");
+    if (view === "shop" || view === "hill") return copy("hints.map", "");
     return copy("hints.map", "");
   }
 
@@ -403,6 +405,10 @@
     }
   }
 
+  function zoneWelcome(id) {
+    var z = zoneById(id);
+    return (z && z.blurb) || copy("hints.map", "");
+  }
   function zoneById(id) {
     return (DATA.zones || []).filter(function (z) { return z.id === id; })[0];
   }

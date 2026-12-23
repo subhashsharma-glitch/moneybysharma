@@ -39,18 +39,17 @@
 .pt-zone span{font-weight:400;font-size:.9rem;color:#33514c}
 .pt-zone:hover{background:var(--pt-mist)}
 .pt-zone.is-soon{border-style:dashed;background:#fffdf8}
+/* Phase 2: open-zone blurbs are taller than the old "Coming soon" pills, so on wider screens the scenic
+   illustration sits above a roomy grid of zone cards. Cards flow normally and can never overlap. */
 @media(min-width:768px){
-  .pt-map-wrap{min-height:28rem}
-  .pt-map-zones{position:absolute;inset:0;padding:0;display:block;pointer-events:none}
-  .pt-map-zones .pt-zone{position:absolute;pointer-events:auto;width:auto;max-width:11.5rem;box-shadow:0 2px 8px rgba(15,76,69,.18)}
-  .pt-z-corner-shop{left:4%;top:46%}
-  .pt-z-piggy-hill{right:5%;top:10%}
-  .pt-z-market-square{left:38%;top:40%}
-  .pt-z-detective-lane{left:14%;bottom:8%}
-  .pt-z-number-lab{right:8%;bottom:14%}
+  .pt-map-zones{padding:.85rem;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .pt-map-zones .pt-zone{min-height:6.5rem;padding:.8rem .95rem}
 }
 @media(min-width:1024px){
-  .pt-map-wrap{min-height:32rem}
+  .pt-map-zones{padding:1rem;grid-template-columns:repeat(6,minmax(0,1fr));gap:.85rem}
+  .pt-map-zones li{grid-column:span 2}
+  .pt-map-zones li:nth-child(4){grid-column:2 / span 2}
+  .pt-map-zones li:nth-child(5){grid-column:4 / span 2}
 }
 
 /* Games shared */
