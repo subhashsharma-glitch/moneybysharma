@@ -30,7 +30,9 @@
     "visits", "changeCorrect", "payCorrect", "fewestCorrect", "goalsReached",
     "keptSaving", "plansCompared", "needFinished", "needUnderBudget",
     "coveredOthersNeed", "tillLevelsDone", "piggyHillGamesPlayed",
-    "playedSave", "playedNeed", "tillL1", "tillL2", "tillL3"
+    "playedSave", "playedNeed", "tillL1", "tillL2", "tillL3",
+    "rushFinished", "rushQuickTrick", "mysterySolved", "mysterySecondWay",
+    "tricksSpotted", "wiseChoices"
   ];
   var AVATAR_IDS = (DATA.avatars || []).map(function (a) { return a.id; });
   var BADGE_IDS = (DATA.badges || []).map(function (b) { return b.id; });
@@ -89,7 +91,14 @@
     COUNT_KEYS.forEach(function (k) { out[k] = num(counts[k]); });
     return {
       avatar: AVATAR_IDS.indexOf(p.avatar) >= 0 ? p.avatar : DEFAULT_AVATAR,
-      levels: { till: clampLevel(levels.till), save: clampLevel(levels.save), need: clampLevel(levels.need) },
+      levels: {
+        till: clampLevel(levels.till),
+        save: clampLevel(levels.save),
+        need: clampLevel(levels.need),
+        rush: clampLevel(levels.rush),
+        mystery: clampLevel(levels.mystery),
+        trick: clampLevel(levels.trick)
+      },
       badges: Array.isArray(p.badges) ? p.badges.filter(function (id) { return BADGE_IDS.indexOf(id) >= 0; }).slice(0, 40) : [],
       counts: out
     };
@@ -316,7 +325,7 @@
     if (view === "badges") return copy("hints.badges", "");
     if (DATA.hints && DATA.hints[view]) return DATA.hints[view];
     if (view.indexOf("soon") === 0) return copy("hints.soon", copy("copy.comingSoon", ""));
-    if (view === "shop" || view === "hill") return copy("hints.map", "");
+    if (view === "shop" || view === "hill" || view === "number-lab" || view === "detective-lane") return copy("hints.map", "");
     return copy("hints.map", "");
   }
 
@@ -368,6 +377,7 @@
 
   function render() {
     var view = parseView();
+    if (view !== "rush") stopRushTimer();
     if (view === "map") markVisit();
     var inner = "";
     if (view === "avatar") inner = viewAvatar();
@@ -375,11 +385,14 @@
     else if (view === "till") inner = viewTill();
     else if (view === "save") inner = viewSave();
     else if (view === "need") inner = viewNeed();
+    else if (view === "rush") inner = viewRush();
+    else if (view === "mystery") inner = viewMystery();
+    else if (view === "trick") inner = viewTrick();
     else if (view === "shop") inner = viewZone("corner-shop");
     else if (view === "hill") inner = viewZone("piggy-hill");
+    else if (view === "number-lab" || view === "soon-lab") inner = viewZone("number-lab");
+    else if (view === "detective-lane" || view === "soon-detective") inner = viewZone("detective-lane");
     else if (view === "soon-market" || view === "market-square") inner = viewSoon("market-square");
-    else if (view === "soon-detective" || view === "detective-lane") inner = viewSoon("detective-lane");
-    else if (view === "soon-lab" || view === "number-lab") inner = viewSoon("number-lab");
     else inner = viewMap();
     root.innerHTML = guide(view) + toolbar(view) + breakBanner() + live() + inner;
     var heading = root.querySelector("h2, h1");
@@ -398,8 +411,8 @@
     var items = zones.map(function (z) {
       var soon = !z.games || !z.games.length;
       var target = z.id === "corner-shop" ? "shop" : z.id === "piggy-hill" ? "hill" :
-        z.id === "market-square" ? "soon-market" : z.id === "detective-lane" ? "soon-detective" :
-        z.id === "number-lab" ? "soon-lab" : "map";
+        z.id === "number-lab" ? "number-lab" : z.id === "detective-lane" ? "detective-lane" :
+        z.id === "market-square" ? "soon-market" : "map";
       return '<li><button type="button" class="pt-zone pt-z-' + esc(z.id) + (soon ? " is-soon" : "") +
         '" data-go="' + target + '">' + esc(z.name) +
         (soon ? "<span>" + esc(copy("copy.comingSoon", "Coming soon")) + "</span>" : "<span>" + esc(z.blurb) + "</span>") +
@@ -712,8 +725,9 @@
         actions = '<button type="button" class="pt-btn pt-btn-teal" data-act="event-keep">' + esc(keepL) + "</button>" +
           '<button type="button" class="pt-btn" data-act="event-spend">' + esc(spendL) + "</button>";
       }
+      var evPrompt = infoOnlyEvent(ev) ? "" : "<p>" + esc(g.spendOrKeep) + "</p>";
       evHtml = '<div class="pt-fb is-fix" id="pt-feedback"><p><strong>' + esc(ev.title) + "</strong></p><p>" +
-        esc(ev.body) + "</p><p>" + esc(g.spendOrKeep) + '</p><div class="pt-bar">' + actions + "</div></div>";
+        esc(ev.body) + "</p>" + evPrompt + '<div class="pt-bar">' + actions + "</div></div>";
     }
     if (s.eventFeedback) {
       evHtml += '<div class="pt-fb is-ok" id="pt-feedback"><p>' + esc(s.eventFeedback) + "</p></div>";
@@ -745,7 +759,7 @@
     } else if (lv.chart === "line" || compare) {
       chart = saveChart(s, lv, goalPence);
     }
-    var interest = "<p>" + esc(g.interestNote) + "</p>";
+    var interest = compare ? "<p>" + esc(g.interestNote) + "</p>" : "";
     var planBoxes = "";
     if (compare) {
       planBoxes = '<div class="pt-plans">' +
@@ -999,6 +1013,513 @@
     render();
   }
 
+  /* ---------- Phase 2 helpers ---------- */
+  function pickOne(arr) {
+    if (!arr || !arr.length) return "";
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+  function shuffleCopy(arr) {
+    var out = (arr || []).slice(), i, j, tmp;
+    for (i = out.length - 1; i > 0; i--) {
+      j = Math.floor(Math.random() * (i + 1));
+      tmp = out[i]; out[i] = out[j]; out[j] = tmp;
+    }
+    return out;
+  }
+
+  /* ---------- Coin Maths Rush ---------- */
+  var rushTimerId = null;
+  function stopRushTimer() {
+    if (rushTimerId) {
+      clearInterval(rushTimerId);
+      rushTimerId = null;
+    }
+  }
+  function formatClock(sec) {
+    sec = Math.max(0, Math.floor(Number(sec) || 0));
+    var m = Math.floor(sec / 60);
+    var s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+  function startRushTimer() {
+    stopRushTimer();
+    var r = session.rush;
+    if (!r || !r.timerSeconds || r.finished || r.timerEnded) return;
+    rushTimerId = setInterval(function () {
+      if (!session.rush || parseView() !== "rush") { stopRushTimer(); return; }
+      session.rush.remaining = Math.max(0, session.rush.remaining - 1);
+      var clockEl = document.getElementById("pt-rush-clock");
+      if (clockEl) clockEl.textContent = formatClock(session.rush.remaining);
+      if (session.rush.remaining <= 0) {
+        session.rush.timerEnded = true;
+        stopRushTimer();
+        render();
+      }
+    }, 1000);
+  }
+  function startRush(level, timerId) {
+    stopRushTimer();
+    var g = DATA.games.rush;
+    level = clampLevel(level || (current() && current().levels.rush) || 1);
+    var lv = g.levels[String(level)] || {};
+    var qs = shuffleCopy(lv.questions || []).slice(0, g.sessionSize || 10);
+    var tid = timerId || "off";
+    var choice = (g.timerChoices || []).filter(function (c) { return c.id === tid; })[0];
+    var secs = choice && choice.seconds ? choice.seconds : null;
+    session.rush = {
+      level: level,
+      questions: qs,
+      idx: 0,
+      picked: null,
+      answered: false,
+      hintShown: false,
+      feedback: null,
+      countedTrick: false,
+      countedFinish: false,
+      finished: false,
+      correctCount: 0,
+      timerId: tid,
+      timerSeconds: secs,
+      remaining: secs || 0,
+      timerEnded: false
+    };
+    setLevelTried("rush", level);
+    if (secs) startRushTimer();
+  }
+  function setRushTimer(tid) {
+    var g = DATA.games.rush;
+    if (!session.rush) startRush();
+    var r = session.rush;
+    stopRushTimer();
+    var choice = (g.timerChoices || []).filter(function (c) { return c.id === tid; })[0];
+    r.timerId = choice ? choice.id : "off";
+    r.timerSeconds = choice && choice.seconds ? choice.seconds : null;
+    r.remaining = r.timerSeconds || 0;
+    r.timerEnded = false;
+    if (r.timerSeconds && !r.finished) startRushTimer();
+    render();
+  }
+  function viewRush() {
+    if (!session.rush) startRush();
+    var g = DATA.games.rush;
+    var r = session.rush;
+    var lv = g.levels[String(r.level)] || {};
+    var timerBtns = (g.timerChoices || []).map(function (c) {
+      var on = r.timerId === c.id;
+      return '<button type="button" class="pt-btn' + (on ? " pt-btn-teal" : "") +
+        '" data-act="rush-timer" data-id="' + esc(c.id) + '" aria-pressed="' + (on ? "true" : "false") + '">' +
+        esc(c.label) + "</button>";
+    }).join("");
+    var clockHtml = r.timerSeconds
+      ? '<span class="pt-rush-clock" id="pt-rush-clock" aria-live="off">' + formatClock(r.remaining) + "</span>"
+      : "";
+    var timerBox = '<div class="pt-rush-timer"><div class="pt-rush-timer-head"><strong>' +
+      esc(g.timerLabel || "Timer (optional)") + "</strong>" + clockHtml +
+      '</div><div class="pt-bar">' + timerBtns + '</div><p class="pt-rush-note">' +
+      esc(g.timerNote || "") + "</p></div>";
+    var timeUpHtml = r.timerEnded
+      ? '<div class="pt-fb is-fix" role="status"><p>' + esc(g.timerEnded || "Time's up!") + "</p></div>"
+      : "";
+
+    if (r.finished) {
+      return '<div class="pt-panel"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+        "<p>" + esc(g.intro) + "</p>" +
+        levelPicker("rush", r.level) +
+        "<p>" + esc(lv.blurb || "") + "</p>" +
+        '<div class="pt-fb is-ok" id="pt-feedback"><p><strong>Round complete!</strong> You finished all ' +
+        r.questions.length + " questions.</p></div>" +
+        '<div class="pt-bar">' +
+        '<button type="button" class="pt-btn pt-btn-teal" data-act="rush-restart">Play 10 more</button>' +
+        btn("pt-btn-ghost", "number-lab", "Back to Number Lab") +
+        "</div></div>";
+    }
+
+    var q = r.questions[r.idx] || {};
+    var choicesHtml = (q.choices || []).map(function (ch) {
+      var cls = "pt-btn pt-rush-choice";
+      if (r.answered && ch === q.answer) cls += " is-right";
+      else if (r.picked === ch && ch !== q.answer) cls += " is-wrong";
+      return '<button type="button" class="' + cls + '" data-act="rush-pick" data-id="' + esc(ch) + '"' +
+        (r.answered ? " disabled" : "") + ">" + esc(ch) + "</button>";
+    }).join("");
+
+    var hintHtml = r.hintShown && q.hint
+      ? '<div class="pt-rush-hint" role="status"><strong>Hint:</strong> ' + esc(q.hint) + "</div>"
+      : "";
+    var fbHtml = r.feedback
+      ? '<div class="pt-fb ' + (r.feedback.ok ? "is-ok" : "is-fix") + '" id="pt-feedback"><p>' + esc(r.feedback.msg) + "</p></div>"
+      : "";
+    var trickHtml = r.answered
+      ? '<div class="pt-rush-trick"><p><strong>' + esc(g.strategyLabel || "Quick trick") + ":</strong> " +
+        esc(q.strategy || "") + '</p><p class="pt-rush-reflect">' + esc(g.reflection || "") + "</p></div>"
+      : "";
+    var nextLabel = (r.idx + 1 >= r.questions.length) ? "Finish round" : (g.next || "Next question");
+
+    return '<div class="pt-panel"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+      "<p>" + esc(g.intro) + "</p>" +
+      levelPicker("rush", r.level) +
+      "<p>" + esc(lv.blurb || "") + "</p>" +
+      timerBox + timeUpHtml +
+      '<p class="pt-progress">Question ' + (r.idx + 1) + " of " + r.questions.length + "</p>" +
+      '<div class="pt-prompt-box"><p>' + esc(q.prompt || "") + "</p></div>" +
+      '<div class="pt-rush-choices" role="group" aria-label="Answer choices">' + choicesHtml + "</div>" +
+      hintHtml + fbHtml + trickHtml +
+      '<div class="pt-bar">' +
+      (!r.answered && !r.hintShown && q.hint ? '<button type="button" class="pt-btn" data-act="rush-hint">' + esc(g.hintButton || "Show me a hint") + "</button>" : "") +
+      (r.answered ? '<button type="button" class="pt-btn pt-btn-teal" data-act="rush-next">' + esc(nextLabel) + "</button>" : "") +
+      '<button type="button" class="pt-btn pt-btn-ghost" data-act="rush-restart">New 10 questions</button>' +
+      "</div></div>";
+  }
+
+  /* ---------- Coin Mystery ---------- */
+  function coinInfo(p) {
+    return COINS.filter(function (c) { return c.p === p; })[0] || { p: p, label: fmt(p), kind: p >= 500 ? "note" : "silver" };
+  }
+  function mysteryMinPieces(target, tray, rules) {
+    rules = rules || {};
+    var noSet = {};
+    (rules.noCoins || []).forEach(function (x) { noSet[x] = true; });
+    var allowed = (tray || []).filter(function (c) {
+      if (noSet[c]) return false;
+      if (rules.coinsOnly && c >= 500) return false;
+      return c > 0 && c <= target;
+    });
+    var INF = 1e9;
+    var dp = new Array(target + 1);
+    var i, c;
+    for (i = 0; i <= target; i++) dp[i] = INF;
+    dp[0] = 0;
+    for (i = 1; i <= target; i++) {
+      for (c = 0; c < allowed.length; c++) {
+        var val = allowed[c];
+        if (val <= i && dp[i - val] + 1 < dp[i]) dp[i] = dp[i - val] + 1;
+      }
+    }
+    if (rules.atLeastOneNote) {
+      var best = INF;
+      allowed.forEach(function (val) {
+        if (val >= 500 && val <= target && dp[target - val] + 1 < best) {
+          best = dp[target - val] + 1;
+        }
+      });
+      return best < INF ? best : null;
+    }
+    return dp[target] < INF ? dp[target] : null;
+  }
+  function startMystery(level) {
+    level = clampLevel(level || (current() && current().levels.mystery) || 1);
+    session.mystery = {
+      level: level,
+      idx: 0,
+      placed: [],
+      feedback: null,
+      solvedWays: [],
+      solvedTexts: [],
+      countedSolve: false,
+      countedSecond: false
+    };
+    setLevelTried("mystery", level);
+  }
+  function mysteryPuzzle() {
+    var g = DATA.games.mystery;
+    var m = session.mystery;
+    var lv = g.levels[String(m.level)] || {};
+    var puzzles = lv.puzzles || [];
+    return puzzles[m.idx % puzzles.length];
+  }
+  function addMysteryCoin(p) {
+    if (!session.mystery) return;
+    p = parseInt(p, 10);
+    if (!isFinite(p) || p <= 0) return;
+    if (session.mystery.placed.length >= 20) return;
+    session.mystery.placed.push(p);
+    session.mystery.feedback = null;
+    render();
+  }
+  function checkMystery() {
+    var g = DATA.games.mystery;
+    var m = session.mystery;
+    var puz = mysteryPuzzle();
+    var rules = puz.rules || {};
+    var placed = m.placed.slice();
+    var total = placed.reduce(function (s, v) { return s + v; }, 0);
+
+    if (rules.coinCount != null && placed.length !== rules.coinCount) {
+      m.feedback = { ok: false, msg: fill(g.feedbackWrongCount, { count: placed.length, needed: rules.coinCount }) };
+      render(); return;
+    }
+    if (total !== rules.targetPence) {
+      m.feedback = { ok: false, msg: fill(g.feedbackWrongTotal, { total: fmt(total), target: fmt(rules.targetPence) }) };
+      render(); return;
+    }
+    if (rules.noCoins && rules.noCoins.length) {
+      var bad = placed.filter(function (v) { return rules.noCoins.indexOf(v) >= 0; });
+      if (bad.length) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "no " + rules.noCoins.map(fmt).join(" or ") + " coins." }) };
+        render(); return;
+      }
+    }
+    if (rules.mustInclude && rules.mustInclude.length) {
+      var counts = {};
+      placed.forEach(function (v) { counts[v] = (counts[v] || 0) + 1; });
+      var reqCounts = {};
+      rules.mustInclude.forEach(function (v) { reqCounts[v] = (reqCounts[v] || 0) + 1; });
+      var missing = Object.keys(reqCounts).filter(function (k) { return (counts[k] || 0) < reqCounts[k]; });
+      if (missing.length) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "include at least one " + fmt(parseInt(missing[0], 10)) + "." }) };
+        render(); return;
+      }
+    }
+    if (rules.allDifferent) {
+      var seen = {}, dup = false;
+      placed.forEach(function (v) { if (seen[v]) dup = true; seen[v] = true; });
+      if (dup) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "all coins and notes must be different." }) };
+        render(); return;
+      }
+    }
+    if (rules.atLeastOneNote) {
+      if (!placed.some(function (v) { return v >= 500; })) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "use at least one note (£5 or £10)." }) };
+        render(); return;
+      }
+    }
+    if (rules.coinsOnly) {
+      if (placed.some(function (v) { return v >= 500; })) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "use coins only (no notes)." }) };
+        render(); return;
+      }
+    }
+    if (rules.maxPieces != null && placed.length > rules.maxPieces) {
+      m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "use at most " + rules.maxPieces + " coins or notes." }) };
+      render(); return;
+    }
+    if (rules.fewestPossible) {
+      var minP = mysteryMinPieces(rules.targetPence, puz.tray || [], rules);
+      if (minP != null && placed.length > minP) {
+        m.feedback = { ok: false, msg: fill(g.feedbackWrongRule, { clue: "use as few coins and notes as you can (try fewer than " + placed.length + ")." }) };
+        render(); return;
+      }
+    }
+
+    var sorted = placed.slice().sort(function (a, b) { return b - a; });
+    var key = sorted.join(",");
+    if (m.solvedWays.indexOf(key) >= 0) {
+      m.feedback = { ok: false, msg: g.feedbackSameAgain || "That's the same way as before. Can you find a different way?" };
+      render(); return;
+    }
+    m.solvedWays.push(key);
+    m.solvedTexts.push(sorted.map(fmt).join(" + "));
+    if (m.solvedWays.length === 1) {
+      if (!m.countedSolve) { m.countedSolve = true; bumpCount("mysterySolved", 1); }
+      if (puz.minSolutions && puz.minSolutions >= 2) {
+        m.placed = [];
+        m.feedback = { ok: true, msg: puz.secondWayPrompt || "Well done! Can you find a second way?" };
+      } else {
+        m.feedback = { ok: true, msg: pickOne(g.feedbackRight) + (puz.uniqueNote ? " " + puz.uniqueNote : "") };
+      }
+    } else {
+      if (!m.countedSecond) { m.countedSecond = true; bumpCount("mysterySecondWay", 1); }
+      m.feedback = { ok: true, msg: g.feedbackSecondFound || "Amazing! You found two different ways." };
+    }
+    render();
+  }
+  function viewMystery() {
+    if (!session.mystery) startMystery();
+    var g = DATA.games.mystery;
+    var m = session.mystery;
+    var lv = g.levels[String(m.level)] || {};
+    var puzzles = lv.puzzles || [];
+    var puz = mysteryPuzzle();
+    var total = m.placed.reduce(function (s, v) { return s + v; }, 0);
+    var clues = (puz.clues && puz.clues.length) ? puz.clues : [puz.prompt];
+    var trayList = puz.tray || lv.tray || [1, 2, 5, 10, 20, 50];
+
+    var trayBtns = '<div class="pt-coins" role="group" aria-label="Coins and notes to add">' +
+      trayList.map(function (val) {
+        var ci = coinInfo(val);
+        var extra = (val === 20 || val === 50) ? " pt-coin-hep" : (val >= 500 ? " pt-mys-note is-note" : "");
+        return '<button type="button" class="pt-coin pt-coin-' + esc(ci.kind) + extra +
+          '" draggable="true" data-act="mys-add" data-p="' + val + '" aria-label="Add ' + esc(ci.label) + '">' +
+          esc(ci.label) + "</button>";
+      }).join("") + "</div>";
+
+    var placedItems = m.placed.map(function (val, idx) {
+      var ci = coinInfo(val);
+      return '<li><button type="button" class="pt-btn pt-takeout" data-act="mys-remove" data-i="' + idx +
+        '" aria-label="Take out ' + esc(ci.label) + '"><span>' + esc(ci.label) + "</span>" + binIcon() + "</button></li>";
+    }).join("");
+
+    var placedBox = '<div class="pt-tray" data-drop="mystery-tray" tabindex="0" aria-label="' + esc(g.yourCoins || "Your coins") + '">' +
+      (placedItems ? '<ul class="pt-mys-placed">' + placedItems + "</ul>" : "<p>" + esc(g.removeHint || "Tap coins above to add them.") + "</p>") +
+      "</div>";
+
+    var waysHtml = m.solvedTexts.length
+      ? '<div class="pt-mys-ways">' + m.solvedTexts.map(function (txt, idx) {
+          return "<p><strong>Way " + (idx + 1) + " found:</strong> " + esc(txt) + "</p>";
+        }).join("") + "</div>"
+      : "";
+
+    var fbHtml = m.feedback
+      ? '<div class="pt-fb ' + (m.feedback.ok ? "is-ok" : "is-fix") + '" id="pt-feedback"><p>' + esc(m.feedback.msg) + "</p></div>"
+      : "";
+
+    return '<div class="pt-panel"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+      "<p>" + esc(g.intro) + "</p>" +
+      levelPicker("mystery", m.level) +
+      "<p>" + esc(lv.blurb || "") + "</p>" +
+      '<p class="pt-progress">Mystery ' + (m.idx + 1) + " of " + puzzles.length + "</p>" +
+      '<div class="pt-prompt-box"><ul class="pt-mys-clues">' +
+      clues.map(function (cl) { return "<li>" + esc(cl) + "</li>"; }).join("") +
+      "</ul></div>" +
+      trayBtns +
+      '<p class="pt-sum">' + esc(g.yourCoins || "Your coins") + " (" + m.placed.length + ") · " +
+      esc(g.totalLabel || "Total") + ": <strong>" + fmt(total) + "</strong></p>" +
+      placedBox + waysHtml + fbHtml +
+      '<div class="pt-bar">' +
+      '<button type="button" class="pt-btn pt-btn-teal" data-act="mys-check">' + esc(g.check || "Check my coins") + "</button>" +
+      '<button type="button" class="pt-btn" data-act="mys-clear">' + esc(g.clear || "Clear") + "</button>" +
+      '<button type="button" class="pt-btn" data-act="mys-next">' + esc(g.next || "Next mystery") + "</button>" +
+      "</div></div>";
+  }
+
+  /* ---------- Trick Spotter ---------- */
+  function startTrick(level) {
+    level = clampLevel(level || (current() && current().levels.trick) || 1);
+    session.trick = {
+      level: level,
+      idx: 0,
+      selected: {},
+      checked: false,
+      allFound: false,
+      spotFeedback: null,
+      foundHotspots: [],
+      wisePick: null,
+      wiseDone: false,
+      wiseFeedback: null,
+      countedSpot: false,
+      countedWise: false
+    };
+    setLevelTried("trick", level);
+  }
+  function trickScenario() {
+    var g = DATA.games.trick;
+    var t = session.trick;
+    var lv = g.levels[String(t.level)] || {};
+    var sc = lv.scenarios || [];
+    return sc[t.idx % sc.length];
+  }
+  function checkTrickHotspots() {
+    var g = DATA.games.trick;
+    var t = session.trick;
+    var sc = trickScenario();
+    var hotspots = sc.hotspots || [];
+    var hsMap = {};
+    hotspots.forEach(function (h) { hsMap[h.element] = h; });
+    var selKeys = Object.keys(t.selected).filter(function (k) { return t.selected[k]; });
+    var found = hotspots.filter(function (h) { return !!t.selected[h.element]; });
+    var extra = selKeys.filter(function (k) { return !hsMap[k]; });
+    t.checked = true;
+    t.foundHotspots = found;
+
+    if (found.length === hotspots.length && extra.length === 0) {
+      t.allFound = true;
+      if (!t.countedSpot) { t.countedSpot = true; bumpCount("tricksSpotted", 1); }
+      t.spotFeedback = { ok: true, msg: pickOne(g.feedbackRight) };
+    } else if (found.length === hotspots.length && extra.length > 0) {
+      t.spotFeedback = { ok: false, msg: "You found all the tricky bits, plus " + extra.length + " ordinary bit" + (extra.length > 1 ? "s" : "") + ". Tap again to unpick the ordinary bit" + (extra.length > 1 ? "s" : "") + "!" };
+    } else if (found.length > 0) {
+      t.spotFeedback = { ok: false, msg: "You spotted " + found.length + " of " + hotspots.length + " tricky bits! Have another look for the rest." };
+    } else {
+      t.spotFeedback = { ok: false, msg: pickOne(g.feedbackWrong) };
+    }
+    render();
+  }
+  function pickTrickWise(choice) {
+    var g = DATA.games.trick;
+    var t = session.trick;
+    var sc = trickScenario();
+    t.wisePick = choice;
+    if (choice === sc.wiseAnswer) {
+      t.wiseDone = true;
+      if (!t.countedWise) { t.countedWise = true; bumpCount("wiseChoices", 1); }
+      t.wiseFeedback = { ok: true, msg: pickOne(g.feedbackWiseRight) + " " + (sc.wiseWhy || "") };
+    } else {
+      t.wiseFeedback = { ok: false, msg: pickOne(g.feedbackWiseWrong) };
+    }
+    render();
+  }
+  function viewTrick() {
+    if (!session.trick) startTrick();
+    var g = DATA.games.trick;
+    var t = session.trick;
+    var lv = g.levels[String(t.level)] || {};
+    var scenarios = lv.scenarios || [];
+    var sc = trickScenario();
+    var formatLabels = { "poster": "Made-up poster", "shop-page": "Made-up shop page", "game-shop": "Made-up game shop", "message": "Made-up message" };
+    var foundIds = {};
+    (t.foundHotspots || []).forEach(function (h) { foundIds[h.element] = h; });
+
+    var sceneHtml = (sc.scene || []).map(function (el) {
+      var isSel = !!t.selected[el.id];
+      var isFound = !!foundIds[el.id];
+      var cls = "pt-ts-el pt-ts-role-" + esc(el.role || "body") +
+        (isFound ? " is-found" : (isSel ? " is-sel" : ""));
+      var pill = isFound
+        ? '<span class="pt-ts-el-pill">✓ Tricky bit</span>'
+        : (isSel ? '<span class="pt-ts-el-pill">Picked</span>' : "");
+      return '<button type="button" class="' + cls + '" data-act="ts-toggle" data-id="' + esc(el.id) +
+        '" aria-pressed="' + (isSel ? "true" : "false") + '"' + (t.allFound ? " disabled" : "") + ">" +
+        esc(el.text) + pill + "</button>";
+    }).join("");
+
+    var revealedList = (t.foundHotspots && t.foundHotspots.length)
+      ? '<ul class="pt-ts-tricks-list">' + t.foundHotspots.map(function (h) {
+          var info = (g.trickTypes && g.trickTypes[h.trick]) || { label: h.trick, meaning: "" };
+          return "<li><strong>" + esc(info.label) + ":</strong> " + esc(info.meaning) + "</li>";
+        }).join("") + "</ul>"
+      : "";
+
+    var spotFb = t.spotFeedback
+      ? '<div class="pt-fb ' + (t.spotFeedback.ok ? "is-ok" : "is-fix") + '" id="pt-feedback"><p>' +
+        esc(t.spotFeedback.msg) + "</p>" + revealedList + "</div>"
+      : "";
+
+    var wiseHtml = "";
+    if (t.allFound) {
+      var stopBanner = (t.level === 3 || sc.format === "message")
+        ? '<p class="pt-ts-stop">' + esc(g.stopCheckAsk || "Stop, check, ask a grown-up.") + "</p>"
+        : "";
+      var wChoices = (sc.wiseChoices || []).map(function (ch) {
+        var cls = "pt-btn";
+        if (t.wiseDone && ch === sc.wiseAnswer) cls += " pt-btn-teal";
+        else if (t.wisePick === ch && ch !== sc.wiseAnswer) cls += " pt-btn-orange";
+        return '<button type="button" class="' + cls + '" data-act="ts-wise" data-id="' + esc(ch) + '"' +
+          (t.wiseDone ? " disabled" : "") + ">" + esc(ch) + "</button>";
+      }).join("");
+      var wFb = t.wiseFeedback
+        ? '<div class="pt-fb ' + (t.wiseFeedback.ok ? "is-ok" : "is-fix") + '"><p>' + esc(t.wiseFeedback.msg) + "</p></div>"
+        : "";
+      wiseHtml = '<div class="pt-ts-wise"><h3>' + esc(sc.wiseQuestion || g.wiseQuestion || "What would a wise shopper do?") + "</h3>" +
+        stopBanner + '<div class="pt-ts-wise-choices">' + wChoices + "</div>" + wFb + "</div>";
+    }
+
+    return '<div class="pt-panel"><h2 class="pt-h">' + esc(g.title) + "</h2>" +
+      "<p>" + esc(g.intro) + "</p>" +
+      '<p class="pt-ts-fictional">' + esc(g.fictionalNote || "") + "</p>" +
+      levelPicker("trick", t.level) +
+      "<p>" + esc(lv.blurb || "") + "</p>" +
+      '<p class="pt-progress">Case ' + (t.idx + 1) + " of " + scenarios.length + " · " + esc(g.tapPrompt || "Tap the tricky bits.") + "</p>" +
+      '<div class="pt-ts-card pt-ts-' + esc(sc.format || "poster") + '" role="region" aria-label="' + esc(sc.title || "Scenario") + '">' +
+      '<p class="pt-ts-tag">' + esc(formatLabels[sc.format] || "Made-up example") + " — " + esc(sc.title || "") + "</p>" +
+      sceneHtml + "</div>" +
+      spotFb + wiseHtml +
+      '<div class="pt-bar">' +
+      (!t.allFound ? '<button type="button" class="pt-btn pt-btn-teal" data-act="ts-check">' + esc(g.check || "Check") + "</button>" : "") +
+      '<button type="button" class="pt-btn' + (t.wiseDone ? " pt-btn-teal" : "") + '" data-act="ts-next">' + esc(g.next || "Next one") + "</button>" +
+      "</div></div>";
+  }
+
   /* ---------- bind + drag ---------- */
   function addCoin(p) {
     var t = session.till;
@@ -1079,10 +1600,113 @@
     }
     if (act === "level") {
       n = clampLevel(n);
-      if (parseView() === "till") startTill(n);
-      else if (parseView() === "save") startSave(n);
-      else if (parseView() === "need") startNeed(n);
+      var curV = parseView();
+      if (curV === "till") startTill(n);
+      else if (curV === "save") startSave(n);
+      else if (curV === "need") startNeed(n);
+      else if (curV === "rush") startRush(n);
+      else if (curV === "mystery") startMystery(n);
+      else if (curV === "trick") startTrick(n);
       render();
+      return;
+    }
+    if (act === "rush-timer") { setRushTimer(id); return; }
+    if (act === "rush-hint") {
+      if (session.rush) { session.rush.hintShown = true; render(); }
+      return;
+    }
+    if (act === "rush-pick") {
+      if (!session.rush || session.rush.answered) return;
+      var rq = session.rush.questions[session.rush.idx];
+      var rg = DATA.games.rush;
+      session.rush.picked = id;
+      if (id === rq.answer) {
+        session.rush.answered = true;
+        session.rush.correctCount += 1;
+        session.rush.feedback = { ok: true, msg: pickOne(rg.feedbackRight) };
+        if (!session.rush.countedTrick) { session.rush.countedTrick = true; bumpCount("rushQuickTrick", 1); }
+      } else {
+        session.rush.feedback = { ok: false, msg: pickOne(rg.feedbackWrong) };
+      }
+      render();
+      return;
+    }
+    if (act === "rush-next") {
+      if (!session.rush) return;
+      if (session.rush.idx + 1 >= session.rush.questions.length) {
+        session.rush.finished = true;
+        stopRushTimer();
+        if (!session.rush.countedFinish) { session.rush.countedFinish = true; bumpCount("rushFinished", 1); }
+      } else {
+        session.rush.idx += 1;
+        session.rush.picked = null;
+        session.rush.answered = false;
+        session.rush.hintShown = false;
+        session.rush.feedback = null;
+        session.rush.countedTrick = false;
+      }
+      render();
+      return;
+    }
+    if (act === "rush-restart") {
+      startRush(session.rush ? session.rush.level : 1, session.rush ? session.rush.timerId : "off");
+      render();
+      return;
+    }
+    if (act === "mys-add") { addMysteryCoin(p); return; }
+    if (act === "mys-remove") {
+      if (session.mystery) {
+        session.mystery.placed.splice(parseInt(i, 10), 1);
+        session.mystery.feedback = null;
+        render();
+      }
+      return;
+    }
+    if (act === "mys-clear") {
+      if (session.mystery) { session.mystery.placed = []; session.mystery.feedback = null; render(); }
+      return;
+    }
+    if (act === "mys-check") { checkMystery(); return; }
+    if (act === "mys-next") {
+      if (session.mystery) {
+        var mLen = (DATA.games.mystery.levels[String(session.mystery.level)].puzzles || []).length;
+        session.mystery.idx = (session.mystery.idx + 1) % mLen;
+        session.mystery.placed = [];
+        session.mystery.feedback = null;
+        session.mystery.solvedWays = [];
+        session.mystery.solvedTexts = [];
+        session.mystery.countedSolve = false;
+        session.mystery.countedSecond = false;
+        render();
+      }
+      return;
+    }
+    if (act === "ts-toggle") {
+      if (session.trick && !session.trick.allFound) {
+        session.trick.selected[id] = !session.trick.selected[id];
+        session.trick.spotFeedback = null;
+        render();
+      }
+      return;
+    }
+    if (act === "ts-check") { checkTrickHotspots(); return; }
+    if (act === "ts-wise") { pickTrickWise(id); return; }
+    if (act === "ts-next") {
+      if (session.trick) {
+        var tLen = (DATA.games.trick.levels[String(session.trick.level)].scenarios || []).length;
+        session.trick.idx = (session.trick.idx + 1) % tLen;
+        session.trick.selected = {};
+        session.trick.checked = false;
+        session.trick.allFound = false;
+        session.trick.spotFeedback = null;
+        session.trick.foundHotspots = [];
+        session.trick.wisePick = null;
+        session.trick.wiseDone = false;
+        session.trick.wiseFeedback = null;
+        session.trick.countedSpot = false;
+        session.trick.countedWise = false;
+        render();
+      }
       return;
     }
     if (act === "add-coin") { addCoin(p); return; }
@@ -1170,11 +1794,16 @@
     var drag = null;
     box.addEventListener("dragstart", function (e) {
       var coin = e.target.closest("[data-act='add-coin']");
+      var mcoin = e.target.closest("[data-act='mys-add']");
       var card = e.target.closest("[data-act='sel-card']");
       if (coin) {
         e.dataTransfer.setData("text/plain", "coin:" + coin.getAttribute("data-p"));
         e.dataTransfer.effectAllowed = "copy";
         drag = { kind: "coin", p: coin.getAttribute("data-p") };
+      } else if (mcoin) {
+        e.dataTransfer.setData("text/plain", "mys:" + mcoin.getAttribute("data-p"));
+        e.dataTransfer.effectAllowed = "copy";
+        drag = { kind: "mys", p: mcoin.getAttribute("data-p") };
       } else if (card) {
         e.dataTransfer.setData("text/plain", "card:" + card.getAttribute("data-id"));
         e.dataTransfer.effectAllowed = "move";
@@ -1202,6 +1831,7 @@
       var raw = "";
       try { raw = e.dataTransfer.getData("text/plain") || ""; } catch (err) {}
       if (raw.indexOf("coin:") === 0) addCoin(raw.slice(5));
+      else if (raw.indexOf("mys:") === 0 && drop.getAttribute("data-drop") === "mystery-tray") addMysteryCoin(raw.slice(4));
       else if (raw.indexOf("card:") === 0 && drop.getAttribute("data-drop") === "jar" && session.need) {
         placeNeedCard(raw.slice(5), drop.getAttribute("data-id"));
       } else if (drag && drag.kind === "coin") addCoin(drag.p);

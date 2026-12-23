@@ -134,3 +134,71 @@
 .pt-bin{width:20px;height:20px;flex:none;max-width:none;display:block}
 
 .page-head .pt-age-link{margin:1rem 0 0}.page-head .pt-age-link .btn{max-width:100%;box-sizing:border-box;white-space:normal;text-align:center}
+
+
+/* ---------- Phase 2: Preview banner, Coin Maths Rush, Coin Mystery, Trick Spotter ---------- */
+.pt-preview-banner{background:#e7f2ef;color:#1a1a1a;border-left:5px solid #d9822b;border-radius:10px;padding:.7rem 1rem;margin:.85rem 0 1.1rem;font-size:.95rem;line-height:1.45}
+.pt-preview-banner strong{color:#0f4c45}
+
+/* Shared Phase 2 helpers */
+.pt-progress{font-size:.95rem;font-weight:700;color:var(--pt-teal);margin:.4rem 0 .6rem}
+.pt-prompt-box{background:var(--pt-mist);border-radius:14px;padding:1rem 1.1rem;margin:.6rem 0 1rem;border-left:5px solid var(--pt-teal)}
+.pt-prompt-box p{margin:.25rem 0;font-size:1.15rem;font-weight:700;color:var(--pt-ink2)}
+
+/* Coin Maths Rush */
+.pt-rush-timer{background:#f7fbfa;border:2px solid #c9dfd9;border-radius:12px;padding:.75rem .9rem;margin:.7rem 0 1rem}
+.pt-rush-timer-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:.45rem}
+.pt-rush-clock{display:inline-block;background:var(--pt-orange);color:#1a1a1a;font-weight:700;padding:.25rem .7rem;border-radius:999px;font-variant-numeric:tabular-nums;font-size:.98rem}
+.pt-rush-note{margin:.4rem 0 0;font-size:.92rem;color:#2b3a38}
+.pt-rush-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;margin:.9rem 0}
+@media(max-width:520px){.pt-rush-choices{grid-template-columns:1fr}}
+.pt-rush-choice{min-height:54px;font-size:1.15rem;font-weight:700;justify-content:center;width:100%;text-align:center}
+.pt-rush-choice.is-right{background:var(--pt-teal);color:#fff;border-color:var(--pt-teal)}
+.pt-rush-choice.is-wrong{background:#fdecea;color:#1a1a1a;border-color:#c64538}
+.pt-rush-hint{background:#fff8ec;border:2px solid var(--pt-orange);color:#1a1a1a;border-radius:12px;padding:.7rem .95rem;margin:.6rem 0;font-size:.98rem}
+.pt-rush-trick{background:var(--pt-mist);border-left:5px solid var(--pt-orange);color:#1a1a1a;border-radius:12px;padding:.8rem 1rem;margin:.75rem 0}
+.pt-rush-trick p{margin:.25rem 0}
+.pt-rush-reflect{font-style:italic;color:#1f3b37}
+
+/* Coin Mystery */
+.pt-mys-clues{list-style:none;padding:0;margin:.4rem 0 0}
+.pt-mys-clues li{margin:.25rem 0;font-size:1.1rem;font-weight:700;color:var(--pt-ink2)}
+.pt-mys-ways{background:#f3faf8;border:2px solid #b8d8d0;border-radius:12px;padding:.65rem .9rem;margin:.6rem 0;font-size:.96rem;color:#1a1a1a}
+.pt-mys-ways p{margin:.2rem 0}
+.pt-coin-hep{border-radius:18px;clip-path:polygon(50% 0%,90% 18%,100% 60%,75% 96%,25% 96%,0% 60%,10% 18%);min-width:58px;min-height:58px;padding:.4rem .5rem}
+.pt-mys-note{border-radius:8px;min-width:74px;min-height:48px;border:2px solid #0f4c45;background:#dceee9;color:#1a1a1a;font-weight:700;letter-spacing:.02em;box-shadow:inset 0 0 0 2px #fff}
+.pt-mys-note[data-p="1000"]{background:#f4dfc8;border-color:#8a4f12;color:#1a1a1a}
+.pt-mys-note[data-p="2000"]{background:#e4d9ee;border-color:#4f356b;color:#1a1a1a}
+.pt-mys-placed{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0}
+
+/* Trick Spotter */
+.pt-ts-fictional{background:#f7fbfa;border:1px solid #c9dfd9;border-radius:10px;padding:.55rem .85rem;font-size:.92rem;color:#1f3b37;margin:.5rem 0 .85rem}
+.pt-ts-card{border-radius:18px;padding:1rem;margin:.8rem 0 1rem;display:flex;flex-direction:column;gap:.55rem;border:3px solid var(--pt-teal);background:#fff}
+.pt-ts-poster{background:#fff8ec;border-color:var(--pt-orange);box-shadow:0 4px 0 rgba(217,130,43,.25)}
+.pt-ts-shop-page{background:#ffffff;border-color:var(--pt-teal);box-shadow:0 3px 10px rgba(15,76,69,.1)}
+.pt-ts-game-shop{background:#eef7f5;border-color:#0f4c45;border-style:dashed}
+.pt-ts-message{background:#f5f7f8;border-color:#4a6060;border-radius:20px}
+.pt-ts-tag{font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#0f4c45;margin:0 0 .2rem}
+.pt-ts-el{display:block;width:100%;text-align:left;font-family:inherit;background:#fff;color:#1a1a1a;border:2px solid #cbd9d6;border-radius:12px;padding:.65rem .85rem;min-height:44px;cursor:pointer;line-height:1.4;transition:border-color .15s,background-color .15s,transform .1s;white-space:normal;overflow-wrap:break-word}
+.pt-ts-el:hover{border-color:var(--pt-teal)}
+.pt-ts-el:focus-visible{outline:3px solid var(--pt-teal);outline-offset:2px}
+.pt-ts-el.is-sel{background:#fce7cf;border-color:var(--pt-orange);border-width:3px;color:#1a1a1a;font-weight:700}
+.pt-ts-el.is-found{background:#e7f2ef;border-color:var(--pt-teal);border-width:3px;color:#1a1a1a}
+.pt-ts-role-headline{font-family:Georgia,serif;font-size:1.25rem;font-weight:700;color:#1a1a1a}
+.pt-ts-role-badge{display:inline-block;width:auto;align-self:flex-start;background:#f7e27a;border-color:#b59410;color:#1a1a1a;font-weight:700;font-size:.95rem;border-radius:999px;padding:.45rem .9rem}
+.pt-ts-role-badge.is-sel{background:var(--pt-orange);border-color:#8a4f12;color:#1a1a1a}
+.pt-ts-role-priceWas{text-decoration:line-through;color:#555;font-size:1rem}
+.pt-ts-role-priceNow{font-size:1.25rem;font-weight:700;color:#0f4c45}
+.pt-ts-role-timer{background:#fff3e0;border-color:var(--pt-orange);color:#1a1a1a;font-weight:700}
+.pt-ts-role-sender{background:#e7f2ef;border-color:#8eb5ad;font-weight:700;font-size:.95rem}
+.pt-ts-role-buttonText{background:var(--pt-orange);border-color:#8a4f12;color:#1a1a1a;font-weight:700;text-align:center;border-radius:999px}
+.pt-ts-role-smallPrint{font-size:.86rem;color:#333;background:#fafafa}
+.pt-ts-el-pill{display:inline-block;margin-left:.5rem;padding:.12rem .5rem;border-radius:999px;font-size:.8rem;font-weight:700;background:var(--pt-orange);color:#1a1a1a;vertical-align:middle}
+.pt-ts-el.is-found .pt-ts-el-pill{background:var(--pt-teal);color:#fff}
+.pt-ts-tricks-list{list-style:none;padding:0;margin:.6rem 0 0;display:grid;gap:.5rem}
+.pt-ts-tricks-list li{background:#fff;border:1px solid #b8d8d0;border-radius:10px;padding:.55rem .8rem;color:#1a1a1a}
+.pt-ts-wise{background:var(--pt-mist);border-radius:14px;padding:1rem;margin:1rem 0;border-left:5px solid var(--pt-teal)}
+.pt-ts-wise h3{margin:0 0 .5rem;font-family:Georgia,serif;color:var(--pt-teal);font-size:1.12rem}
+.pt-ts-wise-choices{display:grid;gap:.55rem;margin:.65rem 0}
+.pt-ts-wise-choices .pt-btn{width:100%;justify-content:flex-start;text-align:left;min-height:48px}
+.pt-ts-stop{background:var(--pt-orange);color:#1a1a1a;font-weight:700;border-radius:10px;padding:.6rem .9rem;margin:.65rem 0;display:inline-block}

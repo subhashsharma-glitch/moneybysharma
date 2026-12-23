@@ -1,30 +1,19 @@
-# pages38.py – Pocket Town (Phase 1). Map, avatar/badge shelf, three games, parent page, privacy note.
-# Live: add the pages to KC_URLS (sitemap) and do not noindex them. Kids Corner stays out of the search index.
-# Kids' Gallery is not a map zone; a plain link on the Pocket Town page points at the existing Kids Corner galleries.
+# pages38.py – Pocket Town (Phase 2 preview). Map, avatar/badge shelf, six games, parent page, printables, privacy note.
+# Preview branch: noindex, nofollow; isolated from /workspace/kids/pocket-town/* so live main builds are unaffected.
 import html as _pt_html
 import json as _pt_json
 import os as _pt_os
 import re as _pt_re
 from pathlib import Path as _PTPath
 
-_PT_CANDIDATES = [
-    _PTPath("/workspace/kids/pocket-town/content.json"),
-    _PTPath("data/pocket-town.json"),
-]
-PT = None
-PT_SRC = None
-for _pt_p in _PT_CANDIDATES:
-    if _pt_p.is_file():
-        PT = _pt_json.loads(_pt_p.read_text(encoding="utf-8"))
-        PT_SRC = str(_pt_p)
-        break
-assert PT, "Pocket Town data file not found (content.json or data/pocket-town.json)"
+_PT_REPO = _PTPath("data/pocket-town.json")
+assert _PT_REPO.is_file(), "Pocket Town data file not found: data/pocket-town.json"
+PT_SRC = str(_PT_REPO)
+PT = _pt_json.loads(_PT_REPO.read_text(encoding="utf-8"))
 PT["placeholder"] = False
 PT.pop("note", None)
 
 # 14 Dec 2026 (Subhash): Kids Corner has ONE generic page for ages 7 to 11 and no child is named anywhere on the site's Kids Corner pages.
-# Pocket's source file (/workspace/kids/pocket-town/content.json) may still carry the old gallery wording, so it is replaced here on every build
-# (and the repo copy data/pocket-town.json is written from the cleaned version). Any other leftover name is swapped for "the kids" and reported.
 _PT_AGE_HREF = "../ages-7-11/"
 PT.setdefault("copy", {})["mapHint"] = "Tap a place to go there. Stories, drawings to colour in and the Challenge of the day are on the ages 7 to 11 page, from the link beside the map."
 PT["copy"]["galleryLink"] = "Ages 7 to 11: stories and drawings to colour in"
@@ -45,15 +34,10 @@ def _pt_nameless(o):
     return o
 PT = _pt_nameless(PT)
 
-# Keep the repo data file in sync when Pocket's workspace file is the source.
-_PT_REPO = _PTPath("data/pocket-town.json")
-if PT_SRC != str(_PT_REPO):
-    _PT_REPO.write_text(
-        _pt_json.dumps(PT, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
-    )
-
-_PT_PARENT_MD = _PTPath("/workspace/kids/pocket-town/parent-page.md")
+_PT_PARENT_MD = _PTPath("data/pocket-town-parent.md")
 _PT_PRIV_MD = _PTPath("/workspace/kids/pocket-town/privacy-note.md")
+_PT_PREVIEW = True
+_PT_ASSET_VER = "2"
 
 
 def _pt_esc(s):
@@ -61,14 +45,20 @@ def _pt_esc(s):
 
 
 def _pt_inline(s):
-    """Escape, then apply a tiny set of Markdown inline marks (**bold**)."""
+    """Escape, then apply a tiny set of Markdown inline marks (**bold**, relative [label](href))."""
     s = _pt_esc(s)
     s = _pt_re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", s)
+    def _mk_link(m):
+        label, href = m.group(1), m.group(2).strip()
+        if href.startswith(("http://", "https://", "//", "javascript:")):
+            return label
+        return '<a href="' + _pt_html.escape(href, quote=True) + '">' + label + "</a>"
+    s = _pt_re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _mk_link, s)
     return s
 
 
 def _pt_md_to_html(text, drop_first_h1=False):
-    """Small Markdown: # / ## / ### headings, - lists, **bold**, paragraphs."""
+    """Small Markdown: # / ## / ### headings, - lists, **bold**, relative links, paragraphs."""
     lines = text.replace("\r\n", "\n").strip().split("\n")
     out, para, ul = [], [], False
     skipped_h1 = False
@@ -120,6 +110,12 @@ def _pt_md_title(text, fallback):
     return fallback
 
 
+def _pt_noindex(h):
+    if 'name="robots"' not in h:
+        h = h.replace('<link rel="icon"', '<meta name="robots" content="noindex, nofollow"><link rel="icon"', 1)
+    return h
+
+
 _pt_copy = PT.get("copy") or {}
 _pt_town = _pt_copy.get("townName") or "Pocket Town"
 _pt_welcome = _pt_copy.get("welcome") or ""
@@ -141,7 +137,6 @@ else:
         "<p>" + _pt_esc(_priv.get("body") or "") + "</p>\n"
     )
 
-# Replace any earlier preview insert so a rebuild stays a single section.
 _pr = _pt_re.sub(
     r'<h2 id="s-pocket-town">.*?</h2>\n?<p>.*?</p>\n?',
     "",
@@ -150,7 +145,6 @@ _pr = _pt_re.sub(
     flags=_pt_re.S,
 )
 
-# Short intro nudge: use Pocket's own sentences, not invented wording.
 _nudge_from_old_options = [
     " A home-page quiz can keep a streak in your browser; that is not sent to us. Pocket Town can save a chosen animal, badges and progress in your browser on this device only; that is not sent to us either.",
     " A home-page quiz can keep a streak in your browser; that is not sent to us.",
@@ -180,21 +174,23 @@ _pr = _pr[:_pr_anchor.end()] + _priv_html + (_priv_html.endswith("\n") and "" or
 pages["privacy.html"] = _pr
 
 
-# (The old Kids Corner index card was removed: /kids-corner/ is now a redirect stub to Pocket Town, see pages30.py.)
-
-
 # ---------- Pocket Town pages ----------
 _pt_os.makedirs("kids-corner/pocket-town", exist_ok=True)
 
 _PT_JSON = _pt_json.dumps(PT, ensure_ascii=False).replace("<", "\\u003c")
-_PT_HEAD = '<link rel="stylesheet" href="assets/pocket-town.css">'
+_PT_HEAD = f'<link rel="stylesheet" href="assets/pocket-town.css?v={_PT_ASSET_VER}">'
+_PT_BANNER = (
+    '<div class="pt-preview-banner" role="note">'
+    '<strong>Preview only (noindex):</strong> Pocket Town Phase 2 — Number Lab, Detective Lane and printables. Not live on moneybysharma.co.uk yet.'
+    '</div>'
+    if _PT_PREVIEW else ""
+)
 
 # One H1 and one welcome paragraph in the page hero. The JS map view must not repeat either.
 _pt_lead = "<p>" + _pt_esc(_pt_welcome) + "</p>" if _pt_welcome else ""
 if _pt_practice:
     _pt_lead += "<p>" + _pt_esc(_pt_practice) + "</p>"
 
-# Clear link to the ages 7 to 11 page in the hero (works without JavaScript); the map also shows a card with the same link (assets/pocket-town.js).
 _pt_lead += '<p class="pt-age-link"><a class="btn" href="kids-corner/ages-7-11/">\U0001F58D\uFE0F Ages 7 to 11: stories and drawings to colour in</a></p>'
 
 _pt_noscript = (
@@ -213,7 +209,8 @@ _pt_body = (
     + _pt_lead
     + "</div></div>"
     + W(
-        '<div id="pt-app" class="pt-app">'
+        _PT_BANNER
+        + '<div id="pt-app" class="pt-app">'
         "<noscript><p>" + _pt_noscript + "</p></noscript>"
         "</div>"
         '<script type="application/json" id="pt-data">' + _PT_JSON + "</script>"
@@ -229,13 +226,18 @@ _h = page(
 )
 _h = _h.replace("</head>", _PT_HEAD + "</head>", 1)
 _h = _kc_fix(_h, 2)
+_h = _h.replace('assets/pocket-town.js"', f'assets/pocket-town.js?v={_PT_ASSET_VER}"', 1)
+if _PT_PREVIEW:
+    _h = _pt_noindex(_h)
+    PREVIEW_PAGES.add("kids-corner/pocket-town/")
+    PREVIEW_PAGES.add("kids-corner/pocket-town/index.html")
+else:
+    KC_URLS.append("kids-corner/pocket-town/")
 open("kids-corner/pocket-town/index.html", "w", encoding="utf-8").write(_h)
-KC_URLS.append("kids-corner/pocket-town/")
 
-# Parent page from parent-page.md (preferred) or JSON
+# Parent page from repo-local data/pocket-town-parent.md (preferred) or JSON
 if _PT_PARENT_MD.is_file():
     _parent_src = _PT_PARENT_MD.read_text(encoding="utf-8")
-    _parent_src = _pt_re.sub(r"^The Kids' Gallery .*$", 'The ages 7 to 11 page (a picture-book story, drawings to colour in and the Challenge of the day) is a separate page, not a place on the town map. You can reach it from the "Ages 7 to 11" link beside the map.', _parent_src, flags=_pt_re.M)
     _parent_src = _pt_nameless(_parent_src)
     _parent_title = _pt_md_title(_parent_src, f"{_pt_town} for grown-ups")
     _parent_inner = _pt_md_to_html(_parent_src, drop_first_h1=True)
@@ -249,6 +251,14 @@ else:
             _bits.append("<ul>" + "".join("<li>" + _pt_esc(t) + "</li>" for t in _g["talk"]) + "</ul>")
         if _g.get("tryAtHome"):
             _bits.append("<p>" + _pt_esc(_g["tryAtHome"]) + "</p>")
+    if _par.get("printables"):
+        _bits.append("<h2>Printables</h2><p>All printables are print-only. Nothing is typed in or saved on the site. Names are written on paper.</p><ul>")
+        for _pf in _par["printables"]:
+            _bits.append(
+                '<li><strong>' + _pt_esc(_pf.get("title")) + '</strong> (' + str(_pf.get("pages", 1)) + 'p): '
+                + _pt_esc(_pf.get("description")) + ' <a href="printables/' + _pt_esc(_pf.get("file")) + '">Download PDF</a></li>'
+            )
+        _bits.append("</ul>")
     if _par.get("screenNote"):
         _bits.append("<h2>On a screen</h2><p>" + _pt_esc(_par["screenNote"]) + "</p>")
     if _par.get("curriculum"):
@@ -264,28 +274,34 @@ _parent_body = (
     "<h1>" + _pt_esc(_parent_title) + "</h1>"
     "</div></div>"
     + W(
-        _parent_inner
+        _PT_BANNER
+        + _parent_inner
         + '<p style="margin:1.5rem 0 2rem"><a href="../pocket-town/">← '
         + _pt_esc(_pt_copy.get("backToMap") or "Back to the map")
         + "</a></p>"
     )
 )
+
 _hp = page(
     "kids-corner/pocket-town/parent.html",
-    f"{_parent_title} – Kids Corner – MoneyBySharma",
+    f"{_parent_title} – MoneyBySharma",
     _parent_title + ". Progress stays on this device.",
     _parent_body,
 )
 _hp = _hp.replace("</head>", _PT_HEAD + "</head>", 1)
 _hp = _kc_fix(_hp, 2)
+_hp = _hp.replace('href="../../printables/', 'href="printables/')
+if _PT_PREVIEW:
+    _hp = _pt_noindex(_hp)
+    PREVIEW_PAGES.add("kids-corner/pocket-town/parent.html")
+else:
+    KC_URLS.append("kids-corner/pocket-town/parent.html")
 open("kids-corner/pocket-town/parent.html", "w", encoding="utf-8").write(_hp)
-KC_URLS.append("kids-corner/pocket-town/parent.html")
 
-print("Pocket Town pages written from", PT_SRC, "placeholder=" + str(bool(PT.get("placeholder"))))
+print("Pocket Town Phase 2 preview pages written from", PT_SRC, "preview=" + str(_PT_PREVIEW))
 
 
 # ---------- Guard: no child is named on any Kids Corner page (14 Dec 2026, Subhash) ----------
-# Fails the build rather than publish a name. Old per-child URLs are redirect stubs and carry no names.
 _pt_bad = []
 _NAMES = _pt_re.compile("|".join(("saa" + "chi", "ved" + "aant", "arj" + "un")), _pt_re.I)
 for _root, _dirs, _files in _pt_os.walk("kids-corner"):
@@ -293,8 +309,8 @@ for _root, _dirs, _files in _pt_os.walk("kids-corner"):
         if _f.endswith((".html", ".json")):
             _p = _pt_os.path.join(_root, _f)
             if _NAMES.search(open(_p, encoding="utf-8", errors="replace").read()): _pt_bad.append(_p)
-for _p in ("data/kids-corner.json", "data/pocket-town.json", "sitemap.xml"):
+for _p in ("data/kids-corner.json", "data/pocket-town.json", "data/pocket-town-parent.md", "sitemap.xml"):
     if _pt_os.path.exists(_p) and _NAMES.search(open(_p, encoding="utf-8").read()): _pt_bad.append(_p)
 if _pt_bad:
     raise SystemExit("Kids Corner must stay generic (no child names). Found a name in: " + ", ".join(_pt_bad))
-print("kids corner name guard: ok (no child names in kids-corner/, data/kids-corner.json, data/pocket-town.json)")
+print("kids corner name guard: ok (no child names in kids-corner/, data/kids-corner.json, data/pocket-town.json, data/pocket-town-parent.md)")
