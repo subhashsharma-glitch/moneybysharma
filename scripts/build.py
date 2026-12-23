@@ -593,6 +593,8 @@ else:  # taken down: feedback.html is a noindex stub redirecting home (not in pa
         '</head><body><p>This page has moved. <a href="index.html">Go to the MoneyBySharma home page</a>.</p></body></html>\n')
 exec(open("scripts/pages18.py").read())
 exec(open("scripts/pages19.py").read())
+# Weekly topics Weeks 13-15 pages (pages43.py): False = preview (noindex, nofollow, preview banner, out of sitemap/search, weekly-topics keeps "Page coming soon").
+W1315_LIVE = False
 exec(open("scripts/pages20.py").read())
 exec(open("scripts/pages27.py").read())  # key dates box + festive banner (home page)
 exec(open("scripts/pages21.py").read())
@@ -619,6 +621,7 @@ exec(open("scripts/pages40.py").read())  # Octopus + Powerwall 3 page (before se
 exec(open("scripts/pages41.py").read())  # Octopus export price planner (before search so it joins search and the sitemap; live prices load in the browser)
 exec(open("scripts/pages42.py").read())  # Export price planner: compare providers (EDF + Octopus; reads data/export-tariffs.json)
 if ENERGY_LIVE: exec(open("scripts/pages35.py").read())  # live: eight energy articles (before search so they join it and the sitemap; not in GUIDES, same as the gilt articles)
+if W1315_LIVE: exec(open("scripts/pages43.py").read())  # live: before search so they join it and the sitemap
 # Guides page (13 Dec 2026, preview): every guide from the old Guides dropdown, grouped by the same topics.
 def _guide_slug(g): return g.lower().replace("&amp;", "").replace("  ", " ").strip().replace(" ", "-")
 _gp_jump = '<nav class="gp-jump" aria-label="Guide topics"><ul>' + "".join(f'<li><a href="#{_guide_slug(g)}">{g}</a></li>' for g, _ in GUIDE_GROUPS) + '</ul></nav>'
@@ -645,6 +648,7 @@ if not ENERGY_LIVE: exec(open("scripts/pages35.py").read())  # preview: energy a
 exec(open("scripts/pages30.py").read())  # Kids Corner (sub-folder pages, kept out of search)
 exec(open("scripts/pages38.py").read())  # Pocket Town (Kids Corner Phase 1; in sitemap via KC_URLS, out of search like other KC pages)
 exec(open("scripts/pages33.py").read())  # email-confirmed thank-you page (after search so it stays out of it)
+if not W1315_LIVE: exec(open("scripts/pages43.py").read())  # preview: weekly topics weeks 13-15 drafts, after search so they stay out of it
 # Compact sign-up card on guide pages only. Not Kids Corner, calculators, tools, paper-trading, or legal pages.
 WK_GUIDE_CARD = f'<div class="wrap"><aside class="card wk" id="wk-card" aria-labelledby="weekly"><h2 id="weekly">{WK_H2}</h2><p>{WK_INTRO}</p>\n{WK_FORM}</aside></div>\n'
 for _fn in GUIDES:

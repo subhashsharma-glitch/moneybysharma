@@ -12,6 +12,7 @@ def _wt_file(p):
     p = (p or "").strip().lstrip("/").split("#")[0]
     if not p: return None
     fn = p if p.endswith(".html") or p.endswith("/") else p + ".html"
+    if not globals().get("W1315_LIVE", False) and fn in ("opportunity-cost.html", "inflation.html", "cutting-costs.html"): return None  # weeks 13-15 preview drafts: keep "Page coming soon"
     return fn if (fn in pages or _os.path.exists(fn)) and fn != "404.html" else None
 for w in WT_WEEKS: w["file"] = _wt_file(w.get("page"))
 WT_SOON = [w for w in WT_WEEKS if not w["file"]]
