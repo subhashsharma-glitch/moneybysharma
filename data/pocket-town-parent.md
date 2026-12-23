@@ -138,11 +138,11 @@ Plan a real family treat, such as a picnic, with a pretend or real budget on pap
 
 All printables are print-only. Nothing is typed in or saved on the site. Names are written on paper.
 
-- **Money Explorer Passport** (2 pages, PDF, 12 KB): a passport cover with a blank name line, 14 characters to tick, and stamp boxes for all six games plus the ages 7 to 11 page. [Download Money Explorer Passport (PDF)](printables/money-explorer-passport.pdf)
-- **Money Explorer Certificate** (1 page, A4 landscape, PDF, 4 KB): a blank line for a name, tick boxes for the games and levels tried, and lines for the date and signature. [Download Money Explorer Certificate (PDF)](printables/money-explorer-certificate.pdf)
-- **Play Shop Price List** (1 page, PDF, 5 KB): a pretend Corner Shop price list with made-up prices, blank rows, a shopping list and shopkeeper's notes. [Download Play Shop Price List (PDF)](printables/play-shop-price-list.pdf)
-- **UK Coin Cut-outs** (2 pages, PDF, 7 KB): play coins from 1p to £2, with 7-sided 20p and 50p, plus £5, £10 and £20 play notes marked "PLAY MONEY — NOT REAL". [Download UK Coin Cut-outs (PDF)](printables/uk-coin-cut-outs.pdf)
-- **My Savings Goal Tracker** (1 page, PDF, 5 KB): a goal box, the weekly sums, a 20-step track to colour in, milestones and a Need, Want or Wait? reflection box. [Download My Savings Goal Tracker (PDF)](printables/savings-goal-tracker.pdf)
+- **Money Explorer Passport** (2 pages, PDF, 53 KB): a passport cover with a blank name line, 14 characters to tick, and stamp boxes for all six games plus the ages 7 to 11 page. [Download Money Explorer Passport (PDF)](printables/money-explorer-passport.pdf)
+- **Money Explorer Certificate** (1 page, A4 landscape, PDF, 44 KB): a blank line for a name, tick boxes for the games and levels tried, and lines for the date and signature. [Download Money Explorer Certificate (PDF)](printables/money-explorer-certificate.pdf)
+- **Play Shop Price List** (1 page, PDF, 45 KB): a pretend Corner Shop price list with made-up prices, blank rows, a shopping list and shopkeeper's notes. [Download Play Shop Price List (PDF)](printables/play-shop-price-list.pdf)
+- **UK Coin Cut-outs** (2 pages, PDF, 48 KB): play coins from 1p to £2, with 7-sided 20p and 50p, plus £5, £10 and £20 play notes marked "PLAY MONEY — NOT REAL". [Download UK Coin Cut-outs (PDF)](printables/uk-coin-cut-outs.pdf)
+- **My Savings Goal Tracker** (1 page, PDF, 45 KB): a goal box, the weekly sums, a 20-step track to colour in, milestones and a Need, Want or Wait? reflection box. [Download My Savings Goal Tracker (PDF)](printables/savings-goal-tracker.pdf)
 
 ## Curriculum note
 

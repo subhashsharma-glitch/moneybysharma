@@ -254,6 +254,8 @@
 .pt-bk-cat{margin:0 0 .8rem}
 .pt-bk-cat-h{font-family:Georgia,serif;color:var(--pt-teal);margin:.4rem 0 .4rem;font-size:1.05rem}
 .pt-bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.2rem,1fr));gap:.5rem}
+/* Desktop: the item grid sits beside the basket sidebar, so use 2 wider columns (keeps "✓ In your basket" on one line). */
+@media(min-width:860px){.pt-bk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}}
 .pt-bk-item{display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;text-align:left;min-height:44px;padding:.6rem .7rem;border-radius:12px;border:2px solid var(--pt-teal);background:#fff;color:#1a1a1a;font:inherit;cursor:pointer}
 .pt-bk-item:hover{background:var(--pt-mist)}
 .pt-bk-item:focus-visible,.pt-bk-remove:focus-visible{outline:3px solid var(--pt-orange);outline-offset:2px}
@@ -271,7 +273,8 @@
 .pt-bk-list li > span:first-child{flex:1;min-width:0}
 .pt-bk-calc{color:#33514c;font-size:.88rem}
 .pt-bk-amt{font-weight:700;white-space:nowrap}
-.pt-bk-remove{min-width:44px;min-height:44px;border-radius:10px;border:2px solid var(--pt-teal);background:#fff;color:var(--pt-teal);font:inherit;font-weight:700;cursor:pointer}
+.pt-bk-remove{min-width:44px;min-height:44px;padding:.4rem;justify-content:center;flex:none}
+.pt-bk-state{white-space:nowrap}
 .pt-bk-totals{display:grid;grid-template-columns:1fr 1fr;gap:.4rem;margin:.4rem 0 .6rem}
 .pt-bk-totals > div{background:#fff;border:1px solid #d5e4e0;border-radius:10px;padding:.35rem .6rem}
 .pt-bk-totals dt{font-size:.85rem;color:#33514c}

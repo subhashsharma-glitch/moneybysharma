@@ -2083,7 +2083,7 @@
           return '<li><span>' + esc(ln.item.icon || "") + " " + esc(ln.item.name) +
             (ln.item.pricingType === "perPerson" ? ' <span class="pt-bk-calc">(' + cfg.guests + " × " + esc(fmt(ln.unit)) + ")</span>" : "") +
             '</span><span class="pt-bk-amt">' + esc(fmt(ln.cost)) + "</span>" +
-            '<button type="button" class="pt-bk-remove" data-act="party-toggle" data-id="' + esc(ln.item.id) + '" aria-label="Take ' + esc(ln.item.name) + ' out of the basket">✕</button></li>';
+            '<button type="button" class="pt-btn pt-takeout pt-bk-remove" data-act="party-toggle" data-id="' + esc(ln.item.id) + '" aria-label="Remove ' + esc(ln.item.name) + ' from basket">' + binIcon() + "</button></li>";
         }).join("") + "</ul>"
       : '<p class="pt-sub">' + esc(labels.emptyText || "Your basket is empty. Tap items to add them.") + "</p>";
     return '<div class="pt-bk-summary' + (over ? " is-over" : "") + '">' +
