@@ -917,8 +917,8 @@
        "https://www.boots.com/terms-conditions/advantage-card-terms-and-conditions"
       ]
      ],
-     "status": "link-only",
-     "checked": "2026-12-21",
+     "status": "ok",
+     "checked": "2026-12-24",
      "check": {
       "mode": "manual",
       "url": "https://www.boots.com/terms-conditions/advantage-card-terms-and-conditions",
