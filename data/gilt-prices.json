@@ -1,12 +1,12 @@
 {
   "listSource": "UK Debt Management Office – Gilts in Issue (report D1A), conventional gilts",
   "listSourceUrl": "https://www.dmo.gov.uk/data/gilt-market/gilts-in-issue/",
-  "closeOfBusiness": "2026-12-23",
+  "closeOfBusiness": "2026-12-24",
   "priceSource": "Hargreaves Lansdown – UK gilt prices (clean price per £100 nominal, indicative, no time shown on the page)",
   "priceSourceUrl": "https://www.hl.co.uk/shares/corporate-bonds-gilts/bond-prices/uk-gilts",
-  "pricesChecked": "2026-12-24",
-  "pricesCheckedTime": "08:43",
-  "fetched": "2026-12-24",
+  "pricesChecked": "2026-12-25",
+  "pricesCheckedTime": "08:37",
+  "fetched": "2026-12-25",
   "note": "Prices are a snapshot on the date checked, not live. Gilt prices change every trading day: use the price your broker quotes.",
   "gilts": [
     {
@@ -16,7 +16,7 @@
       "maturity": "2027-01-29",
       "dividendDates": "29 Jan/Jul",
       "exDiv": "2027-01-20",
-      "price": 99.995
+      "price": 100.0
     },
     {
       "name": "3¾% Treasury Gilt 2027",
@@ -34,7 +34,7 @@
       "maturity": "2027-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 98.46
+      "price": 98.47
     },
     {
       "name": "4¼% Treasury Gilt 2027",
@@ -43,7 +43,7 @@
       "maturity": "2027-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 99.99
+      "price": 100.0
     },
     {
       "name": "0 1/8% Treasury Gilt 2028",
@@ -133,7 +133,7 @@
       "maturity": "2030-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 99.15
+      "price": 99.14
     },
     {
       "name": "4 5/8% Treasury Gilt 2030",
@@ -151,7 +151,7 @@
       "maturity": "2030-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 85.77
+      "price": 85.78
     },
     {
       "name": "4¾% Treasury Gilt 2030",
@@ -160,7 +160,7 @@
       "maturity": "2030-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 100.64
+      "price": 100.63
     },
     {
       "name": "4 1/8% Treasury Gilt 2031",
@@ -169,7 +169,7 @@
       "maturity": "2031-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 97.96
+      "price": 97.95
     },
     {
       "name": "0¼% Treasury Gilt 2031",
@@ -178,7 +178,7 @@
       "maturity": "2031-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 82.51
+      "price": 82.5
     },
     {
       "name": "4% Treasury Gilt 2031",
@@ -187,7 +187,7 @@
       "maturity": "2031-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 97.14
+      "price": 97.12
     },
     {
       "name": "1% Treasury Gilt 2032",
@@ -196,7 +196,7 @@
       "maturity": "2032-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 83.48
+      "price": 83.46
     },
     {
       "name": "4 5/8% Treasury Gilt 2032",
@@ -205,7 +205,7 @@
       "maturity": "2032-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 99.6
+      "price": 99.58
     },
     {
       "name": "4¼% Treasury Stock 2032",
@@ -214,7 +214,7 @@
       "maturity": "2032-06-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 98.01
+      "price": 97.99
     },
     {
       "name": "3¼% Treasury Gilt 2033",
@@ -223,7 +223,7 @@
       "maturity": "2033-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 92.14
+      "price": 92.12
     },
     {
       "name": "4 1/8% Treasury Gilt 2033",
@@ -232,7 +232,7 @@
       "maturity": "2033-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 96.59
+      "price": 96.57
     },
     {
       "name": "0 7/8% Green Gilt 2033",
@@ -241,7 +241,7 @@
       "maturity": "2033-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 78.14
+      "price": 78.12
     },
     {
       "name": "4 5/8% Treasury Gilt 2034",
@@ -250,7 +250,7 @@
       "maturity": "2034-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 98.8
+      "price": 98.78
     },
     {
       "name": "4¼% Treasury Gilt 2034",
@@ -259,7 +259,7 @@
       "maturity": "2034-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 96.22
+      "price": 96.2
     },
     {
       "name": "4½% Treasury Gilt 2034",
@@ -268,7 +268,7 @@
       "maturity": "2034-09-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 97.84
+      "price": 97.82
     },
     {
       "name": "4½% Treasury Gilt 2035",
@@ -277,7 +277,7 @@
       "maturity": "2035-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 97.2
+      "price": 97.18
     },
     {
       "name": "0 5/8% Treasury Gilt 2035",
@@ -286,7 +286,7 @@
       "maturity": "2035-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 70.33
+      "price": 70.31
     },
     {
       "name": "4¾% Treasury Gilt 2035",
@@ -295,7 +295,7 @@
       "maturity": "2035-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 98.47
+      "price": 98.45
     },
     {
       "name": "4¼% Treasury Stock 2036",
@@ -304,7 +304,7 @@
       "maturity": "2036-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 94.63
+      "price": 94.61
     },
     {
       "name": "4 7/8% Treasury Gilt 2036",
@@ -313,7 +313,7 @@
       "maturity": "2036-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 98.88
+      "price": 98.86
     },
     {
       "name": "4 5/8% Green Gilt 2037",
@@ -322,7 +322,7 @@
       "maturity": "2037-03-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 96.42
+      "price": 96.4
     },
     {
       "name": "1¾% Treasury Gilt 2037",
@@ -331,7 +331,7 @@
       "maturity": "2037-09-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 72.66
+      "price": 72.64
     },
     {
       "name": "3¾% Treasury Gilt 2038",
@@ -340,7 +340,7 @@
       "maturity": "2038-01-29",
       "dividendDates": "29 Jan/Jul",
       "exDiv": "2027-01-20",
-      "price": 88.36
+      "price": 88.33
     },
     {
       "name": "4¾% Treasury Stock 2038",
@@ -349,7 +349,7 @@
       "maturity": "2038-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 96.19
+      "price": 96.17
     },
     {
       "name": "1 1/8% Treasury Gilt 2039",
@@ -358,7 +358,7 @@
       "maturity": "2039-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 63.88
+      "price": 63.86
     },
     {
       "name": "4¼% Treasury Gilt 2039",
@@ -367,7 +367,7 @@
       "maturity": "2039-09-07",
       "dividendDates": "7 Mar/Sep",
       "exDiv": "2027-02-25",
-      "price": 90.95
+      "price": 90.92
     },
     {
       "name": "4 3/8% Treasury Gilt 2040",
@@ -376,7 +376,7 @@
       "maturity": "2040-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 91.67
+      "price": 91.64
     },
     {
       "name": "4¼% Treasury Gilt 2040",
@@ -385,7 +385,7 @@
       "maturity": "2040-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 89.91
+      "price": 89.87
     },
     {
       "name": "5¼% Treasury Gilt 2041",
@@ -394,7 +394,7 @@
       "maturity": "2041-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 99.36
+      "price": 99.32
     },
     {
       "name": "1¼ % Treasury Gilt 2041",
@@ -403,7 +403,7 @@
       "maturity": "2041-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 58.52
+      "price": 58.47
     },
     {
       "name": "4½% Treasury Gilt 2042",
@@ -412,7 +412,7 @@
       "maturity": "2042-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 90.51
+      "price": 90.46
     },
     {
       "name": "4¾% Treasury Gilt 2043",
@@ -421,7 +421,7 @@
       "maturity": "2043-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 92.33
+      "price": 92.28
     },
     {
       "name": "3¼% Treasury Gilt 2044",
@@ -430,7 +430,7 @@
       "maturity": "2044-01-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 75.58
+      "price": 75.53
     },
     {
       "name": "3½% Treasury Gilt 2045",
@@ -439,7 +439,7 @@
       "maturity": "2045-01-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 77.41
+      "price": 77.36
     },
     {
       "name": "0 7/8% Treasury Gilt 2046",
@@ -448,7 +448,7 @@
       "maturity": "2046-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 45.53
+      "price": 45.49
     },
     {
       "name": "4¼% Treasury Gilt 2046",
@@ -457,7 +457,7 @@
       "maturity": "2046-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 84.96
+      "price": 84.9
     },
     {
       "name": "1½% Treasury Gilt 2047",
@@ -466,7 +466,7 @@
       "maturity": "2047-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 50.575
+      "price": 50.525
     },
     {
       "name": "1¾% Treasury Gilt 2049",
@@ -475,7 +475,7 @@
       "maturity": "2049-01-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 51.85
+      "price": 51.8
     },
     {
       "name": "4¼% Treasury Gilt 2049",
@@ -484,7 +484,7 @@
       "maturity": "2049-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 83.49
+      "price": 83.43
     },
     {
       "name": "0 5/8% Treasury Gilt 2050",
@@ -493,7 +493,7 @@
       "maturity": "2050-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 35.18
+      "price": 35.14
     },
     {
       "name": "1¼% Treasury Gilt 2051",
@@ -502,7 +502,7 @@
       "maturity": "2051-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 42.19
+      "price": 42.14
     },
     {
       "name": "3¾% Treasury Gilt 2052",
@@ -511,7 +511,7 @@
       "maturity": "2052-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 75.5
+      "price": 75.43
     },
     {
       "name": "1½% Green Gilt 2053",
@@ -520,7 +520,7 @@
       "maturity": "2053-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 43.545
+      "price": 43.5
     },
     {
       "name": "3¾% Treasury Gilt 2053",
@@ -529,7 +529,7 @@
       "maturity": "2053-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 74.62
+      "price": 74.55
     },
     {
       "name": "4 3/8% Treasury Gilt 2054",
@@ -538,7 +538,7 @@
       "maturity": "2054-07-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 83.1
+      "price": 83.03
     },
     {
       "name": "1 5/8% Treasury Gilt 2054",
@@ -547,7 +547,7 @@
       "maturity": "2054-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 44.505
+      "price": 44.45
     },
     {
       "name": "4¼% Treasury Gilt 2055",
@@ -556,7 +556,7 @@
       "maturity": "2055-12-07",
       "dividendDates": "7 Jun/Dec",
       "exDiv": "2027-05-26",
-      "price": 81.37
+      "price": 81.3
     },
     {
       "name": "5 3/8% Treasury Gilt 2056",
@@ -565,7 +565,7 @@
       "maturity": "2056-01-31",
       "dividendDates": "31 Jan/Jul",
       "exDiv": "2027-01-21",
-      "price": 97.37
+      "price": 97.33
     },
     {
       "name": "1¾% Treasury Gilt 2057",
@@ -574,7 +574,7 @@
       "maturity": "2057-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 44.32
+      "price": 44.27
     },
     {
       "name": "4% Treasury Gilt 2060",
@@ -583,7 +583,7 @@
       "maturity": "2060-01-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 77.04
+      "price": 76.97
     },
     {
       "name": "0½% Treasury Gilt 2061",
@@ -592,7 +592,7 @@
       "maturity": "2061-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 23.83
+      "price": 23.78
     },
     {
       "name": "4% Treasury Gilt 2063",
@@ -601,7 +601,7 @@
       "maturity": "2063-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 76.31
+      "price": 76.25
     },
     {
       "name": "2½% Treasury Gilt 2065",
@@ -610,7 +610,7 @@
       "maturity": "2065-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 52.79
+      "price": 52.74
     },
     {
       "name": "3½% Treasury Gilt 2068",
@@ -619,7 +619,7 @@
       "maturity": "2068-07-22",
       "dividendDates": "22 Jan/Jul",
       "exDiv": "2027-01-13",
-      "price": 68.5
+      "price": 68.45
     },
     {
       "name": "1 5/8% Treasury Gilt 2071",
@@ -628,7 +628,7 @@
       "maturity": "2071-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 38.15
+      "price": 38.11
     },
     {
       "name": "1 1/8% Treasury Gilt 2073",
@@ -637,7 +637,7 @@
       "maturity": "2073-10-22",
       "dividendDates": "22 Apr/Oct",
       "exDiv": "2027-04-13",
-      "price": 30.04
+      "price": 30.01
     }
   ]
 }
