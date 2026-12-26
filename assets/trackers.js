@@ -60,6 +60,15 @@
       '<p class="trk-status" data-status aria-live="polite"></p>';
   }
 
+  // Bottom download callout: sits right below the tables/results and above the secondary static template box.
+  function bottomCtaHtml() {
+    return '<div class="trk-bottom-cta">' +
+      '<div class="trk-bottom-cta-text"><h2>Finished adding your figures?</h2>' +
+      '<p>Download everything you have keyed in so far as a spreadsheet with live working formulas, so you can carry on in Excel, Google Sheets or Apple Numbers. It is generated on your device, and your numbers stay in your browser.</p></div>' +
+      '<button type="button" class="trk-btn trk-btn-accent trk-bottom-cta-btn" data-action="download">Download my spreadsheet (.xlsx)</button>' +
+      '</div>';
+  }
+
   function staticBoxHtml(staticHref, staticTitle) {
     return '<div class="trk-static-box">' +
       '<div><strong>Prefer the blank template?</strong><br><span class="hint">Download the static Excel workbook (' + esc(staticTitle) + ') — works in Excel, Google Sheets and Apple Numbers, no macros.</span></div>' +
@@ -145,6 +154,7 @@
             '<div class="trk-field"><label for="ef-monthly">Monthly contribution to emergency fund (£)</label><input id="ef-monthly" type="number" min="0" step="10" value="' + state.efMonthly + '"></div>' +
           '</div>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-monthly-budget-emergency-fund.xlsx", "Monthly Budget & Emergency Fund");
 
       app.innerHTML = html;
@@ -390,6 +400,7 @@
           '<th style="width:105px">Action</th><th style="width:48px"></th>' +
           '</tr></thead><tbody data-body></tbody></table></div>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-bills-subscriptions-renewals.xlsx", "Bills, Subscriptions & Renewals");
       renderRows();
       recalc();
@@ -662,6 +673,7 @@
           '<div class="trk-cmp-grid" data-cmp></div>' +
           '<p class="hint" data-order style="margin:.6rem 0 0"></p>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-debt-payoff-planner.xlsx", "Debt Payoff Planner (20 debts / 120 months)");
 
       renderRows();
@@ -1034,6 +1046,7 @@
           '<th style="text-align:right">Your FSCS exposure (£)</th><th>Status</th>' +
           '</tr></thead><tbody data-fscs></tbody></table></div>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-savings-isa-fscs-tracker.xlsx", "Savings, ISA & FSCS Tracker (2026/27)");
 
       renderRows();
@@ -1285,6 +1298,7 @@
           '<div class="trk-panel-head"><h2>3. Asset allocation breakdown</h2></div>' +
           '<div data-alloc></div>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-net-worth-investing-snapshot.xlsx", "Net Worth & Investing Snapshot");
       renderRows();
       recalc();
@@ -1523,6 +1537,7 @@
           '<th style="width:110px;text-align:right">Net bill (£)</th><th style="width:48px"></th>' +
           '</tr></thead><tbody data-body></tbody></table></div>' +
         '</div>' +
+        bottomCtaHtml() +
         staticBoxHtml("../assets/downloads/moneybysharma-home-energy-battery-ev-log.xlsx", "Home Energy, Battery & EV Log");
       renderRows();
       recalc();
@@ -1706,10 +1721,44 @@
     render();
   }
 
+  // Slim sticky download bar: shown once the top toolbar has scrolled out of view, hidden again at the top.
+  // It lives outside #tracker-app, so its download button forwards the click to the tracker's own download button.
+  function setupStickyBar() {
+    var toolbar = app.querySelector(".trk-toolbar");
+    if (!toolbar || document.querySelector(".trk-sticky")) return;
+    var bar = document.createElement("div");
+    bar.className = "trk-sticky";
+    bar.setAttribute("role", "region");
+    bar.setAttribute("aria-label", "Download your spreadsheet");
+    bar.hidden = true;
+    bar.innerHTML = '<div class="trk-sticky-inner">' +
+      '<span class="trk-sticky-note">Runs 100% in your browser</span>' +
+      '<button type="button" class="trk-btn trk-btn-accent" data-action="download">Download my spreadsheet (.xlsx)</button>' +
+      '</div>';
+    document.body.appendChild(bar);
+    document.body.classList.add("trk-page");
+    bar.addEventListener("click", function (e) {
+      var btn = e.target.closest('button[data-action="download"]');
+      if (!btn) return;
+      var own = app.querySelector('.trk-toolbar button[data-action="download"]');
+      if (own) own.click();
+    });
+    function update() {
+      var tb = app.querySelector(".trk-toolbar") || toolbar;
+      var past = window.scrollY > 0 && tb.getBoundingClientRect().bottom < 0;
+      bar.hidden = !past;
+      document.body.classList.toggle("trk-sticky-on", past);
+    }
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  }
+
   if (KIND === "budget") initBudget();
   else if (KIND === "bills") initBills();
   else if (KIND === "debt") initDebt();
   else if (KIND === "savings") initSavings();
   else if (KIND === "networth") initNetWorth();
   else if (KIND === "energy") initEnergy();
+  setupStickyBar();
 })();
