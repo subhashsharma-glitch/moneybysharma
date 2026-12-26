@@ -1,6 +1,6 @@
-# Dedicated Spreadsheets page (26 Dec 2026, preview branch spreadsheets-nav-sticky-preview).
-# Linked from the site-wide header ("Spreadsheets") and the footer ("Tools & hubs" column).
-# Runs before build_search so spreadsheets.html joins site search and sitemap.xml.
+# Dedicated Trackers & Spreadsheets hub page (trackers/index.html, mirroring calculators/index.html) (26 Dec 2026, preview branch spreadsheets-nav-sticky-preview).
+# Linked from the site-wide header and footer ("Trackers") and the footer ("Tools & hubs" column).
+# Runs before build_search so trackers/index.html joins site search and sitemap.xml.
 # Standing rules: plain UK English, never call our own content "free", "Information only — not financial advice."
 import os as _ssp_os
 
@@ -45,7 +45,7 @@ def _ssp_card(item):
             f'<p class="hint">Runs in your browser (no row cap) · Static template {_ssp_size(fn)}</p></div>')
 
 _ssp_body = (
-  ph("Spreadsheets", "Spreadsheets &amp; Trackers",
+  ph("Trackers &amp; Spreadsheets", "Trackers &amp; Spreadsheets",
      "Six plain-English interactive builders you can fill in right in your browser, with as many rows as you need, then download as your own branded .xlsx spreadsheet with live formulas. Each one also has a static template to download.")
   + W(
     '<div class="trk-privacy ssp-privacy" role="note"><strong>Private by design — runs 100% in your browser.</strong> '
@@ -59,7 +59,15 @@ _ssp_body = (
 )
 _ssp_css = ('<style>.ssp-privacy{background:var(--teal-50);border:1px solid #c5dfd8;border-left:4px solid var(--teal);border-radius:12px;padding:.8rem 1rem;margin:1.4rem 0 1rem}'
             '.ssp-grid{margin-top:1.2rem}.ssp-grid .ss-card h2{font-size:1.2rem;margin:.5rem 0 .4rem;color:var(--teal)}</style>')
-pages["spreadsheets.html"] = page("spreadsheets.html", "Spreadsheets & Trackers – MoneyBySharma",
+pages["trackers/index.html"] = page("trackers/index.html", "Trackers & Spreadsheets – MoneyBySharma",
   "Six interactive MoneyBySharma spreadsheets and trackers: monthly budget, bills and renewals, debt payoff, savings and ISA, net worth, and home energy and EV. Build in your browser and download as .xlsx.",
   _ssp_body, head=_ssp_css)
-print("spreadsheets page: built spreadsheets.html with", len(SSP_FILES), "trackers")
+print("trackers hub: built trackers/index.html with", len(SSP_FILES), "trackers")
+
+# trackers/index.html lives one folder down, so root-relative links get a ../ prefix (same rule as the tracker pages).
+import re as _ssp_re
+pages["trackers/index.html"] = _ssp_re.sub(
+    r'(\s(?:href|src|action)=")(?!https?:|mailto:|#|/|data:|\.\./)([^"]*)"',
+    lambda m: f'{m.group(1)}../{m.group(2)}"',
+    pages["trackers/index.html"],
+).replace('href="../trackers/', 'href="')  # sibling tracker pages in the same folder

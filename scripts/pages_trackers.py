@@ -77,7 +77,7 @@ TRK_PRIVACY = (
 
 for _t in TRK_PAGES:
     _body = (
-        ph(f'<a href="resources.html#spreadsheets">Spreadsheets &amp; Trackers</a> › {_t["h1"]}', _t["h1"], _t["lead"])
+        ph(f'<a href="../index.html">Trackers &amp; Spreadsheets</a> › {_t["h1"]}', _t["h1"], _t["lead"])
         + W(
             TRK_PRIVACY
             + f'<div id="tracker-app" data-tracker="{_t["key"]}">'
@@ -89,6 +89,9 @@ for _t in TRK_PAGES:
     )
     _html = page(_t["fn"], _t["title"], _t["desc"], _body, scripts=("xlsx-export.js", "trackers.js"))
     _html = _html.replace('<link rel="stylesheet" href="assets/style.css">', '<link rel="stylesheet" href="assets/style.css"><link rel="stylesheet" href="assets/trackers.css">', 1)
-    pages[_t["fn"]] = _trk_fix(_html, depth=1)
+    _html = _trk_fix(_html, depth=1)
+    # Breadcrumb hub link: the hub is index.html in the same trackers/ folder (written as ../index.html so the prefix step leaves it alone).
+    _html = _html.replace('<a href="../index.html">Trackers &amp; Spreadsheets</a>', '<a href="index.html">Trackers &amp; Spreadsheets</a>', 1)
+    pages[_t["fn"]] = _html
 
 print("trackers: built", len(TRK_PAGES), "interactive tracker pages under trackers/")
