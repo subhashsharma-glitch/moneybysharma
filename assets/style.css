@@ -311,8 +311,6 @@ footer.site .x-follow .x-ic{flex:none;background:#d9822b;color:#fff;border-radiu
 .wt-badge{display:none;background:var(--accent);color:#fff;font-size:.75rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;white-space:nowrap}
 .wt-row.wt-now{border:2px solid var(--accent);background:var(--accent-50)}.wt-row.wt-now .wt-badge{display:inline-block}.wt-row.wt-now .wt-topic{font-weight:700}
 .wt-row.wt-past{opacity:.7}
-.wt-home{margin:1rem 0 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;border-left:5px solid var(--accent)}
-.wt-home .wt-t{font-size:1.15rem}.wt-all{font-weight:700;white-space:nowrap}
 @media (max-width:640px){.wt-row{grid-template-columns:1fr auto}.wt-n{grid-column:1}.wt-badge{grid-column:2;grid-row:1}.wt-d,.wt-topic{grid-column:1/-1}}
 /* PREVIEW: festive banner + "This month in money" (scripts/pages27.py) */
 .fx{background:var(--teal-50);border-bottom:1px solid var(--line)}
