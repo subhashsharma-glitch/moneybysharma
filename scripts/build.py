@@ -633,6 +633,7 @@ pages["guides.html"] = page("guides.html", "Guides – MoneyBySharma",
     "All the MoneyBySharma guides in one place, grouped by topic: everyday money, borrowing and protection, saving and investing, and home and household.",
     ph("Guides", "Guides", "Every MoneyBySharma guide, grouped by topic. Pick a topic or scroll through the list. Information only – not financial advice.")
     + W(_gp_jump + _gp_secs + '<p class="hint gp-more">Looking for something to try? See the <a href="calculators/index.html">calculators</a>, or the <a href="gilts-hub.html">Gilts</a>, <a href="home-battery-hub.html">Home battery</a> and <a href="ev-hub.html">EV</a> hubs.</p>'))
+exec(open("scripts/pages_trackers.py").read())  # 6 interactive in-browser trackers with live .xlsx export (before search so they join search and sitemap)
 from search_index import build_search
 # tools.html, paper-trading.html and tools/garmin-insights/ are noindex and omitted from search and the sitemap.
 SEARCH_EXTRA = [
