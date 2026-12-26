@@ -479,3 +479,12 @@ footer.site .ft-small{margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgba
 @media(min-width:960px){nav.main>ul{gap:1.25rem;justify-content:center}}
 @media(min-width:1100px){nav.main>ul{gap:1.35rem}}
 @media(min-width:1280px){nav.main>ul{gap:1.6rem}}
+/* Spreadsheet downloads (26 Dec 2026, preview): download boxes on guide pages and the Spreadsheets & Trackers section on Resources. */
+.ss-box{margin:1.5rem auto;background:var(--teal-50);border-color:#c9dfd9;border-left:5px solid var(--teal)}
+.ss-box h2{margin:.5rem 0 .5rem;color:var(--teal)}
+.ss-box p{margin:.4rem 0 .8rem}
+.ss-section{margin-top:2.2rem}
+.ss-section h2{color:var(--teal)}
+.ss-card{border-top:4px solid var(--teal);display:flex;flex-direction:column}
+.ss-card h3{margin:.5rem 0 .4rem;color:var(--teal)}
+.ss-card .res-btns{margin-top:auto}

@@ -677,6 +677,7 @@ def wrap_tables(h):
         else: out.append('<div class="table-scroll">' + m.group(0) + "</div>"); n += 1
         pos = m.end()
     out.append(h[pos:]); return "".join(out), n
+exec(open("scripts/pages_spreadsheets.py").read())  # spreadsheet download boxes on 12 guide pages + resources.html section (preview: spreadsheets-preview)
 WRAPPED = 0
 import os as _os
 for fn, h in pages.items():
