@@ -1721,7 +1721,10 @@
     render();
   }
 
-  // Slim sticky download bar: shown once the top toolbar has scrolled out of view, hidden again at the top.
+  // Slim sticky download bar: shown ONLY when the top toolbar has scrolled out of view AND the bottom
+  // "Finished adding your figures?" card has not yet entered the viewport. So it is hidden at the top, and hidden
+  // again from the moment the bottom download card appears (and anywhere below it: blank template box, footer),
+  // which avoids two orange download buttons on screen at once and any overlap with the template box.
   // It lives outside #tracker-app, so its download button forwards the click to the tracker's own download button.
   function setupStickyBar() {
     var toolbar = app.querySelector(".trk-toolbar");
@@ -1745,12 +1748,29 @@
     });
     function update() {
       var tb = app.querySelector(".trk-toolbar") || toolbar;
-      var past = window.scrollY > 0 && tb.getBoundingClientRect().bottom < 0;
-      bar.hidden = !past;
-      document.body.classList.toggle("trk-sticky-on", past);
+      var bottomCard = app.querySelector(".trk-bottom-cta");
+      var pastTop = tb.getBoundingClientRect().bottom < 0;
+      var aboveBottom = !bottomCard || bottomCard.getBoundingClientRect().top > window.innerHeight;
+      var show = pastTop && aboveBottom;
+      bar.hidden = !show;
+      document.body.classList.toggle("trk-sticky-on", show);
     }
-    window.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () { queued = false; update(); });
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", schedule);
+    // Re-check when rows are added or removed (the table height, and so the bottom card position, changes).
+    if (window.MutationObserver) {
+      new MutationObserver(schedule).observe(app, { childList: true, subtree: true });
+    }
+    if (window.ResizeObserver) {
+      try { new ResizeObserver(schedule).observe(app); } catch (e) {}
+    }
     update();
   }
 

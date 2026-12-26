@@ -73,6 +73,7 @@ NAVG = [("index.html","Home"),
  ("guides.html","Guides"),
  ("gilts-hub.html","Gilts"),
  ("calculators/index.html","Calculators"),
+ ("spreadsheets.html","Spreadsheets"),
  ("home-battery-hub.html","Home battery"),
  ("ev-hub.html","EV"),
  ("kids-corner/pocket-town/#map","Kids Corner")]
@@ -124,7 +125,7 @@ XLINK = f'<a class="x-follow" href="https://x.com/moneybysharma" target="_blank"
 FOOT_COLS = [
  ("Start here", [("index.html","Home"),("guides.html","All guides"),("calculators/index.html","Calculators"),("search.html","Search the site"),("kids-corner/pocket-town/#map","Kids Corner")]),
  ("Guides by topic", [("guides.html#everyday-money","Everyday money"),("guides.html#borrowing-protection","Borrowing &amp; protection"),("guides.html#saving-investing","Saving &amp; investing"),("guides.html#home-household","Home &amp; household")]),
- ("Tools &amp; hubs", [("calculators/index.html","All calculators"),("gilts-hub.html","Gilts hub"),("home-battery-hub.html","Home battery hub"),("ev-hub.html","EV hub")]),
+ ("Tools &amp; hubs", [("calculators/index.html","All calculators"),("spreadsheets.html","Spreadsheets"),("gilts-hub.html","Gilts hub"),("home-battery-hub.html","Home battery hub"),("ev-hub.html","EV hub")]),
  ("Learn &amp; resources", [("how-money-works.html","How money works"),("power-of-compounding.html","The power of compounding"),("cash-vs-inflation.html","Cash vs inflation"),("jargon.html","Jargon buster"),("weekly-topics.html","Weekly topics"),("resources.html","Resources"),("money-matters-cheat-sheet.html","Money Matters cheat sheet")]),
  ("About MoneyBySharma", [("about.html","About"),("disclaimer.html","Disclaimer"),("privacy.html","Privacy (no cookies)"),("mailto:hello@moneybysharma.co.uk","hello@<wbr>moneybysharma.co.uk"),("X","X")]),
 ]
@@ -158,6 +159,8 @@ def page(fn, title, desc, body, head="", scripts=()):
         # EV top-level link stays current on the hub, the electric cars guide and the four EV articles (not the calculator)
         if h == "ev-hub.html" and fn in ("ev-hub.html", "electric-cars.html", "ev-charging-cost-per-mile-explained.html", "ev-home-vs-public-charging-cost.html", "ev-tariffs-off-peak-charging.html", "ev-charging-calculator-limits.html"):
             return True
+        # Spreadsheets stays current on the Spreadsheets page and on every interactive tracker page (26 Dec 2026)
+        if h == "spreadsheets.html" and (fn == "spreadsheets.html" or fn.startswith("trackers/")): return True
         # Kids Corner stays current on every Kids Corner page (the link goes to Pocket Town #map)
         if h == "kids-corner/pocket-town/#map" and fn.startswith("kids-corner/"): return True
         return False
@@ -634,6 +637,7 @@ pages["guides.html"] = page("guides.html", "Guides – MoneyBySharma",
     ph("Guides", "Guides", "Every MoneyBySharma guide, grouped by topic. Pick a topic or scroll through the list. Information only – not financial advice.")
     + W(_gp_jump + _gp_secs + '<p class="hint gp-more">Looking for something to try? See the <a href="calculators/index.html">calculators</a>, or the <a href="gilts-hub.html">Gilts</a>, <a href="home-battery-hub.html">Home battery</a> and <a href="ev-hub.html">EV</a> hubs.</p>'))
 exec(open("scripts/pages_trackers.py").read())  # 6 interactive in-browser trackers with live .xlsx export (before search so they join search and sitemap)
+exec(open("scripts/pages_spreadsheets_page.py").read())  # dedicated Spreadsheets page (before search so it joins search and sitemap)
 from search_index import build_search
 # tools.html, paper-trading.html and tools/garmin-insights/ are noindex and omitted from search and the sitemap.
 SEARCH_EXTRA = [

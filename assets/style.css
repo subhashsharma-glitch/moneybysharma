@@ -488,3 +488,5 @@ footer.site .ft-small{margin:1rem 0 0;padding-top:1rem;border-top:1px solid rgba
 .ss-card{border-top:4px solid var(--teal);display:flex;flex-direction:column}
 .ss-card h3{margin:.5rem 0 .4rem;color:var(--teal)}
 .ss-card .res-btns{margin-top:auto}
+/* Spreadsheets section anchor on Resources: keep the heading clear of the sticky header */
+.ss-section{scroll-margin-top:5.5rem}
