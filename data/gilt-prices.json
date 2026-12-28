@@ -4,9 +4,9 @@
   "closeOfBusiness": "2026-12-24",
   "priceSource": "Hargreaves Lansdown – UK gilt prices (clean price per £100 nominal, indicative, no time shown on the page)",
   "priceSourceUrl": "https://www.hl.co.uk/shares/corporate-bonds-gilts/bond-prices/uk-gilts",
-  "pricesChecked": "2026-12-25",
-  "pricesCheckedTime": "08:37",
-  "fetched": "2026-12-25",
+  "pricesChecked": "2026-12-28",
+  "pricesCheckedTime": "08:39",
+  "fetched": "2026-12-28",
   "note": "Prices are a snapshot on the date checked, not live. Gilt prices change every trading day: use the price your broker quotes.",
   "gilts": [
     {
