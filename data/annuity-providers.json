@@ -1,61 +1,61 @@
 {
  "source": "Which? annuity rates article (figures from the MoneyHelper annuity comparison tool)",
  "source_url": "https://www.which.co.uk/money/pensions-and-retirement/accessing-your-pensions/annuities/annuity-rates-aQGfH6W5n2rm",
- "quotes_dated": "2026-12-14",
- "checked": "2026-12-21",
+ "quotes_dated": "2026-12-21",
+ "checked": "2026-12-28",
  "purchase_price": 100000,
  "basis": "Healthy person, £100,000 purchase, CB23 postcode, paid annually in arrears; joint life partner is the same age and receives 50%. Which? says the figures are a guide only.",
  "scenarios": {
   "65": {
    "Single life, level": {
-    "Aviva": 7850,
-    "Canada Life": 8073,
-    "Just": 6751,
-    "Legal & General": 7829,
-    "Scottish Widows": 8187,
-    "Standard Life": 8025
+    "Aviva": 7563,
+    "Canada Life": 7995,
+    "Just": 6787,
+    "Legal & General": 7826,
+    "Scottish Widows": 8124,
+    "Standard Life": 7843
    },
    "Joint life (50%), level": {
-    "Aviva": 7505,
-    "Canada Life": 7697,
-    "Just": 6630,
-    "Legal & General": 7562,
-    "Scottish Widows": 7743,
-    "Standard Life": 7604
+    "Aviva": 7215,
+    "Canada Life": 7619,
+    "Just": 6707,
+    "Legal & General": 7667,
+    "Scottish Widows": 7686,
+    "Standard Life": 7415
    },
    "Joint life (50%), rising 3% a year": {
-    "Aviva": 5341,
-    "Canada Life": 5601,
-    "Just": 4825,
-    "Legal & General": 5535,
-    "Scottish Widows": 5715,
-    "Standard Life": 5512
+    "Aviva": 5095,
+    "Canada Life": 5533,
+    "Just": 4900,
+    "Legal & General": 5600,
+    "Scottish Widows": 5675,
+    "Standard Life": 5334
    }
   },
   "70": {
    "Single life, level": {
-    "Aviva": 8617,
-    "Canada Life": 8786,
-    "Just": 7640,
-    "Legal & General": 8678,
-    "Scottish Widows": 9078,
-    "Standard Life": 8762
+    "Aviva": 8338,
+    "Canada Life": 8710,
+    "Just": 7723,
+    "Legal & General": 8637,
+    "Scottish Widows": 9013,
+    "Standard Life": 8599
    },
    "Joint life (50%), level": {
-    "Aviva": 8293,
-    "Canada Life": 8411,
-    "Just": 7099,
-    "Legal & General": 8311,
-    "Scottish Widows": 8592,
-    "Standard Life": 8210
+    "Aviva": 8007,
+    "Canada Life": 8334,
+    "Just": 7169,
+    "Legal & General": 8339,
+    "Scottish Widows": 8529,
+    "Standard Life": 8042
    },
    "Joint life (50%), rising 3% a year": {
-    "Aviva": 6179,
-    "Canada Life": 6382,
-    "Just": 5390,
-    "Legal & General": 6327,
-    "Scottish Widows": 6559,
-    "Standard Life": 6186
+    "Aviva": 5928,
+    "Canada Life": 6314,
+    "Just": 5459,
+    "Legal & General": 6384,
+    "Scottish Widows": 6512,
+    "Standard Life": 6025
    }
   }
  }
