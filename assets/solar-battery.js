@@ -76,9 +76,10 @@
     });
   })();
 
-  /* Cost estimates: EST battery £4,600 / 5 kWh = £920 per kWh; EST solar £7,600 / 4.5 kWp.
+  /* Cost estimates: Tesla UK Powerwall 3 with Gateway £5,975 / 13.5 kWh hardware, plus a one-off £2,000 example installation allowance (midpoint of EnergyPlus £1,500–£2,500); EST solar £7,600 / 4.5 kWp.
      Checked 30 December 2026. */
-  var BATT_PER_KWH = 4600 / 5;
+  var BATT_PER_KWH = 5975 / 13.5;
+  var BATT_INSTALL_ALLOWANCE = 2000;
   var PW = { gateway: 5975, nogateway: 5000 };
   var battMode = "auto", solarMode = "auto";
   var startQ = new URLSearchParams(location.search);
@@ -91,7 +92,7 @@
   function isPreset() { return Object.prototype.hasOwnProperty.call(PW, battMode); }
   function pwInstall() { var v = parseFloat($("sb-pw-install").value); return isFinite(v) ? Math.max(0, Math.min(1e6, v)) : 0; }
   function pwTotal(cfg) { return PW[cfg] + pwInstall(); }
-  function estBatt(v) { return Math.round(v * BATT_PER_KWH); }
+  function estBatt(v) { return v > 0 ? Math.round(v * BATT_PER_KWH) + BATT_INSTALL_ALLOWANCE : 0; }
   function estSolar(v) { return Math.round(v * 7600 / 4.5); }
   function money2(v) { return gbp(v, Math.round(v * 100) % 100 ? 2 : 0); }
 
@@ -101,7 +102,7 @@
     else if (isPreset()) $("sb-battcost").value = String(pwTotal(battMode));
     if (solarMode === "auto") $("sb-solarcost").value = String(estSolar(k));
 
-    $("sb-battcost-state").textContent = battMode === "auto" ? "Now: " + b + " kWh × £" + BATT_PER_KWH + " = " + gbp(estBatt(b)) + "." :
+    $("sb-battcost-state").textContent = battMode === "auto" ? (b > 0 ? "Now: " + b + " kWh × £" + BATT_PER_KWH.toFixed(2) + " = " + gbp(Math.round(b * BATT_PER_KWH)) + " hardware + " + gbp(BATT_INSTALL_ALLOWANCE) + " installation = " + gbp(estBatt(b)) + "." : "Now: £0 (no battery).") :
       isPreset() ? "Now: Powerwall 3 example, " + money2(PW[battMode]) + " hardware + " + money2(pwInstall()) + " installation and other costs." :
       "Now using the cost you entered.";
     $("sb-solarcost-state").textContent = solarMode === "auto" ? "Now: " + gbp(estSolar(k)) + " for " + k + " kWp." : "Now using the cost you entered.";
