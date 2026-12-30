@@ -62,7 +62,7 @@
   sel.value = "6";
 
   /* URL state so a result can be shared */
-  var fields = [].slice.call(form.querySelectorAll("input,select")).filter(function (e) { return e.id; });
+  var fields = [].slice.call(form.querySelectorAll("input,select")).concat([$("sb-pw-config"), $("sb-pw-install")]).filter(function (e) { return e.id; });
   var DEF = {};
   fields.forEach(function (e) { DEF[e.id] = e.type === "checkbox" ? e.checked : e.value; });
   function qn(id) { return id.replace(/^sb-/, ""); }
@@ -75,6 +75,45 @@
       else if (isFinite(parseFloat(v))) e.value = v;
     });
   })();
+
+  /* Cost estimates: EST battery £4,600 / 5 kWh = £920 per kWh; EST solar £7,600 / 4.5 kWp.
+     Checked 30 December 2026. */
+  var BATT_PER_KWH = 4600 / 5;
+  var PW = { gateway: 5975, nogateway: 5000 };
+  var battMode = "auto", solarMode = "auto";
+  var startQ = new URLSearchParams(location.search);
+  (function () {
+    var pm = startQ.get("battmode");
+    if (pm && Object.prototype.hasOwnProperty.call(PW, pm)) battMode = pm;
+    else if (startQ.has("battcost") && isFinite(parseFloat(startQ.get("battcost")))) battMode = "manual";
+    if (startQ.has("solarcost") && isFinite(parseFloat(startQ.get("solarcost")))) solarMode = "manual";
+  })();
+  function isPreset() { return Object.prototype.hasOwnProperty.call(PW, battMode); }
+  function pwInstall() { var v = parseFloat($("sb-pw-install").value); return isFinite(v) ? Math.max(0, Math.min(1e6, v)) : 0; }
+  function pwTotal(cfg) { return PW[cfg] + pwInstall(); }
+  function estBatt(v) { return Math.round(v * BATT_PER_KWH); }
+  function estSolar(v) { return Math.round(v * 7600 / 4.5); }
+  function money2(v) { return gbp(v, Math.round(v * 100) % 100 ? 2 : 0); }
+
+  function syncCosts() {
+    var k = num("sb-kwp", 0, 100), b = num("sb-batt", 0, 200);
+    if (battMode === "auto") $("sb-battcost").value = String(estBatt(b));
+    else if (isPreset()) $("sb-battcost").value = String(pwTotal(battMode));
+    if (solarMode === "auto") $("sb-solarcost").value = String(estSolar(k));
+
+    $("sb-battcost-state").textContent = battMode === "auto" ? "Now: " + b + " kWh × £" + BATT_PER_KWH + " = " + gbp(estBatt(b)) + "." :
+      isPreset() ? "Now: Powerwall 3 example, " + money2(PW[battMode]) + " hardware + " + money2(pwInstall()) + " installation and other costs." :
+      "Now using the cost you entered.";
+    $("sb-solarcost-state").textContent = solarMode === "auto" ? "Now: " + gbp(estSolar(k)) + " for " + k + " kWp." : "Now using the cost you entered.";
+    $("sb-battcost-auto-p").hidden = battMode === "auto";
+    $("sb-solarcost-auto-p").hidden = solarMode === "auto";
+    $("sb-pw-warning").hidden = !(isPreset() && pwInstall() <= 0);
+
+    var cfg = $("sb-pw-config").value;
+    if (isPreset()) {
+      $("sb-pw-status").textContent = "Preset applied: battery 13.5 kWh, battery cost " + money2(PW[battMode]) + " hardware + " + money2(pwInstall()) + " installation and other costs = " + money2(pwTotal(battMode)) + "." + (pwInstall() > 0 ? "" : " Installation is extra: enter your installer's full quote above.") + " Other figures are unchanged.";
+    }
+  }
 
   function readInputs() {
     var zone = ZONES.filter(function (z) { return z[0] === sel.value; })[0] || ZONES[6];
@@ -186,6 +225,7 @@
   }
 
   function render() {
+    syncCosts();
     var p = readInputs();
     var o = calc(p);
     var b = o.both, so = o.solar;
@@ -238,18 +278,48 @@
   function shareUrl() {
     var q = new URLSearchParams();
     fields.forEach(function (e) {
+      if (e.id === "sb-battcost") { if (battMode === "manual") q.set("battcost", e.value); return; }
+      if (e.id === "sb-solarcost") { if (solarMode === "manual") q.set("solarcost", e.value); return; }
       var v = e.type === "checkbox" ? (e.checked ? "1" : "0") : e.value;
       var d = e.type === "checkbox" ? (DEF[e.id] ? "1" : "0") : DEF[e.id];
       if (v !== d) q.set(qn(e.id), v);
     });
+    if (isPreset()) q.set("battmode", battMode);
     var s = q.toString();
     return location.origin + location.pathname + (s ? "?" + s : "");
   }
 
+  var DEFAULT_PW_STATUS = $("sb-pw-status").textContent;
+  function resetPwStatus() { if (!isPreset()) $("sb-pw-status").textContent = DEFAULT_PW_STATUS; }
+
+  function onUserEdit(e) {
+    var id = e.target && e.target.id;
+    var prev = battMode;
+    if (id === "sb-battcost") battMode = e.target.value.trim() === "" ? "auto" : "manual";
+    if (id === "sb-solarcost") solarMode = e.target.value.trim() === "" ? "auto" : "manual";
+    if (id === "sb-batt" && isPreset() && num("sb-batt", 0, 200) !== 13.5) battMode = "auto";
+    if ((id === "sb-pw-config") && isPreset()) battMode = $("sb-pw-config").value;
+    if (prev !== battMode) resetPwStatus();
+  }
+  form.addEventListener("input", onUserEdit);
+  ["sb-pw-config", "sb-pw-install"].forEach(function (id) {
+    $(id).addEventListener("input", function (e) { onUserEdit(e); render(); });
+    $(id).addEventListener("change", function (e) { onUserEdit(e); render(); });
+  });
+
+  $("sb-pw-apply").addEventListener("click", function () {
+    battMode = $("sb-pw-config").value;
+    if (!isPreset()) battMode = "gateway";
+    $("sb-batt").value = "13.5";
+    render();
+  });
+  $("sb-battcost-auto").addEventListener("click", function (e) { e.preventDefault(); battMode = "auto"; resetPwStatus(); render(); $("sb-battcost").focus(); });
+  $("sb-solarcost-auto").addEventListener("click", function (e) { e.preventDefault(); solarMode = "auto"; render(); $("sb-solarcost").focus(); });
+
   form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
   form.addEventListener("input", render);
   form.addEventListener("change", render);
-  form.addEventListener("reset", function () { setTimeout(function () { sel.value = "6"; render(); }, 0); });
+  form.addEventListener("reset", function () { setTimeout(function () { sel.value = "6"; battMode = "auto"; solarMode = "auto"; $("sb-pw-config").value = "gateway"; $("sb-pw-install").value = ""; resetPwStatus(); render(); }, 0); });
   $("sb-copy").addEventListener("click", function (e) {
     e.preventDefault();
     var u = shareUrl(), msg = $("sb-copy-msg");
