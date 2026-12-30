@@ -7,33 +7,8 @@
   /* MCS Irradiance Datasets (mcscertified.com, Irradiance-Datasets.xlsx), kWh/kWp (Kk) at 35 degrees pitch,
      checked 30 December 2026. MCS MIS 3002 says these values come from the JRC Climate-SAF-PVGIS dataset, multiplied by 0.8.
      Order: south, south-east or south-west, east or west. */
-  var ZONES = [
-    ["1", "Zone 1 – London", 984, 927, 783],
-    ["2", "Zone 2 – Brighton", 1130, 1060, 883],
-    ["3", "Zone 3 – Southampton", 1021, 962, 810],
-    ["4", "Zone 4 – Plymouth", 1091, 1028, 862],
-    ["5E", "Zone 5E – Bristol", 971, 916, 775],
-    ["5W", "Zone 5W – Cardiff", 949, 896, 760],
-    ["6", "Zone 6 – Birmingham (default, mid-UK)", 935, 883, 749],
-    ["7E", "Zone 7E – Manchester", 865, 818, 698],
-    ["7W", "Zone 7W – Chester", 931, 878, 742],
-    ["8S", "Zone 8S – Dumfries", 866, 816, 689],
-    ["8E", "Zone 8E – Carlisle", 877, 826, 697],
-    ["9E", "Zone 9E – Newcastle", 903, 848, 710],
-    ["9S", "Zone 9S – Edinburgh", 902, 847, 708],
-    ["10", "Zone 10 – Middlesbrough", 914, 858, 718],
-    ["11", "Zone 11 – Sheffield", 892, 840, 711],
-    ["12", "Zone 12 – Norwich", 961, 905, 765],
-    ["13", "Zone 13 – Aberystwyth", 922, 874, 744],
-    ["14", "Zone 14 – Glasgow", 833, 787, 669],
-    ["15", "Zone 15 – Dundee", 938, 879, 730],
-    ["16", "Zone 16 – Aberdeen", 872, 820, 688],
-    ["17", "Zone 17 – Inverness", 833, 785, 664],
-    ["18", "Zone 18 – Stornoway", 791, 751, 645],
-    ["19", "Zone 19 – Kirkwall", 757, 718, 617],
-    ["20", "Zone 20 – Lerwick", 736, 699, 601],
-    ["21", "Zone 21 – Belfast", 845, 797, 676]
-  ];
+  /* Fixed central-England yield: MCS Zone 6 (Birmingham). */
+  var YIELDS = [935, 883, 749];
   /* Monthly share of yearly generation, Birmingham, 35 degrees pitch.
      South: PVGIS 5.3 monthly output published by commercialsolarsurveys.com (PVGIS queried 17 November 2026).
      South-east/south-west and east/west: shares of monthly tilted solar radiation from the ERA5 reanalysis
@@ -57,11 +32,7 @@
   function yrs(cost, saving) { if (!(cost > 0)) return "–"; if (!(saving > 0)) return "Never"; return (cost / saving).toFixed(1) + " years"; }
   function num(id, lo, hi) { var v = parseFloat($(id).value); if (!isFinite(v)) v = parseFloat($(id).defaultValue) || 0; if (lo != null && v < lo) v = lo; if (hi != null && v > hi) v = hi; return v; }
 
-  var sel = $("sb-zone");
-  ZONES.forEach(function (z) { var o = document.createElement("option"); o.value = z[0]; o.textContent = z[1]; sel.appendChild(o); });
-  sel.value = "6";
-
-  /* URL state so a result can be shared */
+  /* URL state so a result can be shared. Unknown or retired parameters, such as an old zone parameter, are ignored. */
   var fields = [].slice.call(form.querySelectorAll("input,select")).concat([$("sb-pw-config"), $("sb-pw-install")]).filter(function (e) { return e.id; });
   var DEF = {};
   fields.forEach(function (e) { DEF[e.id] = e.type === "checkbox" ? e.checked : e.value; });
@@ -117,12 +88,11 @@
   }
 
   function readInputs() {
-    var zone = ZONES.filter(function (z) { return z[0] === sel.value; })[0] || ZONES[6];
     var dir = $("sb-dir").value; if (!(dir in DIR)) dir = "SW";
     var di = DIR[dir];
     return {
-      kwp: num("sb-kwp", 0, 100), dir: dir, di: di, zone: zone,
-      yield: zone[2 + di],
+      kwp: num("sb-kwp", 0, 100), dir: dir, di: di,
+      yield: YIELDS[di],
       override: $("sb-yield").value.trim() === "" ? null : num("sb-yield", 0, 3000),
       batt: num("sb-batt", 0, 200), eff: num("sb-eff", 1, 100) / 100,
       use: num("sb-use", 0, 100000), day: num("sb-day", 0, 100) / 100,
@@ -230,7 +200,6 @@
     var p = readInputs();
     var o = calc(p);
     var b = o.both, so = o.solar;
-    $("sb-yield-used").textContent = Math.round(o.yieldUsed).toLocaleString("en-GB") + " kWh/kWp";
     $("sb-head").innerHTML = '<span class="cp-big">' + gbp(o.bothSaving) + '</span> <span class="cp-unit">a year, solar + battery</span>';
     $("sb-sub").textContent = "Compared with buying all " + kwh(p.use) + " from the grid at " + (p.peak * 100).toFixed(2).replace(/\.?0+$/, "") + "p. Payback for solar + battery: " + yrs(p.solarCost + p.battCost, o.bothSaving) + ". Grid charging overnight: " + (p.grid ? "on" : "off") + ".";
 
@@ -320,7 +289,7 @@
   form.addEventListener("submit", function (e) { e.preventDefault(); render(); });
   form.addEventListener("input", render);
   form.addEventListener("change", render);
-  form.addEventListener("reset", function () { setTimeout(function () { sel.value = "6"; battMode = "auto"; solarMode = "auto"; $("sb-pw-config").value = "gateway"; $("sb-pw-install").value = ""; resetPwStatus(); render(); }, 0); });
+  form.addEventListener("reset", function () { setTimeout(function () { battMode = "auto"; solarMode = "auto"; $("sb-pw-config").value = "gateway"; $("sb-pw-install").value = ""; resetPwStatus(); render(); }, 0); });
   $("sb-copy").addEventListener("click", function (e) {
     e.preventDefault();
     var u = shareUrl(), msg = $("sb-copy-msg");
