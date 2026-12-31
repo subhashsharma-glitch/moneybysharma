@@ -21,7 +21,7 @@
     eco7Night: 14.00, eco7Day: 32.00, eco7Sc: 55.00, eco7Win: "0030-0730",
     iogCheap: 9.90, iogDay: 32.88, iogSc: 60.97,
     cosyCheap: 13.52, cosyStd: 27.56, cosyPeak: 41.34, cosySc: 60.70,
-    agileSc: 37.65, agileFb: 24.00
+    agileSc: 63.11, agileFb: 24.00
   };
 
   var state = {
@@ -31,7 +31,7 @@
     agile: {
       loaded: false,
       loading: false,
-      region: "C",
+      region: "M",
       ratesMap: Object.create(null), // startUtcMs -> p/kWh inc VAT
       productsUsed: [],
       matchedCount: 0,
@@ -954,7 +954,7 @@
   async function fetchAgileForLoadedData() {
     if (!state.rows.length || !state.stats) return;
     var regionEl = document.getElementById("tbc-region");
-    var region = regionEl ? regionEl.value : "C";
+    var region = regionEl ? regionEl.value : "M";
     var statusEl = document.getElementById("tbc-agile-status");
 
     state.agile.loading = true;

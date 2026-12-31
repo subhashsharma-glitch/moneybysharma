@@ -13,7 +13,7 @@
 <script src="../assets/main.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/calc.js" defer></script>
-<script src="../assets/tariff-battery-checker.js?v=20261231-3" defer></script>
+<script src="../assets/tariff-battery-checker.js?v=20261231-4" defer></script>
 <style>
 .tbc-privacy{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:var(--radius);padding:.85rem 1rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.5}
 .tbc-privacy strong{color:#0f4c45}
@@ -112,7 +112,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <select id="tbc-region" style="max-width:100%;width:100%">
 <option value="A">A – Eastern England</option>
 <option value="B">B – East Midlands</option>
-<option value="C" selected>C – London</option>
+<option value="C">C – London</option>
 <option value="D">D – Merseyside &amp; Northern Wales</option>
 <option value="E">E – West Midlands</option>
 <option value="F">F – North Eastern England</option>
@@ -121,14 +121,14 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <option value="J">J – South Eastern England</option>
 <option value="K">K – South Wales</option>
 <option value="L">L – South Western England</option>
-<option value="M">M – Yorkshire</option>
+<option value="M" selected>M – Yorkshire</option>
 <option value="N">N – Southern Scotland</option>
 <option value="P">P – Northern Scotland</option>
 </select>
 </div>
 <button class="btn tbc-btn-sec" type="button" id="tbc-fetch-agile">Fetch Agile prices</button>
 </div>
-<div class="tbc-status" id="tbc-agile-status" aria-live="polite">Agile historical prices will be fetched for your uploaded date range when you load data or click <strong>Fetch Agile prices</strong>.</div>
+<div class="tbc-status" id="tbc-agile-status" aria-live="polite">Agile starts with Yorkshire (M); choose another region above if you live elsewhere. Agile historical prices will be fetched for your uploaded date range when you load data or click <strong>Fetch Agile prices</strong>.</div>
 
 <h2 style="margin-top:1rem">3. Battery simulation settings</h2>
 <div class="cp-f">
@@ -218,7 +218,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <h3>Agile Octopus (API + editable fallback)</h3>
 <p class="cp-hint">When historical prices load from Octopus's API, each half-hour uses its real published rate. Standing charge updates from the API and remains editable; fallback rate applies only if API prices are unavailable.</p>
 <div class="tbc-grid-2">
-<div class="cp-f"><label for="tbc-agile-sc">Standing charge (p/day)</label><input id="tbc-agile-sc" type="number" step="0.01" min="0" value="37.65"></div>
+<div class="cp-f"><label for="tbc-agile-sc">Standing charge (p/day)</label><input id="tbc-agile-sc" type="number" step="0.01" min="0" value="63.11"></div>
 <div class="cp-f"><label for="tbc-agile-fb">Fallback avg rate (p/kWh, example)</label><input id="tbc-agile-fb" type="number" step="0.01" min="0" value="24.00"></div>
 </div>
 </div>
@@ -282,7 +282,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <li><strong>Economy 7 (example):</strong> 14.00p/kWh night (7 hours, default 00:30–07:30 UK local time), 32.00p/kWh day, 55.00p/day standing charge. Clearly labelled example figures — actual Economy 7 rates and night hours depend on your supplier, region and meter.</li>
 <li><strong>Intelligent Go-style overnight (published example):</strong> 9.90p/kWh overnight (23:30–05:30 UK local time), 32.88p/kWh day, 60.97p/day standing charge, taken from Octopus Energy's public API for <code>IOG-SMB-VAR-26-11-04</code> (Region F, checked 31 December 2026). Dynamic extra EV charging slots outside 23:30–05:30 are not modelled because they depend on live smart-charging schedules.</li>
 <li><strong>Cosy Octopus (published example):</strong> 13.52p/kWh in the three cheap windows (04:00–07:00, 13:00–16:00, 22:00–00:00 UK local time), 41.34p/kWh peak (16:00–19:00), 27.56p/kWh standard hours, 60.70p/day standing charge, from Octopus Energy's public API for <code>COSY-22-12-08</code> (Region F, checked 31 December 2026).</li>
-<li><strong>Agile Octopus:</strong> real historical half-hourly import unit rates (including VAT) and standing charge fetched directly in your browser from <a href="https://developer.octopus.energy/rest/reference/" target="_blank" rel="noopener noreferrer">Octopus Energy's public REST API<span class="sr sr-nt"> (opens in new tab)</span></a> for your chosen region (A–P). Product codes covering your dates (such as <code>AGILE-24-10-01</code> or <code>AGILE-24-04-03</code>) are resolved automatically via the API. Hourly CSV rows use the mean of the two matching half-hour Agile rates.</li>
+<li><strong>Agile Octopus:</strong> real historical half-hourly import unit rates (including VAT) and standing charge fetched directly in your browser from <a href="https://developer.octopus.energy/rest/reference/" target="_blank" rel="noopener noreferrer">Octopus Energy's public REST API<span class="sr sr-nt"> (opens in new tab)</span></a> for your chosen region (A–P; defaults to M, Yorkshire). Product codes covering your dates (such as <code>AGILE-24-10-01</code> or <code>AGILE-24-04-03</code>) are resolved automatically via the API. Hourly CSV rows use the mean of the two matching half-hour Agile rates.</li>
 <li><strong>Default battery cost (example):</strong> hardware is based on one Tesla Powerwall 3 with Gateway, £5,975 ÷ 13.5 kWh ≈ £443 per kWh (<a href="https://www.tesla.com/en_gb/powerwall/get" target="_blank" rel="noopener noreferrer">Tesla's UK Powerwall page<span class="sr sr-nt"> (opens in new tab)</span></a>, checked 30 December 2026). Tesla's price excludes VAT, delivery and installation. This is only a basis for the estimate, not a recommendation. We add an <strong>example installation allowance of £2,000, once</strong> for any battery larger than 0 kWh — the midpoint of the £1,500–£2,500 that EnergyPlus gives for Powerwall 3 installation labour and ancillary hardware (<a href="https://www.energyplus.co.uk/solar/tesla-powerwall-3-installation-cost-uk" target="_blank" rel="noopener noreferrer">EnergyPlus – Tesla Powerwall 3 installation cost UK<span class="sr sr-nt"> (opens in new tab)</span></a>, updated 20 December 2026, checked 30 December 2026). So a 13.5 kWh battery is estimated at £5,975 + £2,000 = £7,975. Delivery is not included, and domestic battery installation is currently zero-rated (0% VAT) until 31 March 2027, then 5%: see <a href="../home-battery-cost-vat-quotes.html#vat">Home battery costs, VAT and what to check in a quote</a>.</li>
 <li><strong>Battery simulation model:</strong> steps chronologically through every interval in your CSV. During cheap windows the battery charges up to its usable capacity (limited by max power in kW), importing <code>charge ÷ efficiency</code> kWh from the grid. Outside cheap windows it discharges to cover your recorded home usage. Battery degradation, export payments, inverter standby losses, and changes in future tariff rates are not included.</li>
 <li><strong>Annualisation caveat:</strong> if your uploaded CSV covers fewer than 365 days, annualised costs and savings scale linearly by <code>365 ÷ days covered</code>. Winter-only data will overstate yearly bills and battery savings; summer-only data will understate them.</li>

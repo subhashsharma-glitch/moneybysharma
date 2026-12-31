@@ -3,7 +3,7 @@
 // totals the page shows. Usage:
 //   node tests/tariff-checker-report.js file1.csv [file2.csv ...]
 //   node tests/tariff-checker-report.js --sample
-//   node tests/tariff-checker-report.js --region F file.csv     (Agile region, default C = London)
+//   node tests/tariff-checker-report.js --region F file.csv     (Agile region, default M = Yorkshire, as on the page)
 //   node tests/tariff-checker-report.js --json file.csv
 // Agile prices are fetched from Octopus Energy's public API, as the page does. Use --no-agile to skip.
 "use strict";
@@ -12,11 +12,11 @@ const path = require("path");
 const vm = require("vm");
 
 const args = process.argv.slice(2);
-const opts = { region: "C", json: false, sample: false, agile: true, script: null };
+const opts = { region: "M", json: false, sample: false, agile: true, script: null };
 const files = [];
 for (let i = 0; i < args.length; i++) {
   const a = args[i];
-  if (a === "--region") opts.region = String(args[++i] || "C").toUpperCase();
+  if (a === "--region") opts.region = String(args[++i] || "M").toUpperCase();
   else if (a === "--json") opts.json = true;
   else if (a === "--sample") opts.sample = true;
   else if (a === "--no-agile") opts.agile = false;
@@ -24,7 +24,7 @@ for (let i = 0; i < args.length; i++) {
   else files.push(a);
 }
 if (!files.length && !opts.sample) {
-  console.error("Usage: node tests/tariff-checker-report.js [--sample | file.csv ...] [--region C] [--json] [--no-agile]");
+  console.error("Usage: node tests/tariff-checker-report.js [--sample | file.csv ...] [--region M] [--json] [--no-agile]");
   process.exit(2);
 }
 

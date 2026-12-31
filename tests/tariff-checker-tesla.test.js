@@ -28,7 +28,7 @@ const expected = JSON.parse(fs.readFileSync(path.join(fx, "expected.json"), "utf
 {
   const p = T.parseUsageCsvs([T.generateSampleCsv()]);
   const s = p.stats;
-  const comp = T.compareTariffs(p.rows, s, T.readSettings(), { loaded: false, ratesMap: {}, region: "C" });
+  const comp = T.compareTariffs(p.rows, s, T.readSettings(), { loaded: false, ratesMap: {}, region: "M" });
   const ann = Object.fromEntries(comp.tariffs.map((t) => [t.key, Math.round(t.annualGbp)]));
   let overnight = 0;
   for (const r of p.rows) if (r.slot48 >= 47 || r.slot48 < 15) overnight += r.kwh;
@@ -43,6 +43,13 @@ const expected = JSON.parse(fs.readFileSync(path.join(fx, "expected.json"), "utf
   check("sample Economy 7 £1,125", ann.eco7 === 1125, ann.eco7);
   check("sample Cosy £1,158", ann.cosy === 1158, ann.cosy);
   check("sample IOG-style £1,159", ann.iog === 1159, ann.iog);
+}
+
+{
+  const html = fs.readFileSync(path.join(root, "calculators", "tariff-battery-checker.html"), "utf8");
+  check("default Agile region is Yorkshire (M)", T.state.agile.region === "M", T.state.agile.region);
+  check("page selector defaults to Yorkshire (M)", html.includes('<option value="M" selected>M – Yorkshire</option>'));
+  check("London remains selectable", html.includes('<option value="C">C – London</option>'));
 }
 
 // 2. Existing generic formats still parse as before.
