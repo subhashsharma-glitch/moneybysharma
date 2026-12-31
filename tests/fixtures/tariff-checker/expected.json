@@ -1,0 +1,74 @@
+{
+ "day1": {
+  "gridImport": 42.4178,
+  "gridExport": 0.3543,
+  "homeTotal": 42.9003,
+  "homeUsed": 14.9366,
+  "homeCharged": 27.9637,
+  "solar": 2.7635
+ },
+ "day2": {
+  "gridImport": 42.3441,
+  "gridExport": 0.2874,
+  "homeTotal": 42.9207,
+  "homeUsed": 14.9397,
+  "homeCharged": 27.9811,
+  "solar": 2.698
+ },
+ "day3": {
+  "gridImport": 42.2626,
+  "gridExport": 0.371,
+  "homeTotal": 42.7162,
+  "homeUsed": 14.7177,
+  "homeCharged": 27.9985,
+  "solar": 2.7576
+ },
+ "day4": {
+  "gridImport": 42.6409,
+  "gridExport": 0.3008,
+  "homeTotal": 43.2949,
+  "homeUsed": 15.1791,
+  "homeCharged": 28.1159,
+  "solar": 2.7033
+ },
+ "day5": {
+  "gridImport": 42.5419,
+  "gridExport": 0.4418,
+  "homeTotal": 43.0737,
+  "homeUsed": 14.9738,
+  "homeCharged": 28.0999,
+  "solar": 2.8376
+ },
+ "day6": {
+  "gridImport": 42.1694,
+  "gridExport": 0.2902,
+  "homeTotal": 42.6876,
+  "homeUsed": 14.6036,
+  "homeCharged": 28.084,
+  "solar": 2.713
+ },
+ "all6": {
+  "gridImport": 254.3767,
+  "gridExport": 2.0455,
+  "homeTotal": 257.5935,
+  "homeUsed": 89.3504,
+  "homeCharged": 168.2431,
+  "solar": 16.473
+ },
+ "day1_15": {
+  "gridImport": 42.2873,
+  "gridExport": 0.3775,
+  "homeTotal": 42.7743,
+  "homeUsed": 14.941,
+  "homeCharged": 27.8333,
+  "solar": 2.7693
+ },
+ "day4_15": {
+  "gridImport": 42.8994,
+  "gridExport": 0.2882,
+  "homeTotal": 43.3765,
+  "homeUsed": 15.1476,
+  "homeCharged": 28.2289,
+  "solar": 2.6901
+ }
+}

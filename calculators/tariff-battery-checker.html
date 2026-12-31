@@ -13,7 +13,7 @@
 <script src="../assets/main.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/calc.js" defer></script>
-<script src="../assets/tariff-battery-checker.js?v=20261231-2" defer></script>
+<script src="../assets/tariff-battery-checker.js?v=20261231-3" defer></script>
 <style>
 .tbc-privacy{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:var(--radius);padding:.85rem 1rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.5}
 .tbc-privacy strong{color:#0f4c45}
@@ -98,6 +98,10 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <code class="tbc-code">timestamp,kWh
 2026-10-01T00:00:00+01:00,0.14
 2026-10-01T00:30:00+01:00,0.13</code>
+<p class="cp-hint"><strong>3. Tesla app energy export ("Download My Data"):</strong> in the Tesla app, open the energy graph, tap the three dots and choose <strong>Download My Data</strong>. A Day view export has one row every 5 minutes, with average power in watts. You can load several daily files at once (for example <code>tesla-energy-2026-12-01.csv</code> to <code>tesla-energy-2026-12-06.csv</code>); they are merged, sorted and de-duplicated, and partial days are fine.</p>
+<code class="tbc-code">Timestamp,Display time,Home - Used,…,Home - Charged,Home - Total,…,Solar - Generated,…,Grid - Imported,…,Grid - Exported,…
+2026-12-01T00:00:00.000+00:00,"Tue Dec 01 12:00 AM",210,…,0,210,…,0,…,210,…,0,…</code>
+<p class="cp-hint">The checker recognises these columns, works out the interval from the timestamps, converts watts to kWh and groups the readings into half hours (UK time). Tariff costs use <strong>Grid - Imported</strong>, which is what you buy from the grid, including any battery or EV charging. If a file has no grid column, home usage is used instead. The results say which column was used, and show solar, home and export totals for information. Exports that list power in kW, such as <code>Home (kW)</code> and <code>Grid (kW)</code>, are also read; where the grid is a single column, positive values are counted as imports.</p>
 <p class="cp-hint">Timestamps with UTC offsets (<code>Z</code>, <code>+00:00</code>, <code>+01:00</code>) are read directly. Timestamps without an offset are treated as UK local time (Europe/London), including the repeated 01:00–01:59 hour on the autumn clock-change Sunday.</p>
 </details>
 
@@ -235,6 +239,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <p class="cp-label">Uploaded usage summary</p>
 <div class="cp-cards" id="tbc-summary-cards"></div>
 <p class="cp-hint" id="tbc-period-note"></p>
+<div class="tbc-status" id="tbc-power-note" hidden></div>
 
 <h2>Tariff comparison (without a battery)</h2>
 <p class="cp-hint" id="tbc-cap-breakdown"></p>

@@ -142,7 +142,346 @@
     return NaN;
   }
 
+  // --- Tesla app "Download My Data" and other power-reading exports ---
+  // Tesla app day exports list average power in watts every 5 minutes, with columns such as
+  // "Home - Used", "Home - Total", "Solar - Generated", "Grid - Imported" and "Grid - Exported".
+  // Other tools export "Home (kW)", "Grid (kW)" and similar. These are turned into kWh and
+  // grouped into half hours (UK local time) before the tariff comparison runs.
+  function normHeader(h) {
+    return String(h || "").toLowerCase().replace(/[_]+/g, " ").replace(/\s+/g, " ").trim();
+  }
+
+  function unitFromHeader(h) {
+    var s = " " + normHeader(h).replace(/[()\[\]]/g, " ") + " ";
+    if (/\s(kwh|kilowatt hours?)\s/.test(s)) return { kind: "energy", unit: "kWh" };
+    if (/\s(wh|watt hours?)\s/.test(s)) return { kind: "energy", unit: "Wh" };
+    if (/\s(kw|kilowatts?)\s/.test(s)) return { kind: "power", unit: "kW" };
+    if (/\s(w|watts?)\s/.test(s)) return { kind: "power", unit: "W" };
+    return null;
+  }
+
+  function classifyPowerHeader(fileTexts) {
+    for (var f = 0; f < fileTexts.length; f++) {
+      var lines = String(fileTexts[f] || "").replace(/^\uFEFF/, "").split(/\r?\n/);
+      for (var i = 0; i < lines.length && i < 10; i++) {
+        if (!lines[i].trim()) continue;
+        var cols = splitCsvLine(lines[i]);
+        var norm = cols.map(normHeader);
+        var tesla = norm.some(function (h) { return /^(home - |grid - imported|grid - exported|solar - generated|powerwall - )/.test(h); });
+        var named = norm.some(function (h) { return /^(home|solar|grid|powerwall|battery|load|site)( |$)/.test(h) && !/kwh/.test(h); }) &&
+          norm.filter(function (h) { return /^(home|solar|grid|powerwall|battery|load)\b/.test(h); }).length >= 2;
+        var api = norm.some(function (h) { return /^(solar|grid|battery|load) power$/.test(h); });
+        if (!(tesla || named || api)) break; // first non-empty line is the header or not
+        var tsIdx = -1;
+        for (var c = 0; c < norm.length; c++) {
+          if (/^(timestamp|date time|datetime|date\/time|time|start|start time)$/.test(norm[c])) { tsIdx = c; break; }
+        }
+        if (tsIdx < 0) {
+          for (var c2 = 0; c2 < norm.length; c2++) {
+            if (/(timestamp|date|time)/.test(norm[c2]) && !/display/.test(norm[c2])) { tsIdx = c2; break; }
+          }
+        }
+        if (tsIdx < 0) break;
+        return { tesla: tesla, tsIdx: tsIdx, headers: cols, norm: norm };
+      }
+    }
+    return null;
+  }
+
+  function pickColumn(norm, tests) {
+    for (var t = 0; t < tests.length; t++) {
+      for (var c = 0; c < norm.length; c++) {
+        if (tests[t].test(norm[c])) return c;
+      }
+    }
+    return -1;
+  }
+
+  function median(arr) {
+    if (!arr.length) return NaN;
+    var a = arr.slice().sort(function (x, y) { return x - y; });
+    var m = Math.floor(a.length / 2);
+    return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
+  }
+
+  function parseNumber(s) {
+    if (s === undefined || s === null) return NaN;
+    var t = String(s).replace(/,/g, "").trim();
+    if (!t) return NaN;
+    var v = Number(t);
+    return isFinite(v) ? v : NaN;
+  }
+
+  function parsePowerCsvs(fileTexts, info) {
+    var seenNaive = Object.create(null);
+    var byTs = Object.create(null);
+    var rawRows = 0, skippedRows = 0, duplicatesRemoved = 0;
+    var headers = info.headers, norm = info.norm;
+
+    // Column roles
+    var gridImpIdx = pickColumn(norm, [/^grid - imported$/, /^from grid\b/, /^grid import/]);
+    var gridExpIdx = pickColumn(norm, [/^grid - exported$/, /^to grid\b/, /^grid export/]);
+    var gridSignedIdx = -1;
+    if (gridImpIdx < 0) {
+      gridSignedIdx = pickColumn(norm, [/^grid( \(|$| power)/, /^grid power$/]);
+      if (gridSignedIdx === info.tsIdx) gridSignedIdx = -1;
+    }
+    var homeTotalIdx = pickColumn(norm, [/^home - total$/, /^home( \(|$)/, /^home load$/, /^load power$/, /^load( \(|$)/]);
+    var homeUsedIdx = pickColumn(norm, [/^home - used$/]);
+    var homeChargedIdx = pickColumn(norm, [/^home - charged$/]);
+    var solarIdx = pickColumn(norm, [/^solar - generated$/, /^solar( \(|$)/, /^solar generation$/, /^solar gen$/, /^solar power$/]);
+    var battIdx = pickColumn(norm, [/^powerwall( \(|$)/, /^battery( \(|$)/, /^battery power$/]);
+
+    for (var f = 0; f < fileTexts.length; f++) {
+      var lines = String(fileTexts[f] || "").replace(/^\uFEFF/, "").split(/\r?\n/);
+      var headerLine = -1, localTs = info.tsIdx, map = null;
+      for (var i = 0; i < lines.length && i < 10; i++) {
+        if (!lines[i].trim()) continue;
+        var hc = splitCsvLine(lines[i]).map(normHeader);
+        if (hc.some(function (h) { return /(timestamp|date|time)/.test(h); })) {
+          headerLine = i;
+          // Map this file's columns by header name, in case files differ in column order.
+          map = hc;
+          break;
+        }
+      }
+      var colFor = function (idx) {
+        if (idx < 0) return -1;
+        if (!map) return idx;
+        var j = map.indexOf(norm[idx]);
+        return j;
+      };
+      var cTs = colFor(info.tsIdx);
+      if (cTs < 0) cTs = info.tsIdx;
+      var idx = {
+        gi: colFor(gridImpIdx), ge: colFor(gridExpIdx), gs: colFor(gridSignedIdx),
+        ht: colFor(homeTotalIdx), hu: colFor(homeUsedIdx), hc: colFor(homeChargedIdx),
+        so: colFor(solarIdx), ba: colFor(battIdx)
+      };
+      for (var r = headerLine + 1; r < lines.length; r++) {
+        var rowStr = lines[r].trim();
+        if (!rowStr) continue;
+        rawRows++;
+        var parts = splitCsvLine(rowStr);
+        var t = parseTimestamp(parts[cTs], seenNaive);
+        if (isNaN(t)) { skippedRows++; continue; }
+        var rec = { t: t };
+        var any = false;
+        Object.keys(idx).forEach(function (k) {
+          var ci = idx[k];
+          var v = ci >= 0 ? parseNumber(parts[ci]) : NaN;
+          rec[k] = v;
+          if (!isNaN(v)) any = true;
+        });
+        if (!any) { skippedRows++; continue; }
+        if (byTs[t]) duplicatesRemoved++;
+        byTs[t] = rec;
+      }
+    }
+
+    var keys = Object.keys(byTs).map(Number).sort(function (a, b) { return a - b; });
+    var empty = { rows: [], stats: { fileCount: fileTexts.length, rawRows: rawRows, validRows: 0, duplicatesRemoved: duplicatesRemoved, skippedRows: skippedRows } };
+    if (!keys.length) return empty;
+
+    // Interval: median of positive differences between consecutive timestamps.
+    var diffs = [];
+    for (var j = 1; j < keys.length; j++) {
+      var dm = (keys[j] - keys[j - 1]) / 60000;
+      if (dm > 0) diffs.push(dm);
+    }
+    var intervalMin = diffs.length ? median(diffs) : 30;
+    if (!(intervalMin > 0) || intervalMin > 24 * 60) intervalMin = 30;
+    var intervalH = intervalMin / 60;
+
+    // Decide which column is used for tariff costs.
+    var useGrid = gridImpIdx >= 0 || gridSignedIdx >= 0;
+    var homeIdx = homeTotalIdx >= 0 ? homeTotalIdx : homeUsedIdx;
+    if (!useGrid && homeIdx < 0) return empty;
+
+    // Units: from headers first, otherwise from the typical size of the readings.
+    var unitCols = [gridImpIdx, gridSignedIdx, homeTotalIdx, homeUsedIdx, solarIdx].filter(function (x) { return x >= 0; });
+    var headerUnit = null;
+    for (var u = 0; u < unitCols.length && !headerUnit; u++) headerUnit = unitFromHeader(headers[unitCols[u]]);
+    var kind, unit, unitSource;
+    var mainKey = useGrid ? (gridImpIdx >= 0 ? "gi" : "gs") : (homeTotalIdx >= 0 ? "ht" : "hu");
+    if (headerUnit) {
+      kind = headerUnit.kind; unit = headerUnit.unit; unitSource = "header";
+    } else if (intervalMin >= 12 * 60) {
+      kind = "energy"; unit = "kWh"; unitSource = "daily rows";
+    } else {
+      var abs = [];
+      keys.forEach(function (k) { var v = byTs[k][mainKey]; if (!isNaN(v) && v !== 0) abs.push(Math.abs(v)); });
+      var med = abs.length ? median(abs) : 0;
+      kind = "power";
+      if (info.tesla) { unit = med >= 50 ? "W" : "kW"; }
+      else { unit = med >= 50 ? "W" : "kW"; }
+      unitSource = "magnitude";
+      // Very large readings are watts; small ones (typical household kW) are kilowatts.
+    }
+
+    function toKwh(v) {
+      if (isNaN(v)) return 0;
+      if (kind === "energy") return unit === "Wh" ? v / 1000 : v;
+      var kw = unit === "W" ? v / 1000 : v;
+      return kw * intervalH;
+    }
+
+    var HALF = 1800000;
+    var buckets = Object.create(null);
+    var totals = { gridImport: 0, gridExport: 0, home: 0, homeUsed: 0, homeCharged: 0, solar: 0 };
+    var warnings = [];
+    var negCount = 0, hugeCount = 0;
+    var coverage = Object.create(null); // bucket -> ms covered
+
+    function addBucket(startMs, endMs, kwh) {
+      var b = Math.floor(startMs / HALF) * HALF;
+      while (b < endMs) {
+        var bEnd = b + HALF;
+        var ov = Math.min(endMs, bEnd) - Math.max(startMs, b);
+        if (ov > 0) {
+          if (!buckets[b]) buckets[b] = 0;
+          buckets[b] += kwh * (ov / (endMs - startMs));
+          coverage[b] = (coverage[b] || 0) + ov;
+        }
+        b = bEnd;
+      }
+    }
+
+    var gapMs = 0;
+    for (var k = 0; k < keys.length; k++) {
+      var rec = byTs[keys[k]];
+      var start = rec.t;
+      // A reading covers one interval, but never runs past the next reading.
+      var durMs = intervalMin * 60000;
+      if (k + 1 < keys.length) {
+        var nextGap = keys[k + 1] - start;
+        if (nextGap < durMs) durMs = nextGap;
+        else if (nextGap > durMs * 1.5) gapMs += nextGap - durMs;
+      }
+      var end = start + durMs;
+
+      var imp = 0, exp = 0;
+      if (gridImpIdx >= 0) {
+        if (rec.gi < 0) negCount++;
+        imp = Math.max(0, toKwh(rec.gi));
+        if (gridExpIdx >= 0) exp = Math.max(0, toKwh(rec.ge));
+      } else if (gridSignedIdx >= 0) {
+        var g = toKwh(rec.gs);
+        imp = Math.max(0, g);
+        exp = Math.max(0, -g);
+        if (gridExpIdx >= 0) exp = Math.max(0, toKwh(rec.ge));
+      }
+      var home = homeTotalIdx >= 0 ? toKwh(rec.ht) : (homeUsedIdx >= 0 ? toKwh(rec.hu) : NaN);
+      var costKwh = useGrid ? imp : Math.max(0, isNaN(home) ? 0 : home);
+      if (!useGrid && home < 0) negCount++;
+      // Implausibly large: more than 100 kW average over the interval.
+      if (costKwh > 100 * (durMs / 3600000)) hugeCount++;
+
+      totals.gridImport += imp;
+      totals.gridExport += exp;
+      if (!isNaN(home)) totals.home += home;
+      if (homeUsedIdx >= 0 && !isNaN(rec.hu)) totals.homeUsed += toKwh(rec.hu);
+      if (homeChargedIdx >= 0 && !isNaN(rec.hc)) totals.homeCharged += toKwh(rec.hc);
+      if (solarIdx >= 0 && !isNaN(rec.so)) totals.solar += Math.max(0, toKwh(rec.so));
+
+      addBucket(start, end, costKwh);
+      // Mark coverage even when the bucket gets zero energy.
+      var bb = Math.floor(start / HALF) * HALF;
+      while (bb < end) { if (!buckets[bb]) buckets[bb] = 0; bb += HALF; }
+    }
+
+    var bKeys = Object.keys(buckets).map(Number).sort(function (a, b) { return a - b; });
+    var rows = [];
+    var totalKwh = 0;
+    var dayCounts = Object.create(null);
+    for (var q = 0; q < bKeys.length; q++) {
+      var bs = bKeys[q];
+      var uk = utcMsToUkLocal(bs);
+      var covH = Math.min(HALF, coverage[bs] || 0) / 3600000;
+      totalKwh += buckets[bs];
+      dayCounts[uk.dateKey] = (dayCounts[uk.dateKey] || 0) + covH;
+      rows.push({
+        startMs: bs, dtHours: covH, kwh: buckets[bs],
+        dateKey: uk.dateKey, hour: uk.hour, minute: uk.minute, slot48: uk.slot48, offsetMin: uk.offsetMin
+      });
+    }
+
+    var spanMs = (keys[keys.length - 1] + intervalMin * 60000) - keys[0];
+    var daysCovered = spanMs / 86400000;
+    var firstUk = utcMsToUkLocal(keys[0]);
+    var lastUk = utcMsToUkLocal(keys[keys.length - 1] + intervalMin * 60000 - 60000);
+    var dstDays = [];
+    Object.keys(dayCounts).forEach(function (dk) {
+      if (Math.abs(dayCounts[dk] - 25) < 0.1 || Math.abs(dayCounts[dk] - 23) < 0.1) dstDays.push(dk + " (" + dayCounts[dk] + "h)");
+    });
+
+    var perDay = daysCovered > 0 ? totalKwh / daysCovered : 0;
+    if (perDay > 100) warnings.push("The average is " + perDay.toFixed(1) + " kWh/day, which is far above a typical UK home (about 8–10 kWh/day). Check that the right column and units were read.");
+    if (hugeCount > 0) warnings.push(hugeCount + " reading(s) imply more than 100 kW, which is implausible for a home.");
+    if (negCount > 0) warnings.push(negCount + " negative reading(s) in the column used for costs were treated as zero.");
+    if (totalKwh < 0) warnings.push("The total is negative, which is not plausible.");
+
+    var usedLabel;
+    if (gridImpIdx >= 0) usedLabel = "\"" + headers[gridImpIdx] + "\" (grid import)";
+    else if (gridSignedIdx >= 0) usedLabel = "\"" + headers[gridSignedIdx] + "\" (grid flow; positive values counted as import)";
+    else usedLabel = "\"" + headers[homeIdx] + "\" (home usage, because there is no grid column)";
+
+    var unitText = kind === "power"
+      ? "average power in " + unit
+      : "energy in " + unit;
+    if (unitSource === "magnitude") unitText += ", guessed from the size of the readings because the headers give no units";
+    else if (unitSource === "daily rows") unitText += ", assumed because each row is a daily total";
+    else unitText += ", from the column headers";
+
+    return {
+      rows: rows,
+      stats: {
+        fileCount: fileTexts.length,
+        rawRows: rawRows,
+        validRows: keys.length + duplicatesRemoved,
+        uniqueRows: rows.length,
+        sourceReadings: keys.length,
+        duplicatesRemoved: duplicatesRemoved,
+        skippedRows: skippedRows,
+        intervalMinutes: Math.round(intervalMin * 100) / 100,
+        outputIntervalMinutes: 30,
+        startDate: firstUk.dateKey,
+        endDate: lastUk.dateKey,
+        startUtcIso: new Date(keys[0]).toISOString(),
+        endUtcIso: new Date(keys[0] + spanMs).toISOString(),
+        totalHours: spanMs / 3600000,
+        daysCovered: daysCovered,
+        uniqueDays: Object.keys(dayCounts).length,
+        totalKwh: totalKwh,
+        dstDays: dstDays,
+        power: {
+          format: info.tesla ? "Tesla app export" : "Power readings export",
+          usedColumn: usedLabel,
+          usedGrid: useGrid,
+          unitText: unitText,
+          unitSource: unitSource,
+          kind: kind,
+          unit: unit,
+          intervalMinutes: intervalMin,
+          gapHours: gapMs / 3600000,
+          totals: totals,
+          hasGridImport: gridImpIdx >= 0 || gridSignedIdx >= 0,
+          hasGridExport: gridExpIdx >= 0 || gridSignedIdx >= 0,
+          hasHome: homeTotalIdx >= 0 || homeUsedIdx >= 0,
+          hasHomeUsed: homeUsedIdx >= 0,
+          hasHomeCharged: homeChargedIdx >= 0,
+          homeIsTotal: homeTotalIdx >= 0 && info.tesla,
+          hasSolar: solarIdx >= 0,
+          warnings: warnings,
+          kwhPerDay: perDay
+        }
+      }
+    };
+  }
+
   function parseUsageCsvs(fileTexts) {
+    var powerInfo = classifyPowerHeader(fileTexts);
+    if (powerInfo) return parsePowerCsvs(fileTexts, powerInfo);
     var byStart = Object.create(null);
     var rawRows = 0;
     var validRows = 0;
@@ -802,10 +1141,48 @@
     });
   }
 
+
+  function fmtKwh(v) {
+    return v.toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " kWh";
+  }
+
+  // Explains how a Tesla app (or other power) export was read: column used, units, interval and totals.
+  function renderPowerNote(stats) {
+    var el = document.getElementById("tbc-power-note");
+    if (!el) return;
+    var p = stats && stats.power;
+    if (!p) { el.hidden = true; el.innerHTML = ""; return; }
+    var t = p.totals;
+    var lines = [];
+    lines.push("<strong>" + esc(p.format) + " detected.</strong> Tariff costs use " + esc(p.usedColumn) + ". Readings are " + esc(p.unitText) + "; each reading is converted to kWh" + (p.kind === "power" ? " (power × " + p.intervalMinutes + " minutes)" : "") + " and grouped into half hours in UK time.");
+    var info = [];
+    if (p.hasGridImport) info.push("Grid imported " + fmtKwh(t.gridImport));
+    if (p.hasGridExport) info.push("Grid exported " + fmtKwh(t.gridExport));
+    if (p.hasHome) info.push((p.homeIsTotal ? "Home total " : "Home ") + fmtKwh(t.home));
+    if (p.hasHomeUsed && p.homeIsTotal) info.push("Home used (excluding charging) " + fmtKwh(t.homeUsed));
+    if (p.hasHomeCharged) info.push("Home charged " + fmtKwh(t.homeCharged));
+    if (p.hasSolar) info.push("Solar generated " + fmtKwh(t.solar));
+    if (info.length) lines.push("Totals for information: " + info.join(" · ") + ".");
+    if (p.hasHomeCharged && t.homeCharged > 0.05) {
+      lines.push("“Home - Total” includes “Home - Charged” (" + fmtKwh(t.homeCharged) + "), which is EV or battery charging at home. Grid charging overnight is normal on an off-peak tariff, so a high night-time grid import is not an error.");
+    }
+    if (p.gapHours > 0.01) lines.push("There are gaps of about " + p.gapHours.toFixed(1) + " hours between readings. The period is measured from the first to the last reading, so gaps count towards the days covered.");
+    var html = lines.map(function (l) { return '<p style="margin:.2rem 0">' + l + "</p>"; }).join("");
+    if (p.warnings.length) {
+      html += '<p style="margin:.35rem 0 0"><strong>Check this data:</strong> ' + p.warnings.map(esc).join(" ") + "</p>";
+      el.className = "tbc-status is-warn";
+    } else {
+      el.className = "tbc-status";
+    }
+    el.innerHTML = html;
+    el.hidden = false;
+  }
+
   function renderAll() {
     var emptyEl = document.getElementById("tbc-empty");
     var popEl = document.getElementById("tbc-populated");
     if (!state.rows.length || !state.stats) {
+      renderPowerNote(null);
       if (emptyEl) emptyEl.hidden = false;
       if (popEl) popEl.hidden = true;
       return;
@@ -826,7 +1203,7 @@
     if (cardsEl) {
       cardsEl.innerHTML = [
         '<div class="cp-card"><span>Period covered</span><b>' + stats.daysCovered.toFixed(1) + ' days</b><small>' + esc(stats.startDate) + ' to ' + esc(stats.endDate) + '</small></div>',
-        '<div class="cp-card"><span>Total usage</span><b>' + stats.totalKwh.toLocaleString("en-GB", { maximumFractionDigits: 1 }) + ' kWh</b><small>' + dailyKwh.toFixed(1) + ' kWh/day (' + Math.round(annualKwh).toLocaleString("en-GB") + ' kWh/yr est.)</small></div>',
+        '<div class="cp-card"><span>' + (stats.power ? (stats.power.usedGrid ? "Grid import" : "Home usage") : "Total usage") + '</span><b>' + stats.totalKwh.toLocaleString("en-GB", { maximumFractionDigits: 1 }) + ' kWh</b><small>' + dailyKwh.toFixed(1) + ' kWh/day (' + Math.round(annualKwh).toLocaleString("en-GB") + ' kWh/yr est.)</small></div>',
         '<div class="cp-card"><span>Peak share (16:00–19:00)</span><b>' + pattern.peakSharePct.toFixed(1) + '%</b><small>' + pattern.peakKwh.toLocaleString("en-GB", { maximumFractionDigits: 1 }) + ' kWh in evening peak</small></div>'
       ].join("");
     }
@@ -835,12 +1212,18 @@
     if (periodNote) {
       var notes = [];
       if (state.isSample) notes.push("Made-up sample data, not anyone's real usage.");
-      notes.push(stats.uniqueRows.toLocaleString("en-GB") + " " + stats.intervalMinutes + "-minute intervals loaded");
+      if (stats.power) {
+        notes.push(stats.sourceReadings.toLocaleString("en-GB") + " readings at " + stats.power.intervalMinutes + "-minute intervals, grouped into " + stats.uniqueRows.toLocaleString("en-GB") + " half-hour slots (UK time)");
+      } else {
+        notes.push(stats.uniqueRows.toLocaleString("en-GB") + " " + stats.intervalMinutes + "-minute intervals loaded");
+      }
       if (stats.duplicatesRemoved > 0) notes.push(stats.duplicatesRemoved + " duplicate(s) removed");
       if (stats.dstDays.length) notes.push("UK clock-change day handled: " + stats.dstDays.join(", "));
       if (stats.daysCovered < 360) notes.push("Annualised figures scale linearly from " + stats.daysCovered.toFixed(1) + " days — seasonal patterns can skew a part-year estimate.");
       periodNote.textContent = notes.join(" · ");
     }
+
+    renderPowerNote(stats);
 
     var capBreak = document.getElementById("tbc-cap-breakdown");
     if (capBreak) {
@@ -928,6 +1311,7 @@
     var statusEl = document.getElementById("tbc-file-status");
     var parsed = parseUsageCsvs(texts);
     if (!parsed.rows.length) {
+      renderPowerNote(null);
       if (statusEl) {
         statusEl.className = "tbc-status is-err";
         statusEl.textContent = "No valid usage rows found in " + label + ". Check that the file has a timestamp/Start column and a numeric kWh/Consumption column.";
@@ -943,7 +1327,9 @@
     if (statusEl) {
       statusEl.className = "tbc-status";
       statusEl.textContent = (isSample ? "Loaded made-up sample CSV, not anyone's real usage" : "Loaded " + parsed.stats.fileCount + " file(s): " + label) +
-        " — " + parsed.stats.uniqueRows.toLocaleString("en-GB") + " rows (" + parsed.stats.startDate + " to " + parsed.stats.endDate + ")" +
+        " — " + (parsed.stats.power
+          ? parsed.stats.sourceReadings.toLocaleString("en-GB") + " readings grouped into " + parsed.stats.uniqueRows.toLocaleString("en-GB") + " half-hour slots"
+          : parsed.stats.uniqueRows.toLocaleString("en-GB") + " rows") + " (" + parsed.stats.startDate + " to " + parsed.stats.endDate + ")" +
         (parsed.stats.duplicatesRemoved ? ", " + parsed.stats.duplicatesRemoved + " duplicate(s) removed" : "") +
         (parsed.stats.skippedRows ? ", " + parsed.stats.skippedRows + " invalid row(s) skipped" : "") + ".";
     }
@@ -1042,6 +1428,8 @@
 
   window.MBS_TariffChecker = {
     parseUsageCsvs: parseUsageCsvs,
+    computeUsagePattern: computeUsagePattern,
+    fetchAgileForLoadedData: fetchAgileForLoadedData,
     generateSampleCsv: generateSampleCsv,
     compareTariffs: compareTariffs,
     simulateOneBattery: simulateOneBattery,
