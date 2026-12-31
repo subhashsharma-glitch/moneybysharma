@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="../assets/style.css">
 <script src="../assets/main.js" defer></script>
 <script src="../assets/search.js" defer></script>
-<script src="../assets/tariff-comparison.js?v=20261231-2" defer></script>
+<script src="../assets/tariff-comparison.js?v=20261231-3" defer></script>
 <style>
 .tc-tagline{font-size:.88rem;color:#0f4c45;font-weight:700;margin:0 0 .35rem;letter-spacing:.01em}
 .tc-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.15rem;margin:0 0 1.15rem}
@@ -66,7 +66,12 @@
 .tc-cell-in:focus{outline:2px solid #0f4c45;border-color:#0f4c45}
 .tc-net-cell{white-space:nowrap;font-size:.96rem}
 .tc-net-sub{display:block;font-size:.74rem;color:var(--muted);font-weight:400;margin-top:.12rem}
-.tc-row-win{background:#f2faf7}
+.tc-row-win>td{background:#fdf0e2;color:#1a1a1a}
+.tc-row-win>td:first-child{box-shadow:inset 6px 0 0 #d9822b;padding-left:.85rem}
+.tc-row-win .tc-elig,.tc-row-win .tc-net-sub,.tc-row-win .tc-muted{color:#1a1a1a}
+.tc-banner-main{line-height:1.65}
+.tc-winner-pill{display:inline-block;max-width:100%;box-sizing:border-box;vertical-align:baseline;text-wrap:balance;margin:.08em 0;background:#d9822b;color:#1a1a1a;font-weight:700;font-size:1.12em;padding:.08em .4em;border-radius:.65em;box-decoration-break:clone;-webkit-box-decoration-break:clone;overflow-wrap:break-word;line-height:1.5}
+.tc-winner-estimate{color:#1a1a1a;font-family:inherit;font-size:.78em;font-weight:400;white-space:nowrap}
 .tc-muted{color:var(--muted);font-size:.84rem}
 .tc-changes{background:#fafcfb;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:12px;padding:1rem 1.15rem;margin:1.25rem 0}
 .tc-changes h2{margin:0 0 .5rem;font-family:var(--serif);font-size:1.12rem;color:#0f4c45}
@@ -74,6 +79,8 @@
 .tc-changes li{margin:0 0 .5rem;line-height:1.5;font-size:.91rem}
 .tc-note-inline{font-size:.84rem;color:var(--muted);margin:.45rem 0 0}
 footer.site .x-follow .x-ic{color:#1a1a1a}
+.tc-banner [hidden],#tc-app .tc-tbl-wrap[hidden]{display:none!important}
+.tc-empty{background:#e7f2ef;color:#1a1a1a;border:1px dashed #0f4c45;border-radius:10px;padding:1rem;margin:0}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -147,7 +154,8 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 
 <div class="tc-filter-bar" role="radiogroup" aria-label="Tariff contract filter">
 <span class="tc-muted">Show tariffs:</span>
-<label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-all" value="all" checked> All tariffs (variable &amp; fixed)</label>
+<label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-all" value="all" checked> All tariffs</label>
+<label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-fixed" value="fixed"> Fixed only</label>
 <label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-var" value="variable"> Variable (non-fixed) only</label>
 </div>
 
@@ -171,6 +179,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <div class="tc-banner" role="status" aria-live="polite">
 <p class="tc-banner-main" id="tc-result-banner">Loading tariff rates…</p>
 <p class="tc-banner-sub" id="tc-result-sub"></p>
+<button type="button" class="tc-chip tc-chip-orange" id="tc-reset-filters" style="margin-top:.65rem" hidden>Reset filters and show all tariffs</button>
 </div>
 
 <section aria-labelledby="tc-tbl-h">
@@ -197,6 +206,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <tbody id="tc-tbody"></tbody>
 </table>
 </div>
+<p class="tc-empty" id="tc-table-empty" hidden>There are no tariffs to show for this combination of filters. Use the reset button above to see all tariffs.</p>
 </section>
 
 <section class="tc-changes" id="tc-changes-box" aria-labelledby="tc-changes-h">

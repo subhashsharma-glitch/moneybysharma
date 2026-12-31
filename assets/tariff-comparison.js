@@ -105,8 +105,10 @@
     };
   }
 
-  function tariffMatchesFilter(tariff, equipment, variableOnly) {
-    if (variableOnly && tariff.type !== "variable") return false;
+  function tariffMatchesFilter(tariff, equipment, typeFilter) {
+    // Strings select "all", "fixed" or "variable"; booleans keep the earlier variable-only call working.
+    if (typeFilter === true) typeFilter = "variable";
+    if ((typeFilter === "variable" || typeFilter === "fixed") && tariff.type !== typeFilter) return false;
     var req = tariff.requires || [];
     for (var i = 0; i < req.length; i++) {
       if (!equipment[req[i]]) return false;
@@ -132,9 +134,12 @@
     var blendedImportP = dayShare * rates.day + cheapShare * rates.cheap + peakShare * rates.peak;
     var importCostGbp = (importKwh * blendedImportP) / 100;
     var standingCostGbp = (DAYS_PER_YEAR * rates.standing) / 100;
-    var exportRate = (rates.export === null || rates.export === undefined || isNaN(rates.export)) ? 0 : Number(rates.export);
+    var exportMissing = rates.export === null || rates.export === undefined || !isFinite(rates.export);
+    if (exportKwh > 0 && exportMissing) return null;
+    var exportRate = exportMissing ? 0 : Number(rates.export);
     var exportEarnGbp = (exportKwh * exportRate) / 100;
     var netGbp = importCostGbp + standingCostGbp - exportEarnGbp;
+    if (!isFinite(netGbp)) return null;
 
     return {
       importCostGbp: importCostGbp,
@@ -202,6 +207,51 @@
     return sign + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
 
+  function resultSummary(result) {
+    if (!result.cheapest) {
+      if (!result.rows.length) {
+        return {
+          headline: "No tariffs match the filters you've chosen",
+          sub: "Try showing all tariffs, or change the equipment you've ticked. Resetting the filters will keep your usage figures.",
+          empty: true
+        };
+      }
+      return {
+        headline: "We can't work out a yearly cost for these tariffs yet",
+        sub: "The tariffs shown need your supplier's quote. Fill in the missing rates in the table below, or reset the filters to see tariffs with published rates.",
+        empty: true
+      };
+    }
+    var sav = result.savingGbp;
+    var headline;
+    if (sav !== null && sav > 0.5) {
+      headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+        ", estimated saving " + fmtGbp(sav) + " a year compared with your current tariff";
+    } else if (sav !== null && sav <= 0.5) {
+      headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+        " (" + fmtGbp(result.cheapest.netGbp) + "/yr — similar to or no cheaper than your current tariff)";
+    } else {
+      headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+        " (" + fmtGbp(result.cheapest.netGbp) + "/yr)";
+    }
+    var name = result.cheapest.tariff.name;
+    var estimatedName = /\s*\(estimate\)\s*$/i.test(name);
+    var displayName = estimatedName ? name.replace(/\s*\(estimate\)\s*$/i, "") : name;
+    var prefix = "Cheapest for you here: ";
+    return {
+      headline: headline, sub: "", empty: false,
+      prefix: prefix, name: displayName, estimated: estimatedName,
+      suffix: headline.slice((prefix + name).length)
+    };
+  }
+
+  function winnerNameHtml(name) {
+    var estimated = /\s*\(estimate\)\s*$/i.test(name);
+    var base = estimated ? name.replace(/\s*\(estimate\)\s*$/i, "") : name;
+    return '<span class="tc-winner-pill">' + escapeHtml(base) + '</span>' +
+      (estimated ? ' <span class="tc-winner-estimate">(estimate)</span>' : "");
+  }
+
   function fmtDateUk(iso) {
     if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
     var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -232,7 +282,7 @@
       todayIso: todayIso,
       region: "_M",
       equipment: { ev: false, solar: false, battery: false, heatpump: false },
-      variableOnly: false,
+      typeFilter: "all",
       usage: { importKwh: 2700, exportKwh: 0, cheapPct: 15, peakPct: 20 },
       userEditedUsage: false,
       currentTariffId: "ofgem-svt",
@@ -253,7 +303,11 @@
       eqHp: document.getElementById("tc-eq-hp"),
       fluxHint: document.getElementById("tc-flux-hint"),
       filterAll: document.getElementById("tc-filter-all"),
+      filterFixed: document.getElementById("tc-filter-fixed"),
       filterVar: document.getElementById("tc-filter-var"),
+      resetFilters: document.getElementById("tc-reset-filters"),
+      tableWrap: document.querySelector(".tc-tbl-wrap"),
+      tableEmpty: document.getElementById("tc-table-empty"),
       importKwh: document.getElementById("tc-import"),
       exportKwh: document.getElementById("tc-export"),
       cheapPct: document.getElementById("tc-cheap-pct"),
@@ -380,6 +434,33 @@
       }
     }
 
+    function renderSummary(result) {
+      var summary = resultSummary(result);
+      els.banner.textContent = "";
+      if (summary.empty) {
+        els.banner.textContent = summary.headline;
+      } else {
+        els.banner.insertAdjacentHTML("beforeend",
+          escapeHtml(summary.prefix) + winnerNameHtml(result.cheapest.tariff.name) + escapeHtml(summary.suffix));
+      }
+      els.resetFilters.hidden = !summary.empty;
+      els.tableWrap.hidden = result.rows.length === 0;
+      els.tableEmpty.hidden = result.rows.length !== 0;
+      if (summary.empty) {
+        els.bannerSub.textContent = summary.sub;
+        return;
+      }
+      var subParts = [
+        "Estimated net cost " + fmtGbp(result.cheapest.netGbp) + "/yr in " + state.data.regions[state.region] +
+        " (" + state.usage.importKwh.toLocaleString("en-GB") + " kWh import" +
+        (state.usage.exportKwh > 0 ? ", " + state.usage.exportKwh.toLocaleString("en-GB") + " kWh export" : "") + ")."
+      ];
+      if (result.cheapestAny && result.cheapestAny.paused && result.cheapestAny.netGbp < result.cheapest.netGbp) {
+        subParts.push(result.cheapestAny.tariff.name + " models lower at " + fmtGbp(result.cheapestAny.netGbp) + "/yr, but is currently paused for new sign-ups.");
+      }
+      els.bannerSub.textContent = subParts.join(" ");
+    }
+
     function render() {
       if (!state.rateSet) return;
 
@@ -394,7 +475,7 @@
         state.usage,
         state.currentRates,
         state.equipment,
-        state.variableOnly
+        state.typeFilter
       );
 
       // Update current tariff summary
@@ -407,35 +488,7 @@
         els.curSummary.textContent = "Enter all current tariff rates to calculate your estimated saving.";
       }
 
-      // Headline result banner
-      if (result.cheapest) {
-        var sav = result.savingGbp;
-        var headline = "";
-        if (sav !== null && sav > 0.5) {
-          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
-            ", estimated saving " + fmtGbp(sav) + " a year compared with your current tariff";
-        } else if (sav !== null && sav <= 0.5) {
-          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
-            " (" + fmtGbp(result.cheapest.netGbp) + "/yr — similar to or no cheaper than your current tariff)";
-        } else {
-          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
-            " (" + fmtGbp(result.cheapest.netGbp) + "/yr)";
-        }
-        els.banner.textContent = headline;
-
-        var subParts = [
-          "Estimated net cost " + fmtGbp(result.cheapest.netGbp) + "/yr in " + state.data.regions[state.region] +
-          " (" + state.usage.importKwh.toLocaleString("en-GB") + " kWh import" +
-          (state.usage.exportKwh > 0 ? ", " + state.usage.exportKwh.toLocaleString("en-GB") + " kWh export" : "") + ")."
-        ];
-        if (result.cheapestAny && result.cheapestAny.paused && result.cheapestAny.netGbp < result.cheapest.netGbp) {
-          subParts.push(result.cheapestAny.tariff.name + " models lower at " + fmtGbp(result.cheapestAny.netGbp) + "/yr, but is currently paused for new sign-ups.");
-        }
-        els.bannerSub.textContent = subParts.join(" ");
-      } else {
-        els.banner.textContent = "No tariffs match your current filter.";
-        els.bannerSub.textContent = "";
-      }
+      renderSummary(result);
 
       // Toggle reset button
       els.resetOverrides.hidden = Object.keys(state.overrides).length === 0;
@@ -475,7 +528,7 @@
 
         return '<tr class="' + (isBestOpen ? 'tc-row-win' : '') + '">' +
           '<td class="tc-name-cell">' +
-            '<div class="tc-tname">' + escapeHtml(t.name) + '</div>' +
+            '<div class="tc-tname" data-name="' + escapeHtml(t.name) + '">' + (isBestOpen ? winnerNameHtml(t.name) : escapeHtml(t.name)) + '</div>' +
             '<div class="tc-badges">' + badges.join(" ") + '</div>' +
             '<div class="tc-elig">' + escapeHtml(t.eligibility + expNote) + ' ' +
               '<a href="' + escapeHtml(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source<span class="sr sr-nt"> (opens in new tab)</span></a>' +
@@ -527,12 +580,29 @@
       render();
     });
 
-    els.filterAll.addEventListener("change", function () {
-      state.variableOnly = false;
-      render();
+    [els.filterAll, els.filterFixed, els.filterVar].forEach(function (radio) {
+      radio.addEventListener("change", function () {
+        if (!radio.checked) return;
+        state.typeFilter = radio.value;
+        render();
+      });
     });
-    els.filterVar.addEventListener("change", function () {
-      state.variableOnly = true;
+
+    els.resetFilters.addEventListener("click", function () {
+      state.typeFilter = "all";
+      els.filterAll.checked = true;
+      els.filterFixed.checked = false;
+      els.filterVar.checked = false;
+      // If edited rates leave nothing to compare, restore the published rates too.
+      var result = compareTariffs(state.rateSet.tariffs, state.region, state.overrides,
+        state.usage, state.currentRates, state.equipment, "all");
+      if (!result.cheapest && Object.keys(state.overrides).length) state.overrides = {};
+      result = compareTariffs(state.rateSet.tariffs, state.region, state.overrides,
+        state.usage, state.currentRates, state.equipment, "all");
+      if (!result.cheapest) {
+        state.equipment = { ev: false, solar: false, battery: false, heatpump: false };
+        [els.eqEv, els.eqSolar, els.eqBattery, els.eqHp].forEach(function (cb) { cb.checked = false; });
+      }
       render();
     });
 
@@ -616,7 +686,7 @@
       // Recalculate net cost cell + banner without replacing focus!
       var result = compareTariffs(
         state.rateSet.tariffs, state.region, state.overrides, state.usage,
-        state.currentRates, state.equipment, state.variableOnly
+        state.currentRates, state.equipment, state.typeFilter
       );
       var rowObj = result.rows.find(function (r) { return r.tariff.id === id; });
       var tr = inp.closest("tr");
@@ -630,11 +700,26 @@
             : '<span class="tc-muted">Enter quote</span>';
         }
       }
-      if (result.cheapest) {
-        var sav = result.savingGbp;
-        els.banner.textContent = (sav !== null && sav > 0.5)
-          ? "Cheapest for you here: " + result.cheapest.tariff.name + ", estimated saving " + fmtGbp(sav) + " a year compared with your current tariff"
-          : "Cheapest for you here: " + result.cheapest.tariff.name + " (" + fmtGbp(result.cheapest.netGbp) + "/yr)";
+      renderSummary(result);
+      var cheapestId = result.cheapest ? result.cheapest.tariff.id : null;
+      var tableRows = els.tbody.querySelectorAll("tr");
+      for (var i = 0; i < tableRows.length; i++) {
+        var rowEl = tableRows[i];
+        var firstInput = rowEl.querySelector(".tc-cell-in");
+        if (!firstInput) continue;
+        var isCheapest = firstInput.getAttribute("data-id") === cheapestId;
+        rowEl.classList.toggle("tc-row-win", isCheapest);
+        var nameEl = rowEl.querySelector(".tc-tname");
+        if (nameEl) {
+          var fullName = nameEl.getAttribute("data-name");
+          nameEl.innerHTML = isCheapest ? winnerNameHtml(fullName) : escapeHtml(fullName);
+        }
+        var winBadge = rowEl.querySelector(".tc-badge-win");
+        if (isCheapest && !winBadge) {
+          rowEl.querySelector(".tc-badges").insertAdjacentHTML("afterbegin", '<span class="tc-badge tc-badge-win">Cheapest open</span> ');
+        } else if (!isCheapest && winBadge) {
+          winBadge.remove();
+        }
       }
       els.resetOverrides.hidden = Object.keys(state.overrides).length === 0;
     });
@@ -709,6 +794,7 @@
     presetForEquipment: presetForEquipment,
     tariffMatchesFilter: tariffMatchesFilter,
     computeAnnualCost: computeAnnualCost,
-    compareTariffs: compareTariffs
+    compareTariffs: compareTariffs,
+    resultSummary: resultSummary
   };
 });
