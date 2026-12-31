@@ -281,6 +281,16 @@ _c32_lis = "\n".join(
     f'<li><a class="card" href="/calculators/{fn.rsplit("/",1)[-1]}"><span class="cc-pic">{_CP_PIC[_CP_CHART[k][0]]}</span><h2>{name}</h2><p>{blurb}</p><span class="tag">{_CP_CHART[k][1]} · table · link to share</span></a></li>'
     for fn, name, blurb, k in _C32_INDEX_ITEMS
 )
+# Standalone calculators listed on the index but not generated from guide pages.
+_C32_EXTRA_INDEX_CARDS = [
+    '<li><a class="card" href="/calculators/solar-battery.html"><span class="cc-pic"><svg viewBox="0 0 120 50" aria-hidden="true"><rect x="6" y="30" width="12" height="16" fill="#0f4c45"/><rect x="24" y="20" width="12" height="26" fill="#0f4c45"/><rect x="42" y="10" width="12" height="36" fill="#0f4c45"/><rect x="60" y="8" width="12" height="38" fill="#0f4c45"/><rect x="78" y="18" width="12" height="28" fill="#0f4c45"/><rect x="96" y="28" width="12" height="18" fill="#0f4c45"/><rect x="42" y="4" width="12" height="6" fill="#d9822b"/><rect x="60" y="2" width="12" height="6" fill="#d9822b"/><rect x="78" y="12" width="12" height="6" fill="#d9822b"/></svg></span><h2 id="s-solar-battery">Solar + battery</h2><p>Estimate solar generation, self-consumption, export, yearly saving and simple payback for solar panels, a home battery, and solar + battery.</p><span class="tag">Monthly bars · table · link to share</span></a></li>',
+    '<li><a class="card" href="/calculators/tariff-comparison.html"><span class="cc-pic"><svg viewBox="0 0 120 50" aria-hidden="true"><rect x="10" y="28" width="16" height="18" fill="#0f4c45"/><rect x="34" y="18" width="16" height="28" fill="#0f4c45"/><rect x="58" y="10" width="16" height="36" fill="#d9822b"/><rect x="82" y="22" width="16" height="24" fill="#0f4c45"/></svg></span><h2 id="s-tariff-comparison">Electricity tariff comparison</h2><p>Compare UK electricity tariffs by region, equipment (EV, solar, battery, heat pump) and export earnings with just a few inputs.</p><span class="tag">Region · export · fixed filter</span></a></li>',
+    '<li><a class="card" href="/calculators/tariff-battery-checker.html"><span class="cc-pic"><svg viewBox="0 0 120 50" aria-hidden="true"><rect x="6" y="32" width="10" height="14" fill="#0f4c45"/><rect x="20" y="24" width="10" height="22" fill="#0f4c45"/><rect x="34" y="28" width="10" height="18" fill="#0f4c45"/><rect x="48" y="18" width="10" height="28" fill="#0f4c45"/><rect x="62" y="10" width="10" height="36" fill="#d9822b"/><rect x="76" y="8" width="10" height="38" fill="#d9822b"/><rect x="90" y="20" width="10" height="26" fill="#0f4c45"/><rect x="104" y="30" width="10" height="16" fill="#0f4c45"/></svg></span><h2 id="s-tariff-battery-checker">Tariff &amp; battery checker (CSV)</h2><p>Upload your half-hourly or hourly usage CSV to compare five UK tariffs — including historical Agile — and simulate battery sizes.</p><span class="tag">CSV upload · battery sizes</span></a></li>',
+]
+_c32_lines = _c32_lis.splitlines()
+_c32_at = next((i + 1 for i, line in enumerate(_c32_lines) if 'href="/calculators/home-battery.html"' in line), len(_c32_lines))
+_c32_lines[_c32_at:_c32_at] = _C32_EXTRA_INDEX_CARDS
+_c32_lis = "\n".join(_c32_lines)
 _C32_INDEX = "calculators/index.html"
 pages[_C32_INDEX] = _c32_fix(page(
     _C32_INDEX,
