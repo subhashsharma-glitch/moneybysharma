@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UK Tariff &amp; Battery Checker (CSV) – MoneyBySharma</title>
+<meta name="description" content="Compare UK electricity tariffs (Ofgem price cap, Economy 7, Intelligent Go-style, Cosy and historical Agile) and simulate home battery sizes from your own usage CSV. 100% client-side, information only.">
+<meta name="theme-color" content="#0f4c45">
+<link rel="canonical" href="https://moneybysharma.co.uk/calculators/tariff-battery-checker.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MoneyBySharma"><meta property="og:title" content="UK Tariff &amp; Battery Checker (CSV) – MoneyBySharma"><meta property="og:description" content="Compare UK electricity tariffs and simulate home battery sizes from your own half-hourly or hourly usage CSV. 100% client-side, information only."><meta property="og:url" content="https://moneybysharma.co.uk/calculators/tariff-battery-checker.html"><meta property="og:image" content="https://moneybysharma.co.uk/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@moneybysharma"><meta name="twitter:creator" content="@moneybysharma"><meta name="twitter:title" content="UK Tariff &amp; Battery Checker (CSV) – MoneyBySharma"><meta name="twitter:description" content="Compare UK electricity tariffs and simulate home battery sizes from your own usage CSV. 100% client-side, information only."><meta name="twitter:image" content="https://moneybysharma.co.uk/assets/og-square.png"><meta name="twitter:image:alt" content="MoneyBySharma logo">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MoneyBySharma">
+<script src="/assets/pwa.js" defer></script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/calc.js" defer></script>
+<script src="../assets/tariff-battery-checker.js?v=20261231-1" defer></script>
+<style>
+.tbc-privacy{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:var(--radius);padding:.85rem 1rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.5}
+.tbc-privacy strong{color:#0f4c45}
+.tbc-drop{border:2px dashed #0f4c45;border-radius:12px;background:#e7f2ef;padding:1.25rem 1rem;text-align:center;cursor:pointer;transition:background .15s,border-color .15s;margin:0 0 .85rem}
+.tbc-drop:hover,.tbc-drop.is-over{background:#d4ebe5;border-color:#d9822b}
+.tbc-drop p{margin:.3rem 0}
+.tbc-drop-title{font-family:var(--serif);font-size:1.08rem;font-weight:700;color:#0f4c45}
+.tbc-file-input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.tbc-btn-orange{background:#d9822b !important;color:#1a1a1a !important;border:1px solid #b86a1e !important;font-weight:700}
+.tbc-btn-orange:hover{background:#c97522 !important;color:#1a1a1a !important}
+.tbc-btn-sec{background:#e7f2ef !important;color:#1a1a1a !important;border:1px solid #0f4c45 !important;font-weight:700}
+.tbc-btn-sec:hover{background:#d4ebe5 !important;color:#1a1a1a !important}
+.tbc-status{font-size:.86rem;padding:.6rem .75rem;border-radius:8px;margin:.6rem 0;line-height:1.45;background:#e7f2ef;color:#1a1a1a;border-left:4px solid #0f4c45}
+.tbc-status.is-warn{background:#fdf3e7;border-left-color:#d9822b}
+.tbc-status.is-err{background:#fdecec;border-left-color:#a61c1c}
+.tbc-badge{display:inline-block;font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;background:#e7f2ef;color:#0f4c45;white-space:nowrap;margin-top:.2rem}
+.tbc-badge-ex{background:#d9822b;color:#1a1a1a}
+.tbc-grid-2{display:grid;gap:.65rem;grid-template-columns:1fr}
+@media(min-width:520px){.tbc-grid-2{grid-template-columns:1fr 1fr}}
+.tbc-rate-group{border:1px solid var(--line);border-radius:10px;padding:.75rem .85rem;margin:.65rem 0;background:#fafcfb}
+.tbc-rate-group h3{margin:0 0 .4rem;font-size:.98rem;color:#0f4c45;font-family:var(--serif)}
+.tbc-rate-group .cp-f{margin:0 0 .55rem}
+.tbc-rate-group input,.tbc-rate-group select{max-width:100%;width:100%;box-sizing:border-box}
+.tbc-highlight-row{background:#e7f2ef;font-weight:600}
+.tbc-chart-wrap{width:100%;overflow:hidden;margin:.6rem 0 .4rem}
+.tbc-chart-wrap svg{display:block;width:100%;height:auto;max-width:100%}
+.tbc-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-size:.83rem;color:var(--muted);margin:.3rem 0 .9rem;padding:0;list-style:none}
+.tbc-legend li{display:flex;align-items:center;gap:.35rem}
+.tbc-swatch{display:inline-block;width:12px;height:12px;border-radius:2px}
+.tbc-code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.8rem;background:#f2f6f5;padding:.45rem .6rem;border-radius:6px;overflow-x:auto;display:block;margin:.35rem 0;color:#1a1a1a;white-space:pre}
+.tbc-agile-bar{display:flex;flex-wrap:wrap;gap:.5rem;align-items:flex-end;margin:.45rem 0 .6rem}
+.tbc-agile-bar>div{flex:1 1 180px;min-width:0}
+.tbc-agile-bar button{flex:0 0 auto}
+.tbc-empty{padding:1.5rem 1rem;text-align:center;background:#fafcfb;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
+.tbc-tbl td,.tbc-tbl th{white-space:nowrap;padding:.52rem .55rem;font-size:.9rem}
+.tbc-tbl td.tbc-wrap,.tbc-tbl th.tbc-wrap{white-space:normal;min-width:150px}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html" aria-label="MoneyBySharma home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f4c45"/><path d="M8 22V11l8 7 8-7v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#d9822b"/></svg><span>Money<span class="by">By</span>Sharma</span></a>
+<a class="hs-toggle" href="../search.html" aria-label="Search the site" aria-controls="hs" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="main" id="nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../gilts-hub.html">Gilts</a></li><li><a href="../calculators/index.html" aria-current=page>Calculators</a></li><li><a href="../trackers/index.html">Trackers</a></li><li><a href="../home-battery-hub.html">Home battery</a></li><li><a href="../ev-hub.html">EV</a></li><li><a href="../kids-corner/pocket-town/#map">Kids Corner</a></li></ul></nav>
+<form class="hs" id="hs" role="search" action="../search.html" method="get"><div class="hs-row"><label class="sr" for="hs-q">Search MoneyBySharma</label><svg width="16" height="16" class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hs-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site"><kbd aria-hidden="true">/</kbd><button class="hs-go" type="submit">Search</button></div></form></div></header>
+<main id="main"><div class="page-head"><div class="wrap"><div class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Calculators</a> › Tariff and battery checker</div><h1>UK tariff and battery checker (CSV)</h1><p>Upload your half-hourly or hourly electricity usage CSV to compare UK tariffs — including Ofgem price-cap rates, Economy 7, Intelligent Go-style overnight, Cosy and historical Agile — and simulate home battery sizes.</p></div></div>
+<div class="wrap">
+<div class="cp-short"><h2>How this checker works</h2><p>Load one or more electricity usage CSV files (for example from your Octopus Energy account or a smart-meter export). The page calculates what those exact readings would have cost on five UK tariff types, shows your average half-hourly usage pattern and peak-hours share, and estimates the extra yearly saving and simple payback of adding a 5, 10, 13.5, 20 kWh or custom home battery.</p></div>
+
+<div class="tbc-privacy" role="note" aria-label="Privacy and client-side processing">
+<p style="margin:0 0 .35rem"><strong>100% client-side — your usage file never leaves your browser.</strong> There are no file uploads, nothing is stored beyond this browser session (no cookies or localStorage of your usage), and no third-party CDNs, scripts or tracking.</p>
+<p style="margin:0"><strong>Optional Agile price lookup:</strong> if you choose to load historical Agile Octopus prices, your browser requests public half-hourly rates directly from Octopus Energy's public API (<code>api.octopus.energy</code>, no API key). Only your chosen UK electricity region and date range are sent — your usage data is never sent.</p>
+</div>
+
+<p class="cp-figs">Tariff figures checked 31 December 2026 (Ofgem price cap Q2 2026–Q1 2027 and Octopus Energy public API). Battery cost defaults checked 30 December 2026. Every rate and standing charge is editable.</p>
+
+<section class="cp-grid" id="calc" aria-label="Tariff and battery checker">
+<form class="cp-in" id="tbc-form" novalidate>
+<h2>1. Load your usage CSV</h2>
+<div class="tbc-drop" id="tbc-drop" tabindex="0" role="button" aria-label="Drop CSV files here or choose files from your device">
+<p class="tbc-drop-title">Drop CSV file(s) here or click to choose</p>
+<p class="cp-hint" style="margin:.2rem 0 0">Accepts multiple files covering several months. Duplicates are removed automatically.</p>
+<input class="tbc-file-input" id="tbc-files" type="file" accept=".csv,text/csv,text/plain" multiple>
+</div>
+
+<div class="cp-btns" style="margin-top:.4rem;margin-bottom:.7rem">
+<button class="btn tbc-btn-orange" type="button" id="tbc-load-sample">Load sample (4 mos)</button>
+<button class="btn tbc-btn-sec" type="button" id="tbc-download-sample">Download sample CSV</button>
+</div>
+<p class="cp-hint" style="margin:0 0 .6rem">The sample covers 1 September to 31 December 2026 (5,858 half-hourly rows, including the October BST/GMT clock change). It is synthetic example data, not anyone's real usage.</p>
+
+<div class="tbc-status" id="tbc-file-status" aria-live="polite">No CSV loaded yet. Drop your file(s) above or click <strong>Load sample data</strong> to try the checker.</div>
+
+<details class="cp-adv">
+<summary>Supported CSV formats</summary>
+<p class="cp-hint"><strong>1. Octopus Energy consumption CSV download:</strong></p>
+<code class="tbc-code">Consumption (kWh), Start, End
+0.142, 2026-10-25T00:30:00+01:00, 2026-10-25T01:00:00+01:00
+0.135, 2026-10-25T01:00:00+01:00, 2026-10-25T01:30:00+01:00
+0.128, 2026-10-25T01:00:00+00:00, 2026-10-25T01:30:00+00:00</code>
+<p class="cp-hint"><strong>2. Generic timestamp and kWh CSV (half-hourly or hourly):</strong></p>
+<code class="tbc-code">timestamp,kWh
+2026-10-01T00:00:00+01:00,0.14
+2026-10-01T00:30:00+01:00,0.13</code>
+<p class="cp-hint">Timestamps with UTC offsets (<code>Z</code>, <code>+00:00</code>, <code>+01:00</code>) are read directly. Timestamps without an offset are treated as UK local time (Europe/London), including the repeated 01:00–01:59 hour on the autumn clock-change Sunday.</p>
+</details>
+
+<h2 style="margin-top:1rem">2. Region &amp; Agile historical prices</h2>
+<div class="tbc-agile-bar">
+<div class="cp-f" style="margin:0">
+<label for="tbc-region">UK electricity region (DNO A–P)</label>
+<select id="tbc-region" style="max-width:100%;width:100%">
+<option value="A">A – Eastern England</option>
+<option value="B">B – East Midlands</option>
+<option value="C" selected>C – London</option>
+<option value="D">D – Merseyside &amp; Northern Wales</option>
+<option value="E">E – West Midlands</option>
+<option value="F">F – North Eastern England</option>
+<option value="G">G – North Western England</option>
+<option value="H">H – Southern England</option>
+<option value="J">J – South Eastern England</option>
+<option value="K">K – South Wales</option>
+<option value="L">L – South Western England</option>
+<option value="M">M – Yorkshire</option>
+<option value="N">N – Southern Scotland</option>
+<option value="P">P – Northern Scotland</option>
+</select>
+</div>
+<button class="btn tbc-btn-sec" type="button" id="tbc-fetch-agile">Fetch Agile prices</button>
+</div>
+<div class="tbc-status" id="tbc-agile-status" aria-live="polite">Agile historical prices will be fetched for your uploaded date range when you load data or click <strong>Fetch Agile prices</strong>.</div>
+
+<h2 style="margin-top:1rem">3. Battery simulation settings</h2>
+<div class="cp-f">
+<label for="tbc-bat-tariff">Tariff used with the battery</label>
+<p class="cp-hint">The battery charges in this tariff's cheap window and discharges at higher-rate times.</p>
+<select id="tbc-bat-tariff" style="max-width:100%;width:100%">
+<option value="iog" selected>Intelligent Go-style overnight (23:30–05:30)</option>
+<option value="eco7">Economy 7 (night window)</option>
+<option value="cosy">Cosy Octopus (3 cheap windows)</option>
+<option value="agile">Agile Octopus (cheapest daily slots)</option>
+</select>
+</div>
+<div class="tbc-grid-2">
+<div class="cp-f">
+<label for="tbc-bat-eff">Round-trip efficiency (%)</label>
+<input id="tbc-bat-eff" type="number" min="50" max="100" step="1" value="90">
+</div>
+<div class="cp-f">
+<label for="tbc-bat-kw">Max charge/discharge (kW)</label>
+<input id="tbc-bat-kw" type="number" min="1" max="20" step="0.1" value="5.0">
+</div>
+</div>
+<div class="tbc-grid-2">
+<div class="cp-f">
+<label for="tbc-bat-custom">Custom battery size (kWh)</label>
+<input id="tbc-bat-custom" type="number" min="1" max="100" step="0.5" value="15">
+</div>
+<div class="cp-f">
+<label for="tbc-bat-custom-cost">Custom cost override (£, optional)</label>
+<input id="tbc-bat-custom-cost" type="number" min="0" step="1" placeholder="Auto (£443/kWh + £2,000)">
+</div>
+</div>
+
+<details class="cp-adv" id="tbc-rates-details">
+<summary>Edit all tariff rates &amp; standing charges</summary>
+<p class="cp-hint">Every figure below is editable. Standard variable rates switch automatically by date across Ofgem price-cap quarters.</p>
+
+<div class="tbc-rate-group">
+<h3>Standard variable (Ofgem price cap) <span class="tbc-badge">Verified</span></h3>
+<p class="cp-hint">GB Direct Debit averages from Ofgem (checked 31 Dec 2026). 0% VAT applies to domestic electricity from 1 Oct 2026 to 30 Jun 2027.</p>
+<div class="tbc-grid-2">
+<div class="cp-f"><label for="tbc-svt-q2-u">Apr–Jun 2026 unit (p/kWh)</label><input id="tbc-svt-q2-u" type="number" step="0.01" min="0" value="24.67"></div>
+<div class="cp-f"><label for="tbc-svt-q2-s">Apr–Jun 2026 standing (p/day)</label><input id="tbc-svt-q2-s" type="number" step="0.01" min="0" value="57.21"></div>
+<div class="cp-f"><label for="tbc-svt-q3-u">Jul–Sep 2026 unit (p/kWh)</label><input id="tbc-svt-q3-u" type="number" step="0.01" min="0" value="26.11"></div>
+<div class="cp-f"><label for="tbc-svt-q3-s">Jul–Sep 2026 standing (p/day)</label><input id="tbc-svt-q3-s" type="number" step="0.01" min="0" value="57.19"></div>
+<div class="cp-f"><label for="tbc-svt-q4-u">Oct–Dec 2026 unit (p/kWh)</label><input id="tbc-svt-q4-u" type="number" step="0.01" min="0" value="26.32"></div>
+<div class="cp-f"><label for="tbc-svt-q4-s">Oct–Dec 2026 standing (p/day)</label><input id="tbc-svt-q4-s" type="number" step="0.01" min="0" value="54.83"></div>
+<div class="cp-f"><label for="tbc-svt-q1-u">Jan–Mar 2027 unit (p/kWh)</label><input id="tbc-svt-q1-u" type="number" step="0.01" min="0" value="32.69"></div>
+<div class="cp-f"><label for="tbc-svt-q1-s">Jan–Mar 2027 standing (p/day)</label><input id="tbc-svt-q1-s" type="number" step="0.01" min="0" value="54.77"></div>
+</div>
+</div>
+
+<div class="tbc-rate-group">
+<h3>Economy 7 <span class="tbc-badge tbc-badge-ex">Example</span></h3>
+<p class="cp-hint">Example rates — Economy 7 prices and exact 7-hour night windows vary by supplier, region and meter.</p>
+<div class="tbc-grid-2">
+<div class="cp-f"><label for="tbc-eco7-night">Night rate (p/kWh)</label><input id="tbc-eco7-night" type="number" step="0.01" min="0" value="14.00"></div>
+<div class="cp-f"><label for="tbc-eco7-day">Day rate (p/kWh)</label><input id="tbc-eco7-day" type="number" step="0.01" min="0" value="32.00"></div>
+<div class="cp-f"><label for="tbc-eco7-sc">Standing charge (p/day)</label><input id="tbc-eco7-sc" type="number" step="0.01" min="0" value="55.00"></div>
+<div class="cp-f"><label for="tbc-eco7-win">Night window (UK local)</label>
+<select id="tbc-eco7-win"><option value="0030-0730" selected>00:30–07:30 (7 hrs)</option><option value="0000-0700">00:00–07:00 (7 hrs)</option></select></div>
+</div>
+</div>
+
+<div class="tbc-rate-group">
+<h3>Intelligent Go-style overnight <span class="tbc-badge">Published example</span></h3>
+<p class="cp-hint">Defaults from Octopus Energy <code>IOG-SMB-VAR-26-11-04</code> Region F (checked 31 Dec 2026). Rates vary by region and supplier; edit to match your own quote.</p>
+<div class="tbc-grid-2">
+<div class="cp-f"><label for="tbc-iog-cheap">Overnight 23:30–05:30 (p/kWh)</label><input id="tbc-iog-cheap" type="number" step="0.01" min="0" value="9.90"></div>
+<div class="cp-f"><label for="tbc-iog-day">Day 05:30–23:30 (p/kWh)</label><input id="tbc-iog-day" type="number" step="0.01" min="0" value="32.88"></div>
+<div class="cp-f"><label for="tbc-iog-sc">Standing charge (p/day)</label><input id="tbc-iog-sc" type="number" step="0.01" min="0" value="60.97"></div>
+</div>
+</div>
+
+<div class="tbc-rate-group">
+<h3>Cosy Octopus <span class="tbc-badge">Published example</span></h3>
+<p class="cp-hint">Defaults from Octopus Energy <code>COSY-22-12-08</code> Region F (checked 31 Dec 2026). Cheap windows: 04:00–07:00, 13:00–16:00, 22:00–00:00. Peak: 16:00–19:00.</p>
+<div class="tbc-grid-2">
+<div class="cp-f"><label for="tbc-cosy-cheap">Cosy cheap windows (p/kWh)</label><input id="tbc-cosy-cheap" type="number" step="0.01" min="0" value="13.52"></div>
+<div class="cp-f"><label for="tbc-cosy-std">Standard hours (p/kWh)</label><input id="tbc-cosy-std" type="number" step="0.01" min="0" value="27.56"></div>
+<div class="cp-f"><label for="tbc-cosy-peak">Peak 16:00–19:00 (p/kWh)</label><input id="tbc-cosy-peak" type="number" step="0.01" min="0" value="41.34"></div>
+<div class="cp-f"><label for="tbc-cosy-sc">Standing charge (p/day)</label><input id="tbc-cosy-sc" type="number" step="0.01" min="0" value="60.70"></div>
+</div>
+</div>
+
+<div class="tbc-rate-group">
+<h3>Agile Octopus (API + editable fallback)</h3>
+<p class="cp-hint">When historical prices load from Octopus's API, each half-hour uses its real published rate. Standing charge updates from the API and remains editable; fallback rate applies only if API prices are unavailable.</p>
+<div class="tbc-grid-2">
+<div class="cp-f"><label for="tbc-agile-sc">Standing charge (p/day)</label><input id="tbc-agile-sc" type="number" step="0.01" min="0" value="37.65"></div>
+<div class="cp-f"><label for="tbc-agile-fb">Fallback avg rate (p/kWh, example)</label><input id="tbc-agile-fb" type="number" step="0.01" min="0" value="24.00"></div>
+</div>
+</div>
+
+<div class="cp-btns">
+<button class="btn tbc-btn-sec" type="button" id="tbc-reset-rates">Reset rates to defaults</button>
+</div>
+</details>
+</form>
+
+<div class="cp-out" id="tbc-results" aria-live="polite">
+<div class="tbc-empty" id="tbc-empty">
+<h2 style="margin-top:0">Your results will appear here</h2>
+<p>Upload one or more electricity usage CSV files on the left, or click <strong>Load sample data (4 months)</strong> to see a worked example.</p>
+</div>
+
+<div id="tbc-populated" hidden>
+<p class="cp-label">Uploaded usage summary</p>
+<div class="cp-cards" id="tbc-summary-cards"></div>
+<p class="cp-hint" id="tbc-period-note"></p>
+
+<h2>Tariff comparison (without a battery)</h2>
+<p class="cp-hint" id="tbc-cap-breakdown"></p>
+<div class="table-scroll">
+<table class="tbc-tbl" id="tbc-tariff-table">
+<caption class="sr">Comparison of estimated electricity cost across five UK tariffs</caption>
+<thead><tr><th scope="col" class="tbc-wrap">Tariff</th><th scope="col" class="num">Period cost</th><th scope="col" class="num">Annualised</th><th scope="col" class="num">Avg p/kWh (all-in)</th><th scope="col" class="num">vs Price cap (yr)</th></tr></thead>
+<tbody id="tbc-tariff-tbody"></tbody>
+</table>
+</div>
+<p class="cp-hint" id="tbc-tariff-caveat" style="margin-top:.45rem"></p>
+
+<h2 style="margin-top:1.3rem">Home battery sizing simulation</h2>
+<p class="cp-hint" id="tbc-battery-intro"></p>
+<div class="table-scroll">
+<table class="tbc-tbl" id="tbc-battery-table">
+<caption class="sr">Estimated annualised saving and simple payback by battery size</caption>
+<thead><tr><th scope="col">Size</th><th scope="col" class="num">Est. cost</th><th scope="col" class="num">Period saving</th><th scope="col" class="num">Yearly saving</th><th scope="col" class="num">Payback</th><th scope="col" class="num">Load shifted</th></tr></thead>
+<tbody id="tbc-battery-tbody"></tbody>
+</table>
+</div>
+<p class="cp-hint" style="margin-top:.5rem">Example installed cost uses the same defaults as our <a href="solar-battery.html">Solar + battery calculator</a>: about £443 per kWh based on one Tesla Powerwall 3 with Gateway (£5,975 ÷ 13.5 kWh), plus a one-off £2,000 example installation allowance. Have solar panels too? Try the <a href="solar-battery.html">Solar + battery calculator</a>.</p>
+
+<h2 style="margin-top:1.3rem">Average daily usage pattern (by half hour)</h2>
+<p class="cp-hint" id="tbc-peak-summary"></p>
+<div class="tbc-chart-wrap" id="tbc-chart"></div>
+<ul class="tbc-legend" aria-label="Chart key">
+<li><span class="tbc-swatch" style="background:#0f4c45"></span> Outside peak hours</li>
+<li><span class="tbc-swatch" style="background:#d9822b"></span> Evening peak hours (16:00–19:00 UK local time)</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section class="cp-sec card" style="margin-top:1.3rem" aria-labelledby="tbc-assumptions-h">
+<h2 id="tbc-assumptions-h" style="margin-top:0">Assumptions, defaults and sources</h2>
+<p>All starting figures are <strong>examples or published reference rates</strong> for illustration, not a quote, forecast or supplier endorsement. Every rate and standing charge can be edited above.</p>
+<ul>
+<li><strong>Standard variable (Ofgem price cap):</strong> applies Ofgem's GB Direct Debit average electricity unit rate and standing charge by UK local date — 1 Apr–30 Jun 2026: 24.67p/kWh and 57.21p/day; 1 Jul–30 Sep 2026: 26.11p/kWh and 57.19p/day; 1 Oct–31 Dec 2026: 26.32p/kWh and 54.83p/day; 1 Jan–31 Mar 2027: 32.69p/kWh and 54.77p/day. Domestic electricity is 0% VAT from 1 October 2026 to 30 June 2027. Dates outside these four quarters use the nearest cap period unless you edit the rates. Sources: <a href="https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges" target="_blank" rel="noopener noreferrer">Ofgem – Energy price cap unit rates and standing charges<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-july-and-30-september-2026" target="_blank" rel="noopener noreferrer">Ofgem – Jul–Sep 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-april-and-30-june-2026" target="_blank" rel="noopener noreferrer">Ofgem – Apr–Jun 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a> (all checked 31 December 2026).</li>
+<li><strong>Economy 7 (example):</strong> 14.00p/kWh night (7 hours, default 00:30–07:30 UK local time), 32.00p/kWh day, 55.00p/day standing charge. Clearly labelled example figures — actual Economy 7 rates and night hours depend on your supplier, region and meter.</li>
+<li><strong>Intelligent Go-style overnight (published example):</strong> 9.90p/kWh overnight (23:30–05:30 UK local time), 32.88p/kWh day, 60.97p/day standing charge, taken from Octopus Energy's public API for <code>IOG-SMB-VAR-26-11-04</code> (Region F, checked 31 December 2026). Dynamic extra EV charging slots outside 23:30–05:30 are not modelled because they depend on live smart-charging schedules.</li>
+<li><strong>Cosy Octopus (published example):</strong> 13.52p/kWh in the three cheap windows (04:00–07:00, 13:00–16:00, 22:00–00:00 UK local time), 41.34p/kWh peak (16:00–19:00), 27.56p/kWh standard hours, 60.70p/day standing charge, from Octopus Energy's public API for <code>COSY-22-12-08</code> (Region F, checked 31 December 2026).</li>
+<li><strong>Agile Octopus:</strong> real historical half-hourly import unit rates (including VAT) and standing charge fetched directly in your browser from <a href="https://developer.octopus.energy/rest/reference/" target="_blank" rel="noopener noreferrer">Octopus Energy's public REST API<span class="sr sr-nt"> (opens in new tab)</span></a> for your chosen region (A–P). Product codes covering your dates (such as <code>AGILE-24-10-01</code> or <code>AGILE-24-04-03</code>) are resolved automatically via the API. Hourly CSV rows use the mean of the two matching half-hour Agile rates.</li>
+<li><strong>Default battery cost (example):</strong> hardware is based on one Tesla Powerwall 3 with Gateway, £5,975 ÷ 13.5 kWh ≈ £443 per kWh (<a href="https://www.tesla.com/en_gb/powerwall/get" target="_blank" rel="noopener noreferrer">Tesla's UK Powerwall page<span class="sr sr-nt"> (opens in new tab)</span></a>, checked 30 December 2026). Tesla's price excludes VAT, delivery and installation. This is only a basis for the estimate, not a recommendation. We add an <strong>example installation allowance of £2,000, once</strong> for any battery larger than 0 kWh — the midpoint of the £1,500–£2,500 that EnergyPlus gives for Powerwall 3 installation labour and ancillary hardware (<a href="https://www.energyplus.co.uk/solar/tesla-powerwall-3-installation-cost-uk" target="_blank" rel="noopener noreferrer">EnergyPlus – Tesla Powerwall 3 installation cost UK<span class="sr sr-nt"> (opens in new tab)</span></a>, updated 20 December 2026, checked 30 December 2026). So a 13.5 kWh battery is estimated at £5,975 + £2,000 = £7,975. Delivery is not included, and domestic battery installation is currently zero-rated (0% VAT) until 31 March 2027, then 5%: see <a href="../home-battery-cost-vat-quotes.html#vat">Home battery costs, VAT and what to check in a quote</a>.</li>
+<li><strong>Battery simulation model:</strong> steps chronologically through every interval in your CSV. During cheap windows the battery charges up to its usable capacity (limited by max power in kW), importing <code>charge ÷ efficiency</code> kWh from the grid. Outside cheap windows it discharges to cover your recorded home usage. Battery degradation, export payments, inverter standby losses, and changes in future tariff rates are not included.</li>
+<li><strong>Annualisation caveat:</strong> if your uploaded CSV covers fewer than 365 days, annualised costs and savings scale linearly by <code>365 ÷ days covered</code>. Winter-only data will overstate yearly bills and battery savings; summer-only data will understate them.</li>
+</ul>
+</section>
+
+<p class="related" style="margin:1.5rem 0 1.2rem"><strong>Related:</strong> <a href="solar-battery.html">Solar + battery calculator</a> · <a href="home-battery.html">Home battery payback calculator</a> · <a href="../home-battery-hub.html">Home battery hub</a> · <a href="../home-battery-time-of-use-tariffs.html">Time-of-use tariffs and home batteries</a> · <a href="../energy.html">Energy bills, solar and batteries</a></p>
+
+<p class="hint cp-foot">Information only — not financial advice. The figures are an illustration. This is not a quote, a forecast or a recommendation.</p>
+</div></main>
+<footer class="site"><div class="wrap">
+<div class="ft-cols"><nav class="ft-col" aria-labelledby="ft-h0"><h2 id="ft-h0">Start here</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../guides.html">All guides</a></li><li><a href="../calculators/index.html">Calculators</a></li><li><a href="../search.html">Search the site</a></li><li><a href="../kids-corner/pocket-town/#map">Kids Corner</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h1"><h2 id="ft-h1">Guides by topic</h2><ul><li><a href="../guides.html#everyday-money">Everyday money</a></li><li><a href="../guides.html#borrowing-protection">Borrowing &amp; protection</a></li><li><a href="../guides.html#saving-investing">Saving &amp; investing</a></li><li><a href="../guides.html#home-household">Home &amp; household</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h2"><h2 id="ft-h2">Tools &amp; hubs</h2><ul><li><a href="../calculators/index.html">All calculators</a></li><li><a href="../trackers/index.html">Trackers</a></li><li><a href="../gilts-hub.html">Gilts hub</a></li><li><a href="../home-battery-hub.html">Home battery hub</a></li><li><a href="../ev-hub.html">EV hub</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h3"><h2 id="ft-h3">Learn &amp; resources</h2><ul><li><a href="../how-money-works.html">How money works</a></li><li><a href="../power-of-compounding.html">The power of compounding</a></li><li><a href="../cash-vs-inflation.html">Cash vs inflation</a></li><li><a href="../jargon.html">Jargon buster</a></li><li><a href="../weekly-topics.html">Weekly topics</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../money-matters-cheat-sheet.html">Money Matters cheat sheet</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h4"><h2 id="ft-h4">About MoneyBySharma</h2><ul><li><a href="../about.html">About</a></li><li><a href="../disclaimer.html">Disclaimer</a></li><li><a href="../privacy.html">Privacy (no cookies)</a></li><li><a href="mailto:hello@moneybysharma.co.uk">hello@<wbr>moneybysharma.co.uk</a></li><li><a class="x-follow"  href="https://x.com/moneybysharma" target="_blank" rel="noopener noreferrer"><svg class="x-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow on X <span class="x-h">@moneybysharma</span></span><span class="sr sr-nt"> (opens in new tab)</span></a></li></ul></nav></div>
+<div class="disc"><p style="margin:0"><strong>Information only – not financial advice.</strong> MoneyBySharma gives general information, not regulated financial advice, and is not authorised or regulated by the Financial Conduct Authority (FCA). Do your own research or speak to an FCA-authorised adviser before making decisions. With investments your capital is at risk and you may get back less than you put in. Tax treatment depends on your individual circumstances and may change in future.</p></div>
+<p class="ft-small">© 2026 MoneyBySharma · Plain-English UK money information · Figures checked 12 October 2026 for tax year 2026/27; Budget 2026 changes checked 28 October 2026.</p></div></footer>
+</body></html>
