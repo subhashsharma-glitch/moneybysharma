@@ -30,6 +30,20 @@ if (!files.length && !opts.sample) {
 
 const scriptPath = opts.script || path.join(__dirname, "..", "assets", "tariff-battery-checker.js");
 
+// Use the same default region as the page's selector.
+(function () {
+  if (args.includes("--region")) return;
+  const htmlPath = path.join(__dirname, "..", "calculators", "tariff-battery-checker.html");
+  const html = fs.readFileSync(htmlPath, "utf8");
+  const sel = html.match(/<select[^>]*id="tbc-region"[^>]*>([\s\S]*?)<\/select>/);
+  if (!sel) throw new Error("Region selector not found in " + htmlPath);
+  const options = sel[1].match(/<option[^>]*>/g) || [];
+  const chosen = options.find((o) => /\bselected\b/.test(o)) || options[0];
+  const value = chosen && chosen.match(/value="([^"]+)"/);
+  if (!value) throw new Error("Default region not found in " + htmlPath);
+  opts.region = value[1];
+})();
+
 // Minimal DOM so the page script can run in Node. Inputs are absent, so default rates are used.
 function makeEl(id) {
   return {
@@ -46,6 +60,7 @@ const document = {
   addEventListener() {},
   getElementById(id) {
     if (id === "tbc-region") { elements[id] = elements[id] || makeEl(id); elements[id].value = opts.region; return elements[id]; }
+    if (id === "tbc-agile-sc") { return elements[id] || (elements[id] = makeEl(id)); }
     if (id === "tbc-eco7-win") { elements[id] = elements[id] || makeEl(id); elements[id].value = "0030-0730"; return elements[id]; }
     if (id === "tbc-bat-tariff") { elements[id] = elements[id] || makeEl(id); elements[id].value = "iog"; return elements[id]; }
     return null; // other inputs: the script falls back to its defaults
