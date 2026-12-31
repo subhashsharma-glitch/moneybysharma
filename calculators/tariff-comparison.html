@@ -81,6 +81,18 @@
 footer.site .x-follow .x-ic{color:#1a1a1a}
 .tc-banner [hidden],#tc-app .tc-tbl-wrap[hidden]{display:none!important}
 .tc-empty{background:#e7f2ef;color:#1a1a1a;border:1px dashed #0f4c45;border-radius:10px;padding:1rem;margin:0}
+.tc-indep{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:10px;padding:.7rem .95rem;margin:0 0 1rem;font-size:.88rem;line-height:1.45;color:#1a1a1a}
+.tc-sup-filter{display:inline-flex;align-items:center;gap:.4rem;margin-left:auto}
+.tc-sup-filter select{padding:.35rem .55rem;border:1px solid var(--line);border-radius:8px;font-size:.88rem;background:#fff;color:#1a1a1a;max-width:100%}
+@media(max-width:600px){.tc-sup-filter{margin-left:0;width:100%}.tc-sup-filter select{flex:1;min-width:0}}
+.tc-banner-tou{margin:.45rem 0 0;font-size:.84rem;color:#1a1a1a;line-height:1.4}
+.tc-sup-strip{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.85rem 1rem;margin:0 0 1.15rem}
+.tc-sup-strip h3{margin:0 0 .5rem;font-family:var(--serif);font-size:1.02rem;color:#0f4c45}
+.tc-sup-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
+.tc-sup-item{display:flex;align-items:baseline;gap:.45rem;padding:.35rem .5rem;border-radius:8px;background:#fafcfb;border:1px solid #e3ece9;font-size:.88rem;line-height:1.35}
+.tc-sup-rank{font-weight:700;color:#0f4c45;flex:0 0 auto;min-width:1.3rem}
+.tc-sup-info{flex:1 1 auto;min-width:0;color:#1a1a1a}
+.tc-sup-cost{font-weight:700;color:#0f4c45;flex:0 0 auto;white-space:nowrap}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -100,6 +112,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 
 <div class="wrap" id="tc-app">
 <p class="cp-figs" id="tc-rate-meta">Rates checked 31 Dec 2026 (Direct Debit, electricity only, 0% VAT until 30 June 2027). Rates from 1 Jan 2027 may change with the new price cap.</p>
+<p class="tc-indep" id="tc-indep-note">MoneyBySharma is independent. We're not paid by any supplier and there are no referral or affiliate links. Results depend only on the rates and usage you enter.</p>
 
 <section class="tc-panel" aria-labelledby="tc-in-h">
 <h2 id="tc-in-h">1. Your home and usage</h2>
@@ -157,6 +170,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-all" value="all" checked> All tariffs</label>
 <label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-fixed" value="fixed"> Fixed only</label>
 <label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-var" value="variable"> Variable (non-fixed) only</label>
+<label class="tc-sup-filter"><span class="tc-muted">Supplier:</span><select id="tc-supplier-filter" aria-label="Filter by supplier"><option value="all">All suppliers</option></select></label>
 </div>
 
 <details class="tc-details">
@@ -179,8 +193,14 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <div class="tc-banner" role="status" aria-live="polite">
 <p class="tc-banner-main" id="tc-result-banner">Loading tariff rates…</p>
 <p class="tc-banner-sub" id="tc-result-sub"></p>
+<p class="tc-banner-tou" id="tc-result-tou" hidden>Smart EV and time-of-use tariffs often come out cheapest for homes that use lots of electricity overnight; several suppliers offer them.</p>
 <button type="button" class="tc-chip tc-chip-orange" id="tc-reset-filters" style="margin-top:.65rem" hidden>Reset filters and show all tariffs</button>
 </div>
+
+<section class="tc-sup-strip" id="tc-supplier-strip" aria-labelledby="tc-sup-strip-h" hidden>
+<h3 id="tc-sup-strip-h">Cheapest from each supplier</h3>
+<ol class="tc-sup-list" id="tc-supplier-strip-list"></ol>
+</section>
 
 <section aria-labelledby="tc-tbl-h">
 <div class="tc-tbl-bar">
@@ -221,7 +241,8 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <li><strong>Ofgem price cap (Standard variable):</strong> uses Ofgem's published 1 January to 31 March 2027 regional Direct Debit electricity rates (32.69p/kWh and 54.77p/day GB average; 32.11p/kWh and 61.59p/day in Yorkshire).</li>
 <li><strong>Octopus Energy tariffs:</strong> Flexible Octopus and Economy 7 use published 1 January 2027 rates from <code>api.octopus.energy</code>. Octopus Go, Cosy, Flux and Intelligent Flux use 1 January 2027 unit rates and standing charges from the API. Fixed deals (12M Fixed, 18M Fixed, Intelligent Go 12M Fixed) use the live December 2026 product codes.</li>
 <li><strong>Agile Octopus and Octopus Tracker (estimates):</strong> both change constantly with wholesale prices, so figures shown are <em>estimates</em> from historical Octopus API data: Agile uses the 30-day average (1–30 Dec 2026) split into 00:00–05:00 cheap, 16:00–19:00 peak and remaining daytime hours, paired with the 30-day Agile Outgoing average; Tracker uses the 14-day average since product launch (18–31 Dec 2026, <code>SILVER-26-12-18</code>). Past averages are not a forecast.</li>
-<li><strong>Other suppliers (E.ON Next, EDF, British Gas):</strong> these suppliers publish their headline EV off-peak rates online, while day rates and standing charges require a postcode quote. Rather than guessing missing numbers, those cells are left blank so you can enter your own quote directly in the table.</li>
+<li><strong>E.ON Next, EDF Energy, Utility Warehouse, OVO Energy and British Gas:</strong> where suppliers publish official 14-region Direct Debit PDFs or rate formulas, full regional rates are included directly — E.ON Next Flex &amp; Economy 7 (1 Jan 2027 PDFs), EDF Standard Variable, Economy 7 &amp; Heat Pump Tracker (1 Jan 2027 PDF; Heat Pump Tracker is officially EDF SVT minus 10p/kWh off-peak), Utility Warehouse Variable Value, Economy 7, EV Value, Fixed Start 109 &amp; Tracker Start 10 (Jan 2027 / 2027 Fixed TIL PDFs), and OVO Simpler Energy plus Charge Anytime PAYG add-on (modelled as Simpler Energy base rate + 13.33p/kWh smart EV charging rate). British Gas Standard Variable &amp; Economy 7 use its published Oct–Dec 2026 PDF and are flagged and excluded from the Cheapest pick until its 1 Jan 2027 PDF is live.</li>
+<li><strong>Quote-only tariffs (E.ON Next Drive, EDF GoElectric, British Gas Electric Driver, ScottishPower EV Saver, So Energy So EV, Outfox Energy):</strong> these suppliers do not publish public 14-region residential rate tables for these deals. Rather than guessing missing numbers, their day rates and standing charges are left blank so you can enter your own postcode quote directly in the table; they are excluded from the Cheapest pick unless you fill them in.</li>
 <li><strong>Want to test with your actual half-hourly smart meter CSV?</strong> Try the <a href="tariff-battery-checker.html">UK tariff and battery checker (CSV)</a>.</li>
 </ul>
 <h3 style="font-size:1rem;color:#0f4c45;margin:1rem 0 .4rem">Sources per tariff</h3>
