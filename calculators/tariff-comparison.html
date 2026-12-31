@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Could You Pay Less for Electricity? UK Tariff Comparison – MoneyBySharma</title>
+<meta name="description" content="Compare UK electricity tariffs — Ofgem price cap, Octopus Go, Intelligent Go, Flux, Cosy, Agile, Tracker, Economy 7 and fixed deals — by region, equipment and export. Money, explained in plain English.">
+<meta name="theme-color" content="#0f4c45">
+<link rel="canonical" href="https://moneybysharma.co.uk/calculators/tariff-comparison.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="MoneyBySharma"><meta property="og:title" content="Could You Pay Less for Electricity? UK Tariff Comparison – MoneyBySharma"><meta property="og:description" content="Compare UK electricity tariffs by region, equipment (EV, solar, home battery, heat pump) and export earnings. Plain UK English, information only."><meta property="og:url" content="https://moneybysharma.co.uk/calculators/tariff-comparison.html"><meta property="og:image" content="https://moneybysharma.co.uk/assets/og-image.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary"><meta name="twitter:site" content="@moneybysharma"><meta name="twitter:creator" content="@moneybysharma"><meta name="twitter:title" content="Could You Pay Less for Electricity? – MoneyBySharma"><meta name="twitter:description" content="Compare UK electricity tariffs by region, equipment and export earnings. Information only — not financial advice."><meta name="twitter:image" content="https://moneybysharma.co.uk/assets/og-square.png"><meta name="twitter:image:alt" content="MoneyBySharma logo">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="MoneyBySharma">
+<script src="/assets/pwa.js" defer></script>
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/main.js" defer></script>
+<script src="../assets/search.js" defer></script>
+<script src="../assets/tariff-comparison.js?v=20261231-1" defer></script>
+<style>
+.tc-tagline{font-size:.88rem;color:#0f4c45;font-weight:700;margin:0 0 .35rem;letter-spacing:.01em}
+.tc-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem 1.15rem;margin:0 0 1.15rem}
+.tc-panel h2{margin:0 0 .65rem;font-family:var(--serif);font-size:1.15rem;color:#0f4c45}
+.tc-equip-grid{display:grid;gap:.55rem;grid-template-columns:1fr 1fr;margin:0 0 .85rem}
+@media(min-width:680px){.tc-equip-grid{grid-template-columns:repeat(4,1fr)}}
+.tc-check{display:flex;align-items:center;gap:.5rem;padding:.6rem .75rem;border:1.5px solid #b9d7d0;border-radius:10px;background:#e7f2ef;cursor:pointer;font-weight:600;color:#1a1a1a;font-size:.92rem;line-height:1.25}
+.tc-check:has(input:checked){border-color:#0f4c45;background:#d3ebe4}
+.tc-check input{width:18px;height:18px;accent-color:#0f4c45;flex:0 0 auto;margin:0}
+.tc-row-controls{display:grid;gap:.85rem;grid-template-columns:1fr}
+@media(min-width:640px){.tc-row-controls{grid-template-columns:1fr 1fr 1fr}}
+.tc-field label{display:block;font-weight:600;font-size:.88rem;margin:0 0 .25rem;color:#1a1a1a}
+.tc-field input,.tc-field select{width:100%;max-width:100%;box-sizing:border-box;padding:.5rem .6rem;border:1px solid var(--line);border-radius:8px;font-size:.96rem;background:#fff;color:#1a1a1a}
+.tc-sliders{display:grid;gap:.85rem;grid-template-columns:1fr;margin-top:.85rem;padding-top:.85rem;border-top:1px solid var(--line)}
+@media(min-width:640px){.tc-sliders{grid-template-columns:1fr 1fr}}
+.tc-slider-head{display:flex;justify-content:space-between;align-items:baseline;font-size:.88rem;margin-bottom:.25rem}
+.tc-slider-head strong{color:#0f4c45}
+.tc-sliders input[type="range"]{width:100%;accent-color:#0f4c45;margin:.15rem 0}
+.tc-presets{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.65rem}
+.tc-chip{background:#e7f2ef;color:#1a1a1a;border:1px solid #0f4c45;border-radius:999px;padding:.3rem .72rem;font-size:.82rem;font-weight:600;cursor:pointer}
+.tc-chip:hover{background:#d4ebe5}
+.tc-chip-orange{background:#d9822b;color:#1a1a1a;border:1px solid #b5681b;font-weight:700}
+.tc-chip-orange:hover{background:#c97522;color:#1a1a1a}
+.tc-filter-bar{display:flex;flex-wrap:wrap;gap:.6rem 1.1rem;align-items:center;margin:.75rem 0 0;padding-top:.7rem;border-top:1px solid var(--line);font-size:.9rem}
+.tc-radio{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;font-weight:600;color:#1a1a1a}
+.tc-radio input{accent-color:#0f4c45;width:16px;height:16px;margin:0}
+.tc-details{margin-top:.85rem;border:1px solid var(--line);border-radius:10px;padding:.65rem .85rem;background:#fafcfb}
+.tc-details summary{cursor:pointer;font-weight:700;color:#0f4c45;font-size:.94rem}
+.tc-cur-grid{display:grid;gap:.6rem;grid-template-columns:1fr 1fr;margin-top:.65rem}
+@media(min-width:640px){.tc-cur-grid{grid-template-columns:repeat(5,1fr)}}
+.tc-banner{background:#e7f2ef;border:1.5px solid #0f4c45;border-left:6px solid #d9822b;border-radius:12px;padding:1rem 1.15rem;margin:0 0 1.1rem}
+.tc-banner-main{font-family:var(--serif);font-size:1.22rem;font-weight:700;color:#0f4c45;margin:0 0 .3rem;line-height:1.3}
+.tc-banner-sub{margin:0;font-size:.9rem;color:#1a1a1a;line-height:1.45}
+.tc-tbl-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.5rem;margin:0 0 .55rem}
+.tc-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:10px;background:#fff}
+.tc-tbl{width:100%;border-collapse:collapse;font-size:.88rem;min-width:760px}
+.tc-tbl th,.tc-tbl td{padding:.55rem .5rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tc-tbl th:first-child,.tc-tbl td:first-child{text-align:left}
+.tc-tbl thead th{background:#0f4c45;color:#fff;font-weight:700;white-space:nowrap;cursor:pointer;user-select:none;position:sticky;top:0}
+.tc-tbl thead th[aria-sort="ascending"]::after{content:" ▲";font-size:.72rem}
+.tc-tbl thead th[aria-sort="descending"]::after{content:" ▼";font-size:.72rem}
+.tc-name-cell{min-width:210px;max-width:280px}
+.tc-tname{font-weight:700;color:#1a1a1a;font-size:.93rem}
+.tc-badges{display:flex;flex-wrap:wrap;gap:.25rem;margin:.2rem 0}
+.tc-badge{display:inline-block;font-size:.72rem;font-weight:700;padding:.1rem .45rem;border-radius:999px;background:#e7f2ef;color:#0f4c45;white-space:nowrap}
+.tc-badge-win{background:#d9822b;color:#1a1a1a}
+.tc-badge-est{background:#fdf3e7;color:#1a1a1a;border:1px solid #d9822b}
+.tc-badge-warn{background:#f5e6d3;color:#1a1a1a;border:1px solid #b5681b}
+.tc-elig{font-size:.78rem;color:var(--muted);line-height:1.4;margin-top:.2rem}
+.tc-cell-in{width:66px;padding:.3rem .35rem;border:1px solid #c6d6d2;border-radius:6px;text-align:right;font-size:.86rem;background:#fff;color:#1a1a1a}
+.tc-cell-in:focus{outline:2px solid #0f4c45;border-color:#0f4c45}
+.tc-net-cell{white-space:nowrap;font-size:.96rem}
+.tc-net-sub{display:block;font-size:.74rem;color:var(--muted);font-weight:400;margin-top:.12rem}
+.tc-row-win{background:#f2faf7}
+.tc-muted{color:var(--muted);font-size:.84rem}
+.tc-changes{background:#fafcfb;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:12px;padding:1rem 1.15rem;margin:1.25rem 0}
+.tc-changes h2{margin:0 0 .5rem;font-family:var(--serif);font-size:1.12rem;color:#0f4c45}
+.tc-changes ul{margin:.4rem 0 0;padding-left:1.2rem}
+.tc-changes li{margin:0 0 .5rem;line-height:1.5;font-size:.91rem}
+.tc-note-inline{font-size:.84rem;color:var(--muted);margin:.45rem 0 0}
+footer.site .x-follow .x-ic{color:#1a1a1a}
+</style>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="site"><div class="wrap nav"><a class="logo" href="../index.html" aria-label="MoneyBySharma home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0f4c45"/><path d="M8 22V11l8 7 8-7v11" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="8" r="2.6" fill="#d9822b"/></svg><span>Money<span class="by">By</span>Sharma</span></a>
+<a class="hs-toggle" href="../search.html" aria-label="Search the site" aria-controls="hs" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a>
+<button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav class="main" id="nav" aria-label="Main"><ul><li><a href="../index.html">Home</a></li><li><a href="../guides.html">Guides</a></li><li><a href="../gilts-hub.html">Gilts</a></li><li><a href="../calculators/index.html" aria-current="page">Calculators</a></li><li><a href="../trackers/index.html">Trackers</a></li><li><a href="../home-battery-hub.html">Home battery</a></li><li><a href="../ev-hub.html">EV</a></li><li><a href="../kids-corner/pocket-town/#map">Kids Corner</a></li></ul></nav>
+<form class="hs" id="hs" role="search" action="../search.html" method="get"><div class="hs-row"><label class="sr" for="hs-q">Search MoneyBySharma</label><svg width="16" height="16" class="hs-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="hs-q" name="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search the site"><kbd aria-hidden="true">/</kbd><button class="hs-go" type="submit">Search</button></div></form></div></header>
+
+<main id="main">
+<div class="page-head"><div class="wrap">
+<div class="crumb"><a href="../index.html">Home</a> › <a href="index.html">Calculators</a> › Electricity tariff comparison</div>
+<p class="tc-tagline">Money, explained in plain English.</p>
+<h1>Could you pay less for electricity?</h1>
+<p>Compare UK electricity tariffs — Ofgem's price cap, time-of-use EV, solar, battery and heat-pump deals, Economy 7 and fixed rates — with just a few inputs. Information only — not financial advice.</p>
+</div></div>
+
+<div class="wrap" id="tc-app">
+<p class="cp-figs" id="tc-rate-meta">Rates checked 31 Dec 2026 (Direct Debit, electricity only, 0% VAT until 30 June 2027). Rates from 1 Jan 2027 may change with the new price cap.</p>
+
+<section class="tc-panel" aria-labelledby="tc-in-h">
+<h2 id="tc-in-h">1. Your home and usage</h2>
+<div class="tc-equip-grid" role="group" aria-label="Home equipment">
+<label class="tc-check"><input type="checkbox" id="tc-eq-ev"> Electric car (EV)</label>
+<label class="tc-check"><input type="checkbox" id="tc-eq-solar"> Solar panels</label>
+<label class="tc-check"><input type="checkbox" id="tc-eq-battery"> Home battery</label>
+<label class="tc-check"><input type="checkbox" id="tc-eq-hp"> Heat pump / electric heating</label>
+</div>
+<p class="tc-note-inline" id="tc-flux-hint" hidden>Tip: tick both <strong>Solar panels</strong> and <strong>Home battery</strong> to include Octopus Flux and Intelligent Octopus Flux.</p>
+
+<div class="tc-row-controls">
+<div class="tc-field">
+<label for="tc-region">Electricity region</label>
+<select id="tc-region" aria-label="Electricity region"></select>
+</div>
+<div class="tc-field">
+<label for="tc-import">Grid import (kWh / year)</label>
+<input type="number" id="tc-import" min="0" max="50000" step="50" value="2700">
+</div>
+<div class="tc-field">
+<label for="tc-export">Export to grid (kWh / year)</label>
+<input type="number" id="tc-export" min="0" max="30000" step="50" value="0">
+</div>
+</div>
+
+<div class="tc-sliders">
+<div>
+<div class="tc-slider-head">
+<label for="tc-cheap-pct">Share used at cheap times</label>
+<strong id="tc-cheap-val">15%</strong>
+</div>
+<input type="range" id="tc-cheap-pct" min="0" max="100" step="1" value="15">
+</div>
+<div>
+<div class="tc-slider-head">
+<label for="tc-peak-pct">Share used 4–7pm (evening peak)</label>
+<strong id="tc-peak-val">20%</strong>
+</div>
+<input type="range" id="tc-peak-pct" min="0" max="100" step="1" value="20">
+</div>
+</div>
+<p class="tc-note-inline">Remaining daytime share: <strong id="tc-day-val">65%</strong>. <span id="tc-preset-note">Starting values are estimates — replace with your own annual kWh.</span></p>
+
+<div class="tc-presets" aria-label="Usage share presets">
+<span class="tc-muted">Quick share presets (estimates):</span>
+<button type="button" class="tc-chip" data-share-preset data-cheap="15" data-peak="20">Typical home (15% cheap / 20% 4–7pm)</button>
+<button type="button" class="tc-chip" data-share-preset data-cheap="45" data-peak="12">EV overnight (45% / 12%)</button>
+<button type="button" class="tc-chip" data-share-preset data-cheap="80" data-peak="5">Battery + EV (80% / 5%)</button>
+<button type="button" class="tc-chip tc-chip-orange" id="tc-apply-preset">Re-apply kit preset</button>
+</div>
+
+<div class="tc-filter-bar" role="radiogroup" aria-label="Tariff contract filter">
+<span class="tc-muted">Show tariffs:</span>
+<label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-all" value="all" checked> All tariffs (variable &amp; fixed)</label>
+<label class="tc-radio"><input type="radio" name="tc-filter" id="tc-filter-var" value="variable"> Variable (non-fixed) only</label>
+</div>
+
+<details class="tc-details">
+<summary>Your current tariff (click to change or enter your own rates)</summary>
+<p class="tc-note-inline" id="tc-cur-summary"></p>
+<div class="tc-field" style="margin-top:.55rem;max-width:380px">
+<label for="tc-cur-select">Pick a tariff to auto-fill</label>
+<select id="tc-cur-select"></select>
+</div>
+<div class="tc-cur-grid">
+<div class="tc-field"><label for="tc-cur-day">Day (p/kWh)</label><input type="number" step="0.01" min="0" id="tc-cur-day"></div>
+<div class="tc-field"><label for="tc-cur-cheap">Cheap (p/kWh)</label><input type="number" step="0.01" min="0" id="tc-cur-cheap"></div>
+<div class="tc-field"><label for="tc-cur-peak">4–7pm (p/kWh)</label><input type="number" step="0.01" min="0" id="tc-cur-peak"></div>
+<div class="tc-field"><label for="tc-cur-sc">Standing (p/day)</label><input type="number" step="0.01" min="0" id="tc-cur-sc"></div>
+<div class="tc-field"><label for="tc-cur-exp">Export (p/kWh)</label><input type="number" step="0.01" min="0" id="tc-cur-exp"></div>
+</div>
+</details>
+</section>
+
+<div class="tc-banner" role="status" aria-live="polite">
+<p class="tc-banner-main" id="tc-result-banner">Loading tariff rates…</p>
+<p class="tc-banner-sub" id="tc-result-sub"></p>
+</div>
+
+<section aria-labelledby="tc-tbl-h">
+<div class="tc-tbl-bar">
+<h2 id="tc-tbl-h" style="margin:0;font-family:var(--serif);font-size:1.15rem;color:#0f4c45">2. Tariff comparison table</h2>
+<button type="button" class="tc-chip tc-chip-orange" id="tc-reset-rates" hidden>Reset edited rates</button>
+</div>
+<p class="tc-note-inline" style="margin:0 0 .6rem">Click any column heading to sort. Every rate box is editable — type your own supplier quote to recalculate immediately. Net cost a year = import cost + standing charge (365 days) − export earnings.</p>
+
+<div class="tc-tbl-wrap">
+<table class="tc-tbl" id="tc-table">
+<thead>
+<tr>
+<th data-sort="name" aria-sort="none">Tariff</th>
+<th data-sort="day" aria-sort="none">Day (p)</th>
+<th data-sort="cheap" aria-sort="none">Cheap (p)</th>
+<th data-sort="peak" aria-sort="none">4–7pm (p)</th>
+<th data-sort="standing" aria-sort="none">Standing (p/day)</th>
+<th data-sort="export" aria-sort="none">Export (p)</th>
+<th data-sort="exit" aria-sort="none">Exit fee</th>
+<th data-sort="net" aria-sort="ascending">Net cost / yr</th>
+</tr>
+</thead>
+<tbody id="tc-tbody"></tbody>
+</table>
+</div>
+</section>
+
+<section class="tc-changes" id="tc-changes-box" aria-labelledby="tc-changes-h">
+<h2 id="tc-changes-h">What's changing in 2027</h2>
+<ul id="tc-changes-list"></ul>
+</section>
+
+<section class="cp-sec card" style="margin-top:1.25rem" aria-labelledby="tc-method-h">
+<h2 id="tc-method-h" style="margin-top:0">How the figures work, estimates and sources</h2>
+<p><strong>Rates checked 31 Dec 2026</strong> from official supplier pages, Ofgem, and the Octopus Energy public API (Direct Debit, electricity only, including applicable VAT — 0% on domestic electricity until 30 June 2027). Rates from 1 Jan 2027 may change with the new price cap.</p>
+<ul>
+<li><strong>Ofgem price cap (Standard variable):</strong> uses Ofgem's published 1 January to 31 March 2027 regional Direct Debit electricity rates (32.69p/kWh and 54.77p/day GB average; 32.11p/kWh and 61.59p/day in Yorkshire).</li>
+<li><strong>Octopus Energy tariffs:</strong> Flexible Octopus and Economy 7 use published 1 January 2027 rates from <code>api.octopus.energy</code>. Octopus Go, Cosy, Flux and Intelligent Flux use 1 January 2027 unit rates and standing charges from the API. Fixed deals (12M Fixed, 18M Fixed, Intelligent Go 12M Fixed) use the live December 2026 product codes.</li>
+<li><strong>Agile Octopus and Octopus Tracker (estimates):</strong> both change constantly with wholesale prices, so figures shown are <em>estimates</em> from historical Octopus API data: Agile uses the 30-day average (1–30 Dec 2026) split into 00:00–05:00 cheap, 16:00–19:00 peak and remaining daytime hours, paired with the 30-day Agile Outgoing average; Tracker uses the 14-day average since product launch (18–31 Dec 2026, <code>SILVER-26-12-18</code>). Past averages are not a forecast.</li>
+<li><strong>Other suppliers (E.ON Next, EDF, British Gas):</strong> these suppliers publish their headline EV off-peak rates online, while day rates and standing charges require a postcode quote. Rather than guessing missing numbers, those cells are left blank so you can enter your own quote directly in the table.</li>
+<li><strong>Want to test with your actual half-hourly smart meter CSV?</strong> Try the <a href="tariff-battery-checker.html">UK tariff and battery checker (CSV)</a>.</li>
+</ul>
+<h3 style="font-size:1rem;color:#0f4c45;margin:1rem 0 .4rem">Sources per tariff</h3>
+<ul id="tc-sources-list" style="font-size:.86rem;line-height:1.55"></ul>
+</section>
+
+<p class="related" style="margin:1.4rem 0 1.1rem"><strong>Related:</strong> <a href="tariff-battery-checker.html">Tariff &amp; battery checker (CSV)</a> · <a href="solar-battery.html">Solar + battery calculator</a> · <a href="home-battery.html">Home battery payback calculator</a> · <a href="../home-battery-cost-vat-quotes.html#vat">Battery VAT rules (2027)</a> · <a href="../energy.html">Energy bills, solar and batteries</a></p>
+
+<p class="hint cp-foot">Information only — not financial advice. The figures are an illustration, not a quote, forecast or supplier endorsement.</p>
+</div>
+</main>
+
+<footer class="site"><div class="wrap">
+<div class="ft-cols"><nav class="ft-col" aria-labelledby="ft-h0"><h2 id="ft-h0">Start here</h2><ul><li><a href="../index.html">Home</a></li><li><a href="../guides.html">All guides</a></li><li><a href="../calculators/index.html">Calculators</a></li><li><a href="../search.html">Search the site</a></li><li><a href="../kids-corner/pocket-town/#map">Kids Corner</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h1"><h2 id="ft-h1">Guides by topic</h2><ul><li><a href="../guides.html#everyday-money">Everyday money</a></li><li><a href="../guides.html#borrowing-protection">Borrowing &amp; protection</a></li><li><a href="../guides.html#saving-investing">Saving &amp; investing</a></li><li><a href="../guides.html#home-household">Home &amp; household</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h2"><h2 id="ft-h2">Tools &amp; hubs</h2><ul><li><a href="../calculators/index.html">All calculators</a></li><li><a href="../trackers/index.html">Trackers</a></li><li><a href="../gilts-hub.html">Gilts hub</a></li><li><a href="../home-battery-hub.html">Home battery hub</a></li><li><a href="../ev-hub.html">EV hub</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h3"><h2 id="ft-h3">Learn &amp; resources</h2><ul><li><a href="../how-money-works.html">How money works</a></li><li><a href="../power-of-compounding.html">The power of compounding</a></li><li><a href="../cash-vs-inflation.html">Cash vs inflation</a></li><li><a href="../jargon.html">Jargon buster</a></li><li><a href="../weekly-topics.html">Weekly topics</a></li><li><a href="../resources.html">Resources</a></li><li><a href="../money-matters-cheat-sheet.html">Money Matters cheat sheet</a></li></ul></nav><nav class="ft-col" aria-labelledby="ft-h4"><h2 id="ft-h4">About MoneyBySharma</h2><ul><li><a href="../about.html">About</a></li><li><a href="../disclaimer.html">Disclaimer</a></li><li><a href="../privacy.html">Privacy (no cookies)</a></li><li><a href="mailto:hello@moneybysharma.co.uk">hello@<wbr>moneybysharma.co.uk</a></li><li><a class="x-follow" href="https://x.com/moneybysharma" target="_blank" rel="noopener noreferrer"><svg class="x-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg><span>Follow on X <span class="x-h">@moneybysharma</span></span><span class="sr sr-nt"> (opens in new tab)</span></a></li></ul></nav></div>
+<div class="disc"><p style="margin:0"><strong>Information only – not financial advice.</strong> MoneyBySharma gives general information, not regulated financial advice, and is not authorised or regulated by the Financial Conduct Authority (FCA). Do your own research or speak to an FCA-authorised adviser before making decisions. With investments your capital is at risk and you may get back less than you put in. Tax treatment depends on your individual circumstances and may change in future.</p></div>
+<p class="ft-small">© 2026 MoneyBySharma · Plain-English UK money information · Electricity tariff rates checked 31 December 2026.</p></div></footer>
+</body></html>

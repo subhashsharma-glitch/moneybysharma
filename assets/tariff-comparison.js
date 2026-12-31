@@ -1,0 +1,712 @@
+/* UK Electricity Tariff Comparison – 100% client-side, data-driven from data/tariff-rates.json */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = factory();
+  } else {
+    root.MBSTariffComparison = factory();
+    if (typeof document !== "undefined") {
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", root.MBSTariffComparison.init);
+      } else {
+        root.MBSTariffComparison.init();
+      }
+    }
+  }
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  var DAYS_PER_YEAR = 365;
+  var DATA_URL = "../data/tariff-rates.json?v=20261231-1";
+
+  function todayLondonIso(now) {
+    var d = now instanceof Date ? now : new Date();
+    var parts = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Europe/London",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit"
+    }).formatToParts(d);
+    var y = "", m = "", day = "";
+    for (var i = 0; i < parts.length; i++) {
+      if (parts[i].type === "year") y = parts[i].value;
+      else if (parts[i].type === "month") m = parts[i].value;
+      else if (parts[i].type === "day") day = parts[i].value;
+    }
+    return y + "-" + m + "-" + day;
+  }
+
+  function pickRateSet(rateSets, dateIso) {
+    var sorted = rateSets.slice().sort(function (a, b) {
+      return a.effectiveFrom.localeCompare(b.effectiveFrom);
+    });
+    for (var i = 0; i < sorted.length; i++) {
+      var rs = sorted[i];
+      if (rs.effectiveFrom <= dateIso && (!rs.effectiveTo || dateIso <= rs.effectiveTo)) {
+        return { rateSet: rs, mode: "active" };
+      }
+    }
+    if (dateIso < sorted[0].effectiveFrom) {
+      return { rateSet: sorted[0], mode: "upcoming" };
+    }
+    return { rateSet: sorted[sorted.length - 1], mode: "latest" };
+  }
+
+  function activeChanges(changes, dateIso) {
+    if (!Array.isArray(changes)) return [];
+    return changes.filter(function (c) {
+      return !c.expiresAfter || dateIso <= c.expiresAfter;
+    });
+  }
+
+  function presetForEquipment(eq) {
+    var importKwh = 2700;
+    var exportKwh = 0;
+    var cheapPct = 15;
+    var peakPct = 20;
+
+    if (eq.ev) {
+      importKwh += 2000;
+      cheapPct = 45;
+      peakPct = 12;
+    }
+    if (eq.heatpump) {
+      importKwh += 3000;
+      cheapPct = eq.ev ? 45 : 35;
+      peakPct = 18;
+    }
+    if (eq.solar) {
+      importKwh = Math.max(1200, importKwh - 900);
+      exportKwh = 1800;
+    }
+    if (eq.battery) {
+      if (eq.solar && eq.ev) {
+        importKwh = 2500;
+        exportKwh = 2000;
+        cheapPct = 80;
+        peakPct = 5;
+      } else if (eq.solar) {
+        importKwh = Math.max(1000, importKwh - 600);
+        exportKwh = 1500;
+        cheapPct = 75;
+        peakPct = 5;
+      } else {
+        cheapPct = 75;
+        peakPct = 5;
+      }
+    }
+    if (cheapPct + peakPct > 100) {
+      peakPct = Math.max(0, 100 - cheapPct);
+    }
+    return {
+      importKwh: importKwh,
+      exportKwh: exportKwh,
+      cheapPct: cheapPct,
+      peakPct: peakPct
+    };
+  }
+
+  function tariffMatchesFilter(tariff, equipment, variableOnly) {
+    if (variableOnly && tariff.type !== "variable") return false;
+    var req = tariff.requires || [];
+    for (var i = 0; i < req.length; i++) {
+      if (!equipment[req[i]]) return false;
+    }
+    return true;
+  }
+
+  function computeAnnualCost(rates, usage) {
+    if (
+      rates.day === null || rates.day === undefined || isNaN(rates.day) ||
+      rates.cheap === null || rates.cheap === undefined || isNaN(rates.cheap) ||
+      rates.peak === null || rates.peak === undefined || isNaN(rates.peak) ||
+      rates.standing === null || rates.standing === undefined || isNaN(rates.standing)
+    ) {
+      return null;
+    }
+    var importKwh = Math.max(0, Number(usage.importKwh) || 0);
+    var exportKwh = Math.max(0, Number(usage.exportKwh) || 0);
+    var cheapShare = Math.min(1, Math.max(0, (Number(usage.cheapPct) || 0) / 100));
+    var peakShare = Math.min(1 - cheapShare, Math.max(0, (Number(usage.peakPct) || 0) / 100));
+    var dayShare = Math.max(0, 1 - cheapShare - peakShare);
+
+    var blendedImportP = dayShare * rates.day + cheapShare * rates.cheap + peakShare * rates.peak;
+    var importCostGbp = (importKwh * blendedImportP) / 100;
+    var standingCostGbp = (DAYS_PER_YEAR * rates.standing) / 100;
+    var exportRate = (rates.export === null || rates.export === undefined || isNaN(rates.export)) ? 0 : Number(rates.export);
+    var exportEarnGbp = (exportKwh * exportRate) / 100;
+    var netGbp = importCostGbp + standingCostGbp - exportEarnGbp;
+
+    return {
+      importCostGbp: importCostGbp,
+      standingCostGbp: standingCostGbp,
+      exportEarnGbp: exportEarnGbp,
+      netGbp: netGbp
+    };
+  }
+
+  function isPausedTariff(tariff) {
+    return /paused for new sign-ups/i.test(tariff.eligibility || "");
+  }
+
+  function compareTariffs(tariffs, region, overrides, usage, currentRates, equipment, variableOnly) {
+    var currentCost = computeAnnualCost(currentRates, usage);
+    var rows = [];
+    for (var i = 0; i < tariffs.length; i++) {
+      var t = tariffs[i];
+      if (!tariffMatchesFilter(t, equipment, variableOnly)) continue;
+      var base = t.regions[region];
+      var ov = (overrides && overrides[t.id]) || {};
+      var eff = {
+        day: ov.day !== undefined ? ov.day : base.day,
+        cheap: ov.cheap !== undefined ? ov.cheap : base.cheap,
+        peak: ov.peak !== undefined ? ov.peak : base.peak,
+        standing: ov.standing !== undefined ? ov.standing : base.standing,
+        export: ov.export !== undefined ? ov.export : base.export
+      };
+      var cost = computeAnnualCost(eff, usage);
+      rows.push({
+        tariff: t,
+        rates: eff,
+        cost: cost,
+        netGbp: cost ? cost.netGbp : null,
+        paused: isPausedTariff(t),
+        exportPeakNote: base.exportPeakNote || null
+      });
+    }
+
+    var complete = rows.filter(function (r) { return r.netGbp !== null; });
+    complete.sort(function (a, b) { return a.netGbp - b.netGbp; });
+    var openComplete = complete.filter(function (r) { return !r.paused; });
+    var cheapestOpen = openComplete.length ? openComplete[0] : (complete[0] || null);
+    var cheapestAny = complete.length ? complete[0] : null;
+
+    var savingGbp = (cheapestOpen && currentCost) ? (currentCost.netGbp - cheapestOpen.netGbp) : null;
+    return {
+      rows: rows,
+      currentCost: currentCost,
+      cheapest: cheapestOpen,
+      cheapestAny: cheapestAny,
+      savingGbp: savingGbp
+    };
+  }
+
+  function fmtGbp(v) {
+    if (v === null || v === undefined || isNaN(v)) return "Enter quote";
+    var sign = v < 0 ? "−£" : "£";
+    return sign + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 0, maximumFractionDigits: 0 });
+  }
+
+  function fmtGbp2(v) {
+    if (v === null || v === undefined || isNaN(v)) return "—";
+    var sign = v < 0 ? "−£" : "£";
+    return sign + Math.abs(v).toLocaleString("en-GB", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+
+  function fmtDateUk(iso) {
+    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var parts = iso.split("-");
+    return parseInt(parts[2], 10) + " " + months[parseInt(parts[1], 10) - 1] + " " + parts[0];
+  }
+
+  function escapeHtml(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function init() {
+    var rootEl = document.getElementById("tc-app");
+    if (!rootEl) return;
+
+    var params = new URLSearchParams(window.location.search);
+    var dateParam = params.get("date");
+    var todayIso = (dateParam && /^\d{4}-\d{2}-\d{2}$/.test(dateParam)) ? dateParam : todayLondonIso();
+
+    var state = {
+      data: null,
+      rateSet: null,
+      rateMode: "active",
+      todayIso: todayIso,
+      region: "_M",
+      equipment: { ev: false, solar: false, battery: false, heatpump: false },
+      variableOnly: false,
+      usage: { importKwh: 2700, exportKwh: 0, cheapPct: 15, peakPct: 20 },
+      userEditedUsage: false,
+      currentTariffId: "ofgem-svt",
+      currentRates: { day: 32.11, cheap: 32.11, peak: 32.11, standing: 61.59, export: 4.1 },
+      overrides: {},
+      sortKey: "net",
+      sortDir: "asc"
+    };
+
+    var els = {
+      banner: document.getElementById("tc-result-banner"),
+      bannerSub: document.getElementById("tc-result-sub"),
+      rateMeta: document.getElementById("tc-rate-meta"),
+      region: document.getElementById("tc-region"),
+      eqEv: document.getElementById("tc-eq-ev"),
+      eqSolar: document.getElementById("tc-eq-solar"),
+      eqBattery: document.getElementById("tc-eq-battery"),
+      eqHp: document.getElementById("tc-eq-hp"),
+      fluxHint: document.getElementById("tc-flux-hint"),
+      filterAll: document.getElementById("tc-filter-all"),
+      filterVar: document.getElementById("tc-filter-var"),
+      importKwh: document.getElementById("tc-import"),
+      exportKwh: document.getElementById("tc-export"),
+      cheapPct: document.getElementById("tc-cheap-pct"),
+      cheapVal: document.getElementById("tc-cheap-val"),
+      peakPct: document.getElementById("tc-peak-pct"),
+      peakVal: document.getElementById("tc-peak-val"),
+      dayVal: document.getElementById("tc-day-val"),
+      presetNote: document.getElementById("tc-preset-note"),
+      applyPreset: document.getElementById("tc-apply-preset"),
+      curSelect: document.getElementById("tc-cur-select"),
+      curDay: document.getElementById("tc-cur-day"),
+      curCheap: document.getElementById("tc-cur-cheap"),
+      curPeak: document.getElementById("tc-cur-peak"),
+      curSc: document.getElementById("tc-cur-sc"),
+      curExp: document.getElementById("tc-cur-exp"),
+      curSummary: document.getElementById("tc-cur-summary"),
+      tbody: document.getElementById("tc-tbody"),
+      resetOverrides: document.getElementById("tc-reset-rates"),
+      sourcesList: document.getElementById("tc-sources-list"),
+      changesList: document.getElementById("tc-changes-list"),
+      changesBox: document.getElementById("tc-changes-box"),
+      tableHeaders: document.querySelectorAll("#tc-table thead th[data-sort]")
+    };
+
+    function syncCurrentFromPicklist() {
+      if (!state.rateSet) return;
+      var t = state.rateSet.tariffs.find(function (x) { return x.id === state.currentTariffId; });
+      if (!t) t = state.rateSet.tariffs[0];
+      var r = t.regions[state.region];
+      state.currentRates = {
+        day: r.day !== null ? r.day : 32.11,
+        cheap: r.cheap !== null ? r.cheap : 9.9,
+        peak: r.peak !== null ? r.peak : (r.day !== null ? r.day : 32.11),
+        standing: r.standing !== null ? r.standing : 61.59,
+        export: r.export !== null ? r.export : 0
+      };
+      els.curDay.value = state.currentRates.day;
+      els.curCheap.value = state.currentRates.cheap;
+      els.curPeak.value = state.currentRates.peak;
+      els.curSc.value = state.currentRates.standing;
+      els.curExp.value = state.currentRates.export;
+    }
+
+    function syncUsageInputs() {
+      els.importKwh.value = state.usage.importKwh;
+      els.exportKwh.value = state.usage.exportKwh;
+      els.cheapPct.value = state.usage.cheapPct;
+      els.peakPct.value = state.usage.peakPct;
+      updateShareLabels();
+    }
+
+    function updateShareLabels() {
+      var c = state.usage.cheapPct;
+      var p = state.usage.peakPct;
+      var d = Math.max(0, 100 - c - p);
+      els.cheapVal.textContent = c + "%";
+      els.peakVal.textContent = p + "%";
+      els.dayVal.textContent = d + "%";
+    }
+
+    function renderChanges() {
+      var items = activeChanges(state.data.changes2027, state.todayIso);
+      if (!items.length) {
+        els.changesBox.hidden = true;
+        return;
+      }
+      els.changesBox.hidden = false;
+      els.changesList.innerHTML = items.map(function (c) {
+        var isExt = /^https?:\/\//.test(c.sourceUrl);
+        var linkAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : "";
+        var srNote = isExt ? '<span class="sr sr-nt"> (opens in new tab)</span>' : "";
+        return '<li><strong>' + escapeHtml(c.title) + '</strong> — ' + escapeHtml(c.summary) +
+          ' <a href="' + escapeHtml(c.sourceUrl) + '"' + linkAttrs + '>' + escapeHtml(c.sourceLabel) + srNote + '</a>' +
+          ' <span class="tc-muted">(checked ' + fmtDateUk(c.checkedDate) + ')</span></li>';
+      }).join("");
+    }
+
+    function renderSources() {
+      els.sourcesList.innerHTML = state.rateSet.tariffs.map(function (t) {
+        return '<li><strong>' + escapeHtml(t.name) + '</strong> (' + escapeHtml(t.supplier) + '): ' +
+          '<a href="' + escapeHtml(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
+          escapeHtml(t.sourceLabel) + '<span class="sr sr-nt"> (opens in new tab)</span></a>' +
+          ' — checked ' + fmtDateUk(t.checkedDate) +
+          (t.estimated ? ' <em>(estimate: ' + escapeHtml(t.estimateNote || "historical average") + ')</em>' : "") +
+          '</li>';
+      }).join("");
+    }
+
+    function sortRows(rows) {
+      var key = state.sortKey;
+      var dir = state.sortDir === "desc" ? -1 : 1;
+      return rows.slice().sort(function (a, b) {
+        var av, bv;
+        if (key === "name") {
+          return a.tariff.name.localeCompare(b.tariff.name) * dir;
+        }
+        if (key === "exit") {
+          av = a.tariff.exitFeeGbp;
+          bv = b.tariff.exitFeeGbp;
+        } else if (key === "net") {
+          av = a.netGbp;
+          bv = b.netGbp;
+        } else {
+          av = a.rates[key];
+          bv = b.rates[key];
+        }
+        if (av === null || av === undefined) return 1;
+        if (bv === null || bv === undefined) return -1;
+        return (av - bv) * dir;
+      });
+    }
+
+    function updateSortHeaders() {
+      for (var i = 0; i < els.tableHeaders.length; i++) {
+        var th = els.tableHeaders[i];
+        var k = th.getAttribute("data-sort");
+        if (k === state.sortKey) {
+          th.setAttribute("aria-sort", state.sortDir === "asc" ? "ascending" : "descending");
+        } else {
+          th.setAttribute("aria-sort", "none");
+        }
+      }
+    }
+
+    function render() {
+      if (!state.rateSet) return;
+
+      // Solar/battery partial hint
+      var onlyOneSB = (state.equipment.solar && !state.equipment.battery) || (!state.equipment.solar && state.equipment.battery);
+      els.fluxHint.hidden = !onlyOneSB;
+
+      var result = compareTariffs(
+        state.rateSet.tariffs,
+        state.region,
+        state.overrides,
+        state.usage,
+        state.currentRates,
+        state.equipment,
+        state.variableOnly
+      );
+
+      // Update current tariff summary
+      if (result.currentCost) {
+        els.curSummary.textContent = "Estimated current net cost: " + fmtGbp(result.currentCost.netGbp) +
+          "/yr (import " + fmtGbp(result.currentCost.importCostGbp) +
+          " + standing " + fmtGbp(result.currentCost.standingCostGbp) +
+          (result.currentCost.exportEarnGbp > 0 ? " − export " + fmtGbp(result.currentCost.exportEarnGbp) : "") + ")";
+      } else {
+        els.curSummary.textContent = "Enter all current tariff rates to calculate your estimated saving.";
+      }
+
+      // Headline result banner
+      if (result.cheapest) {
+        var sav = result.savingGbp;
+        var headline = "";
+        if (sav !== null && sav > 0.5) {
+          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+            ", estimated saving " + fmtGbp(sav) + " a year compared with your current tariff";
+        } else if (sav !== null && sav <= 0.5) {
+          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+            " (" + fmtGbp(result.cheapest.netGbp) + "/yr — similar to or no cheaper than your current tariff)";
+        } else {
+          headline = "Cheapest for you here: " + result.cheapest.tariff.name +
+            " (" + fmtGbp(result.cheapest.netGbp) + "/yr)";
+        }
+        els.banner.textContent = headline;
+
+        var subParts = [
+          "Estimated net cost " + fmtGbp(result.cheapest.netGbp) + "/yr in " + state.data.regions[state.region] +
+          " (" + state.usage.importKwh.toLocaleString("en-GB") + " kWh import" +
+          (state.usage.exportKwh > 0 ? ", " + state.usage.exportKwh.toLocaleString("en-GB") + " kWh export" : "") + ")."
+        ];
+        if (result.cheapestAny && result.cheapestAny.paused && result.cheapestAny.netGbp < result.cheapest.netGbp) {
+          subParts.push(result.cheapestAny.tariff.name + " models lower at " + fmtGbp(result.cheapestAny.netGbp) + "/yr, but is currently paused for new sign-ups.");
+        }
+        els.bannerSub.textContent = subParts.join(" ");
+      } else {
+        els.banner.textContent = "No tariffs match your current filter.";
+        els.bannerSub.textContent = "";
+      }
+
+      // Toggle reset button
+      els.resetOverrides.hidden = Object.keys(state.overrides).length === 0;
+
+      // Render table rows
+      var sorted = sortRows(result.rows);
+      updateSortHeaders();
+
+      var cheapestId = result.cheapest ? result.cheapest.tariff.id : null;
+      els.tbody.innerHTML = sorted.map(function (row) {
+        var t = row.tariff;
+        var r = row.rates;
+        var isBestOpen = t.id === cheapestId;
+        var badges = [];
+        if (isBestOpen) badges.push('<span class="tc-badge tc-badge-win">Cheapest open</span>');
+        if (t.type === "fixed") badges.push('<span class="tc-badge">Fixed</span>');
+        if (t.estimated) badges.push('<span class="tc-badge tc-badge-est">Estimate</span>');
+        if (row.paused) badges.push('<span class="tc-badge tc-badge-warn">Paused to new sign-ups</span>');
+        if (t.incompleteRates && row.netGbp === null) badges.push('<span class="tc-badge tc-badge-warn">Enter your quote</span>');
+
+        var exitTxt = t.exitFeeGbp === null ? "Quote" : (t.exitFeeGbp === 0 ? "£0" : "£" + t.exitFeeGbp);
+        var expNote = row.exportPeakNote ? " Peak 4–7pm export: " + row.exportPeakNote.toFixed(2) + "p/kWh." : "";
+
+        function cellInput(field, val, label) {
+          var vStr = (val === null || val === undefined || isNaN(val)) ? "" : String(val);
+          var ph = (val === null || val === undefined) ? ' placeholder="Quote"' : "";
+          return '<td><input class="tc-cell-in" type="number" step="0.01" min="0" max="200" ' +
+            'data-id="' + escapeHtml(t.id) + '" data-field="' + field + '" ' +
+            'aria-label="' + escapeHtml(t.name + " " + label) + '" value="' + escapeHtml(vStr) + '"' + ph + '></td>';
+        }
+
+        var netHtml = row.netGbp !== null
+          ? '<strong>' + fmtGbp(row.netGbp) + '</strong><span class="tc-net-sub">' +
+            fmtGbp2(row.cost.importCostGbp + row.cost.standingCostGbp) +
+            (row.cost.exportEarnGbp > 0 ? ' − ' + fmtGbp2(row.cost.exportEarnGbp) : '') + '</span>'
+          : '<span class="tc-muted">Enter quote</span>';
+
+        return '<tr class="' + (isBestOpen ? 'tc-row-win' : '') + '">' +
+          '<td class="tc-name-cell">' +
+            '<div class="tc-tname">' + escapeHtml(t.name) + '</div>' +
+            '<div class="tc-badges">' + badges.join(" ") + '</div>' +
+            '<div class="tc-elig">' + escapeHtml(t.eligibility + expNote) + ' ' +
+              '<a href="' + escapeHtml(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">Source<span class="sr sr-nt"> (opens in new tab)</span></a>' +
+            '</div>' +
+          '</td>' +
+          cellInput("day", r.day, "day rate p/kWh") +
+          cellInput("cheap", r.cheap, "cheap rate p/kWh") +
+          cellInput("peak", r.peak, "4-7pm rate p/kWh") +
+          cellInput("standing", r.standing, "standing charge p/day") +
+          cellInput("export", r.export, "export rate p/kWh") +
+          '<td>' + exitTxt + '</td>' +
+          '<td class="tc-net-cell">' + netHtml + '</td>' +
+        '</tr>';
+      }).join("");
+    }
+
+    function onEquipmentChange() {
+      state.equipment = {
+        ev: els.eqEv.checked,
+        solar: els.eqSolar.checked,
+        battery: els.eqBattery.checked,
+        heatpump: els.eqHp.checked
+      };
+      if (!state.userEditedUsage) {
+        state.usage = presetForEquipment(state.equipment);
+        syncUsageInputs();
+        els.presetNote.textContent = "Preset estimate applied for your selected equipment — replace with your own kWh figures.";
+      }
+      render();
+    }
+
+    // Event bindings
+    [els.eqEv, els.eqSolar, els.eqBattery, els.eqHp].forEach(function (cb) {
+      cb.addEventListener("change", onEquipmentChange);
+    });
+
+    els.applyPreset.addEventListener("click", function () {
+      state.userEditedUsage = false;
+      state.usage = presetForEquipment(state.equipment);
+      syncUsageInputs();
+      els.presetNote.textContent = "Preset estimate applied — replace with your own kWh figures.";
+      render();
+    });
+
+    els.region.addEventListener("change", function () {
+      state.region = els.region.value;
+      state.overrides = {};
+      syncCurrentFromPicklist();
+      render();
+    });
+
+    els.filterAll.addEventListener("change", function () {
+      state.variableOnly = false;
+      render();
+    });
+    els.filterVar.addEventListener("change", function () {
+      state.variableOnly = true;
+      render();
+    });
+
+    els.importKwh.addEventListener("input", function () {
+      state.userEditedUsage = true;
+      state.usage.importKwh = Math.max(0, parseFloat(els.importKwh.value) || 0);
+      render();
+    });
+    els.exportKwh.addEventListener("input", function () {
+      state.userEditedUsage = true;
+      state.usage.exportKwh = Math.max(0, parseFloat(els.exportKwh.value) || 0);
+      render();
+    });
+
+    els.cheapPct.addEventListener("input", function () {
+      state.userEditedUsage = true;
+      var c = Math.min(100, Math.max(0, parseInt(els.cheapPct.value, 10) || 0));
+      state.usage.cheapPct = c;
+      if (state.usage.cheapPct + state.usage.peakPct > 100) {
+        state.usage.peakPct = 100 - c;
+        els.peakPct.value = state.usage.peakPct;
+      }
+      updateShareLabels();
+      render();
+    });
+
+    els.peakPct.addEventListener("input", function () {
+      state.userEditedUsage = true;
+      var p = Math.min(100, Math.max(0, parseInt(els.peakPct.value, 10) || 0));
+      state.usage.peakPct = p;
+      if (state.usage.cheapPct + state.usage.peakPct > 100) {
+        state.usage.cheapPct = 100 - p;
+        els.cheapPct.value = state.usage.cheapPct;
+      }
+      updateShareLabels();
+      render();
+    });
+
+    var shareBtns = document.querySelectorAll("[data-share-preset]");
+    for (var s = 0; s < shareBtns.length; s++) {
+      shareBtns[s].addEventListener("click", function (e) {
+        var btn = e.currentTarget;
+        state.userEditedUsage = true;
+        state.usage.cheapPct = parseInt(btn.getAttribute("data-cheap"), 10);
+        state.usage.peakPct = parseInt(btn.getAttribute("data-peak"), 10);
+        syncUsageInputs();
+        render();
+      });
+    }
+
+    els.curSelect.addEventListener("change", function () {
+      state.currentTariffId = els.curSelect.value;
+      syncCurrentFromPicklist();
+      render();
+    });
+
+    [
+      [els.curDay, "day"],
+      [els.curCheap, "cheap"],
+      [els.curPeak, "peak"],
+      [els.curSc, "standing"],
+      [els.curExp, "export"]
+    ].forEach(function (pair) {
+      pair[0].addEventListener("input", function () {
+        var v = parseFloat(pair[0].value);
+        state.currentRates[pair[1]] = isNaN(v) ? null : v;
+        render();
+      });
+    });
+
+    // Inline table rate editing (event delegation)
+    els.tbody.addEventListener("input", function (e) {
+      var inp = e.target;
+      if (!inp || !inp.classList || !inp.classList.contains("tc-cell-in")) return;
+      var id = inp.getAttribute("data-id");
+      var field = inp.getAttribute("data-field");
+      var raw = inp.value.trim();
+      var val = raw === "" ? null : parseFloat(raw);
+      if (!state.overrides[id]) state.overrides[id] = {};
+      state.overrides[id][field] = (val === null || isNaN(val)) ? null : val;
+      // Recalculate net cost cell + banner without replacing focus!
+      var result = compareTariffs(
+        state.rateSet.tariffs, state.region, state.overrides, state.usage,
+        state.currentRates, state.equipment, state.variableOnly
+      );
+      var rowObj = result.rows.find(function (r) { return r.tariff.id === id; });
+      var tr = inp.closest("tr");
+      if (tr && rowObj) {
+        var netTd = tr.querySelector(".tc-net-cell");
+        if (netTd) {
+          netTd.innerHTML = rowObj.netGbp !== null
+            ? '<strong>' + fmtGbp(rowObj.netGbp) + '</strong><span class="tc-net-sub">' +
+              fmtGbp2(rowObj.cost.importCostGbp + rowObj.cost.standingCostGbp) +
+              (rowObj.cost.exportEarnGbp > 0 ? ' − ' + fmtGbp2(rowObj.cost.exportEarnGbp) : '') + '</span>'
+            : '<span class="tc-muted">Enter quote</span>';
+        }
+      }
+      if (result.cheapest) {
+        var sav = result.savingGbp;
+        els.banner.textContent = (sav !== null && sav > 0.5)
+          ? "Cheapest for you here: " + result.cheapest.tariff.name + ", estimated saving " + fmtGbp(sav) + " a year compared with your current tariff"
+          : "Cheapest for you here: " + result.cheapest.tariff.name + " (" + fmtGbp(result.cheapest.netGbp) + "/yr)";
+      }
+      els.resetOverrides.hidden = Object.keys(state.overrides).length === 0;
+    });
+
+    els.resetOverrides.addEventListener("click", function () {
+      state.overrides = {};
+      render();
+    });
+
+    for (var h = 0; h < els.tableHeaders.length; h++) {
+      els.tableHeaders[h].addEventListener("click", function (e) {
+        var key = e.currentTarget.getAttribute("data-sort");
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+        } else {
+          state.sortKey = key;
+          state.sortDir = "asc";
+        }
+        render();
+      });
+    }
+
+    // Fetch data/tariff-rates.json
+    fetch(DATA_URL)
+      .then(function (r) {
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .then(function (data) {
+        state.data = data;
+        var picked = pickRateSet(data.rateSets, state.todayIso);
+        state.rateSet = picked.rateSet;
+        state.rateMode = picked.mode;
+        state.region = data.defaultRegion || "_M";
+
+        // Populate regions
+        els.region.innerHTML = Object.keys(data.regions).map(function (k) {
+          var sel = k === state.region ? " selected" : "";
+          return '<option value="' + k + '"' + sel + '>' + escapeHtml(data.regions[k]) + ' (' + k.slice(1) + ')</option>';
+        }).join("");
+
+        // Populate current tariff pick-list (only tariffs with complete published rates)
+        els.curSelect.innerHTML = state.rateSet.tariffs
+          .filter(function (t) { return !t.incompleteRates; })
+          .map(function (t) {
+            return '<option value="' + escapeHtml(t.id) + '">' + escapeHtml(t.name) + '</option>';
+          }).join("");
+
+        var modeNote = state.rateMode === "upcoming"
+          ? "Showing " + state.rateSet.label + " rates (effective from " + fmtDateUk(state.rateSet.effectiveFrom) + "). "
+          : "Active rate set: " + state.rateSet.label + ". ";
+        els.rateMeta.textContent = modeNote + "Rates checked " + fmtDateUk(state.rateSet.checkedDate) +
+          " (Direct Debit, electricity only, 0% VAT until 30 June 2027). Rates from 1 Jan 2027 may change with the new price cap.";
+
+        syncCurrentFromPicklist();
+        syncUsageInputs();
+        renderChanges();
+        renderSources();
+        render();
+      })
+      .catch(function (err) {
+        els.banner.textContent = "Could not load tariff rate data.";
+        els.bannerSub.textContent = "Please reload the page (" + err.message + ").";
+      });
+  }
+
+  return {
+    init: init,
+    todayLondonIso: todayLondonIso,
+    pickRateSet: pickRateSet,
+    activeChanges: activeChanges,
+    presetForEquipment: presetForEquipment,
+    tariffMatchesFilter: tariffMatchesFilter,
+    computeAnnualCost: computeAnnualCost,
+    compareTariffs: compareTariffs
+  };
+});
