@@ -16,7 +16,7 @@
   "use strict";
 
   var DAYS_PER_YEAR = 365;
-  var DATA_URL = "../data/tariff-rates.json?v=20261231-1";
+  var DATA_URL = "../data/tariff-rates.json?v=20261231-2";
 
   function todayLondonIso(now) {
     var d = now instanceof Date ? now : new Date();
@@ -336,6 +336,8 @@
         return '<li><strong>' + escapeHtml(t.name) + '</strong> (' + escapeHtml(t.supplier) + '): ' +
           '<a href="' + escapeHtml(t.sourceUrl) + '" target="_blank" rel="noopener noreferrer">' +
           escapeHtml(t.sourceLabel) + '<span class="sr sr-nt"> (opens in new tab)</span></a>' +
+          (t.eligibilitySourceUrl ? '; <a href="' + escapeHtml(t.eligibilitySourceUrl) + '" target="_blank" rel="noopener noreferrer">Eligibility<span class="sr sr-nt"> (opens in new tab)</span></a>' : "") +
+          (t.exportSourceUrl ? '; <a href="' + escapeHtml(t.exportSourceUrl) + '" target="_blank" rel="noopener noreferrer">Export rate<span class="sr sr-nt"> (opens in new tab)</span></a>' : "") +
           ' — checked ' + fmtDateUk(t.checkedDate) +
           (t.estimated ? ' <em>(estimate: ' + escapeHtml(t.estimateNote || "historical average") + ')</em>' : "") +
           '</li>';

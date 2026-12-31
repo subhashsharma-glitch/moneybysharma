@@ -1077,6 +1077,126 @@
           }
         },
         {
+          "id": "octopus-intelligent-go-max",
+          "name": "Intelligent Octopus Go Max",
+          "supplier": "Octopus Energy",
+          "type": "variable",
+          "requires": [
+            "ev"
+          ],
+          "exitFeeGbp": 0,
+          "eligibility": "Variable EV tariff (Octopus also calls it Flexible Max): a lower cheap rate and a higher day rate than standard Intelligent Octopus Go; rates may change every three months. Compatible EV or smart charger (controlled through the Octopus app) + a smart meter sending half-hourly readings + Direct Debit needed. No home battery or solar panels required; works with them. Listed for new customers by Octopus (checked 31 Dec 2026); new Octopus customers first switch to Flexible Octopus. Whole home at the cheap rate 23:30–05:30 (6 hrs), plus up to 6 hours a day of smart EV charging. No exit fee. Export: Outgoing Octopus.",
+          "cheapWindow": "23:30–05:30 (6 hrs) + smart slots",
+          "exportLabel": "Outgoing Octopus (12p)",
+          "estimated": false,
+          "ratesEffectiveFrom": "2027-01-01",
+          "sourceLabel": "Octopus Energy API (IOG-SMB-VAR-26-10-29)",
+          "sourceUrl": "https://api.octopus.energy/v1/products/IOG-SMB-VAR-26-10-29/",
+          "eligibilitySourceUrl": "https://octopus.energy/help-and-faqs/articles/how-does-intelligent-octopus-go-work/",
+          "exportSourceUrl": "https://api.octopus.energy/v1/products/OUTGOING-VAR-24-10-26/",
+          "checkedDate": "2026-12-31",
+          "regions": {
+            "_A": {
+              "day": 38.62,
+              "cheap": 6.5,
+              "peak": 38.62,
+              "standing": 51.94,
+              "export": 12.0
+            },
+            "_B": {
+              "day": 36.44,
+              "cheap": 6.5,
+              "peak": 36.44,
+              "standing": 51.02,
+              "export": 12.0
+            },
+            "_C": {
+              "day": 38.27,
+              "cheap": 6.5,
+              "peak": 38.27,
+              "standing": 42.56,
+              "export": 12.0
+            },
+            "_D": {
+              "day": 40.72,
+              "cheap": 6.5,
+              "peak": 40.72,
+              "standing": 67.01,
+              "export": 12.0
+            },
+            "_E": {
+              "day": 36.98,
+              "cheap": 6.5,
+              "peak": 36.98,
+              "standing": 56.89,
+              "export": 12.0
+            },
+            "_F": {
+              "day": 36.85,
+              "cheap": 6.5,
+              "peak": 36.85,
+              "standing": 60.97,
+              "export": 12.0
+            },
+            "_G": {
+              "day": 38.26,
+              "cheap": 6.5,
+              "peak": 38.26,
+              "standing": 45.12,
+              "export": 12.0
+            },
+            "_H": {
+              "day": 37.68,
+              "cheap": 6.5,
+              "peak": 37.68,
+              "standing": 47.74,
+              "export": 12.0
+            },
+            "_J": {
+              "day": 38.95,
+              "cheap": 6.5,
+              "peak": 38.95,
+              "standing": 52.48,
+              "export": 12.0
+            },
+            "_K": {
+              "day": 38.27,
+              "cheap": 6.5,
+              "peak": 38.27,
+              "standing": 54.63,
+              "export": 12.0
+            },
+            "_L": {
+              "day": 38.13,
+              "cheap": 6.5,
+              "peak": 38.13,
+              "standing": 55.8,
+              "export": 12.0
+            },
+            "_M": {
+              "day": 37.33,
+              "cheap": 6.5,
+              "peak": 37.33,
+              "standing": 61.13,
+              "export": 12.0
+            },
+            "_N": {
+              "day": 38.42,
+              "cheap": 6.5,
+              "peak": 38.42,
+              "standing": 61.71,
+              "export": 12.0
+            },
+            "_P": {
+              "day": 37.07,
+              "cheap": 6.5,
+              "peak": 37.07,
+              "standing": 55.55,
+              "export": 12.0
+            }
+          }
+        },
+        {
           "id": "octopus-intelligent-go-fix",
           "name": "Intelligent Octopus Go 12M Fixed",
           "supplier": "Octopus Energy",
