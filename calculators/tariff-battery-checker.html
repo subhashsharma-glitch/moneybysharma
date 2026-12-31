@@ -13,7 +13,7 @@
 <script src="../assets/main.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/calc.js" defer></script>
-<script src="../assets/tariff-battery-checker.js?v=20261231-1" defer></script>
+<script src="../assets/tariff-battery-checker.js?v=20261231-2" defer></script>
 <style>
 .tbc-privacy{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:var(--radius);padding:.85rem 1rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.5}
 .tbc-privacy strong{color:#0f4c45}
@@ -50,6 +50,7 @@
 .tbc-empty{padding:1.5rem 1rem;text-align:center;background:#fafcfb;border:1px dashed var(--line);border-radius:10px;color:var(--muted)}
 .tbc-tbl td,.tbc-tbl th{white-space:nowrap;padding:.52rem .55rem;font-size:.9rem}
 .tbc-tbl td.tbc-wrap,.tbc-tbl th.tbc-wrap{white-space:normal;min-width:150px}
+footer.site .x-follow .x-ic{color:#1a1a1a}
 </style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -79,10 +80,10 @@
 </div>
 
 <div class="cp-btns" style="margin-top:.4rem;margin-bottom:.7rem">
-<button class="btn tbc-btn-orange" type="button" id="tbc-load-sample">Load sample (4 mos)</button>
+<button class="btn tbc-btn-orange" type="button" id="tbc-load-sample">Load sample data</button>
 <button class="btn tbc-btn-sec" type="button" id="tbc-download-sample">Download sample CSV</button>
 </div>
-<p class="cp-hint" style="margin:0 0 .6rem">The sample covers 1 September to 31 December 2026 (5,858 half-hourly rows, including the October BST/GMT clock change). It is synthetic example data, not anyone's real usage.</p>
+<p class="cp-hint" style="margin:0 0 .6rem"><strong>Made-up sample data, not anyone's real usage.</strong> The sample covers 1 September to 31 December 2026 (5,858 half-hourly rows, including the October BST/GMT clock change) and adds up to 1,137.8 kWh. It imitates a typical UK household: fridge and freezer, standby devices, timed dishwasher, washing machine and overnight water heating use electricity at night (28.7% between 23:30 and 07:30), while 21.7% is used in the evening peak (16:00–19:00). Usage rises towards winter and differs between weekdays and weekends.</p>
 
 <div class="tbc-status" id="tbc-file-status" aria-live="polite">No CSV loaded yet. Drop your file(s) above or click <strong>Load sample data</strong> to try the checker.</div>
 

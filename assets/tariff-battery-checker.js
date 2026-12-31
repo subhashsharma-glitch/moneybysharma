@@ -284,32 +284,56 @@
     };
   }
 
-  // --- Deterministic realistic synthetic sample (1 Sep 2026 to 31 Dec 2026, 122 days, 5,858 half-hours, BST->GMT) ---
+  // Made-up sample: typical UK household pattern, 1 Sep to 31 Dec 2026. Not based on anyone's real usage.
   function generateSampleCsv() {
     var lines = ["Consumption (kWh), Start, End"];
     var startUtc = Date.UTC(2026, 7, 31, 23, 0, 0); // 2026-09-01 00:00+01:00 (BST)
     var endUtc = Date.UTC(2027, 0, 1, 0, 0, 0);    // 2027-01-01 00:00+00:00 (GMT)
+    // kWh per half hour. Fridges, freezers and standby devices run throughout the day and night.
     var profile = [
-      0.11, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, 0.10, // 00:00–03:30
-      0.10, 0.10, 0.11, 0.12, 0.16, 0.24, 0.42, 0.56, // 04:00–07:30
-      0.52, 0.36, 0.24, 0.21, 0.20, 0.19, 0.19, 0.20, // 08:00–11:30
-      0.24, 0.26, 0.22, 0.20, 0.20, 0.21, 0.24, 0.30, // 12:00–15:30
-      0.54, 0.72, 0.88, 0.94, 0.86, 0.74, 0.60, 0.48, // 16:00–19:30 (16:00–19:00 peak)
-      0.40, 0.34, 0.28, 0.23, 0.19, 0.16, 0.14, 0.12  // 20:00–23:30
+      0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09, 0.09, // 00:00–03:30
+      0.09, 0.09, 0.09, 0.10, 0.11, 0.13, 0.17, 0.22, // 04:00–07:30
+      0.23, 0.19, 0.15, 0.14, 0.13, 0.13, 0.13, 0.14, // 08:00–11:30
+      0.15, 0.16, 0.14, 0.13, 0.13, 0.14, 0.15, 0.18, // 12:00–15:30
+      0.30, 0.36, 0.42, 0.43, 0.39, 0.34, 0.34, 0.30, // 16:00–19:30 (16:00–19:00 peak)
+      0.28, 0.26, 0.23, 0.20, 0.17, 0.14, 0.12, 0.10  // 20:00–23:30
     ];
-    var monthMult = { 9: 0.84, 10: 0.96, 11: 1.12, 12: 1.24 };
-    var idx = 0;
     for (var t = startUtc; t < endUtc; t += 1800000) {
       var uk = utcMsToUkLocal(t);
+      var dayNum = Math.round((Date.UTC(uk.year, uk.month - 1, uk.day) - Date.UTC(2026, 8, 1)) / 86400000);
       var dow = new Date(Date.UTC(uk.year, uk.month - 1, uk.day)).getUTCDay();
       var isWeekend = (dow === 0 || dow === 6);
-      var base = profile[uk.slot48];
-      if (isWeekend && uk.hour >= 9 && uk.hour < 16) base *= 1.32;
-      if (isWeekend && uk.hour >= 7 && uk.hour < 9) base *= 0.82;
-      var wave = 1 + 0.14 * Math.sin(idx * 0.37 + uk.day * 1.1) + 0.08 * Math.cos(idx * 1.13);
-      var kwh = Math.max(0.05, base * (monthMult[uk.month] || 1) * wave);
+      var season = 0.85 + 0.35 * dayNum / 121; // gradual rise from September into winter
+      var dayVar = 1 + 0.06 * Math.sin(dayNum * 1.7) + 0.04 * Math.cos(dayNum * 0.73);
+      var slot = uk.slot48;
+      var base = profile[slot];
+      if (isWeekend) {
+        if (uk.hour >= 6 && uk.hour < 9) base *= 0.75;
+        if (uk.hour >= 9 && uk.hour < 12) base += 0.09;
+        if (uk.hour >= 12 && uk.hour < 16) base *= 1.30;
+        if (uk.hour >= 19 && uk.hour < 23) base += 0.03;
+      }
+      var extra = 0;
+      // Timed immersion or storage-style heating overnight.
+      if (slot >= 1 && slot <= 3) extra += [0, 0.26, 0.26, 0.18][slot] * season;
+      // Delayed-start dishwasher on most nights.
+      if (dayNum % 4 !== 3 || isWeekend) {
+        if (slot === 5) extra += 0.34;
+        if (slot === 6) extra += 0.24;
+        if (slot === 7) extra += 0.10;
+      }
+      // Washing machine: early morning on some weekdays, late morning at weekends.
+      if (!isWeekend && (dayNum % 3 === 0)) {
+        if (slot === 10) extra += 0.30;
+        if (slot === 11) extra += 0.22;
+        if (slot === 12) extra += 0.10;
+      }
+      if (isWeekend) {
+        if (slot >= 20 && slot <= 22) extra += 0.22;
+      }
+      var wave = 1 + 0.08 * Math.sin(slot * 1.37 + dayNum * 0.91);
+      var kwh = Math.max(0.04, 0.88 * (base * season * wave + extra) * dayVar);
       lines.push(kwh.toFixed(3) + ", " + formatIsoUk(t) + ", " + formatIsoUk(t + 1800000));
-      idx++;
     }
     return lines.join("\n") + "\n";
   }
@@ -810,7 +834,7 @@
     var periodNote = document.getElementById("tbc-period-note");
     if (periodNote) {
       var notes = [];
-      if (state.isSample) notes.push("Showing synthetic sample data (not anyone's real usage).");
+      if (state.isSample) notes.push("Made-up sample data, not anyone's real usage.");
       notes.push(stats.uniqueRows.toLocaleString("en-GB") + " " + stats.intervalMinutes + "-minute intervals loaded");
       if (stats.duplicatesRemoved > 0) notes.push(stats.duplicatesRemoved + " duplicate(s) removed");
       if (stats.dstDays.length) notes.push("UK clock-change day handled: " + stats.dstDays.join(", "));
@@ -918,7 +942,7 @@
 
     if (statusEl) {
       statusEl.className = "tbc-status";
-      statusEl.textContent = (isSample ? "Loaded synthetic sample CSV" : "Loaded " + parsed.stats.fileCount + " file(s): " + label) +
+      statusEl.textContent = (isSample ? "Loaded made-up sample CSV, not anyone's real usage" : "Loaded " + parsed.stats.fileCount + " file(s): " + label) +
         " — " + parsed.stats.uniqueRows.toLocaleString("en-GB") + " rows (" + parsed.stats.startDate + " to " + parsed.stats.endDate + ")" +
         (parsed.stats.duplicatesRemoved ? ", " + parsed.stats.duplicatesRemoved + " duplicate(s) removed" : "") +
         (parsed.stats.skippedRows ? ", " + parsed.stats.skippedRows + " invalid row(s) skipped" : "") + ".";
