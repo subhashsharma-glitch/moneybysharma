@@ -1484,26 +1484,26 @@
   function initEnergy() {
     function getExamples() {
       return {
-        importRate: 26.32,   // Ofgem Oct–Dec 2026 Direct Debit electricity cap (p/kWh)
+        importRate: 32.69,   // Ofgem Jan–Mar 2027 Direct Debit electricity cap (p/kWh)
         offPeakRate: 7.0,    // Typical EV / battery off-peak tariff (p/kWh)
         exportRate: 15.0,    // Illustrative SEG export rate (p/kWh)
-        standing: 54.83,     // Ofgem Oct–Dec 2026 electricity standing charge (p/day)
+        standing: 54.77,     // Ofgem Jan–Mar 2027 electricity standing charge (p/day)
         petrolPrice: 1.38,   // £/litre
         petrolMpg: 42,       // mpg
         months: [
-          { month: "Oct 2026", days: 31, peakKwh: 85, offPeakKwh: 320, solarKwh: 190, exportKwh: 70, evMiles: 650, evKwh: 185 },
-          { month: "Nov 2026", days: 30, peakKwh: 110, offPeakKwh: 390, solarKwh: 115, exportKwh: 30, evMiles: 600, evKwh: 175 },
-          { month: "Dec 2026", days: 31, peakKwh: 135, offPeakKwh: 430, solarKwh: 85, exportKwh: 15, evMiles: 700, evKwh: 205 }
+          { month: "Jan 2027", days: 31, peakKwh: 85, offPeakKwh: 320, solarKwh: 190, exportKwh: 70, evMiles: 650, evKwh: 185 },
+          { month: "Feb 2027", days: 28, peakKwh: 110, offPeakKwh: 390, solarKwh: 115, exportKwh: 30, evMiles: 600, evKwh: 175 },
+          { month: "Mar 2027", days: 31, peakKwh: 135, offPeakKwh: 430, solarKwh: 85, exportKwh: 15, evMiles: 700, evKwh: 205 }
         ]
       };
     }
 
     function getBlank() {
       return {
-        importRate: 26.32,
+        importRate: 32.69,
         offPeakRate: 7.0,
         exportRate: 15.0,
-        standing: 54.83,
+        standing: 54.77,
         petrolPrice: 1.38,
         petrolMpg: 42,
         months: [{ month: "Jan 2027", days: 31, peakKwh: 0, offPeakKwh: 0, solarKwh: 0, exportKwh: 0, evMiles: 0, evKwh: 0 }]
@@ -1517,7 +1517,7 @@
         '<div class="trk-kpis" data-kpis></div>' +
         '<div class="trk-panel">' +
           '<div class="trk-panel-head"><h2>1. Your electricity tariff &amp; petrol comparison</h2></div>' +
-          '<p class="hint" style="margin:0 0 .7rem">Default peak rate (26.32p/kWh) and standing charge (54.83p/day) match the Ofgem Oct–Dec 2026 Direct Debit electricity cap (0% VAT on domestic electricity). Replace with your own tariff rates.</p>' +
+          '<p class="hint" style="margin:0 0 .7rem">Default peak rate (32.69p/kWh) and standing charge (54.77p/day) match the Ofgem Jan–Mar 2027 Direct Debit electricity cap (0% VAT on domestic electricity). Replace with your own tariff rates. Source (checked 31 December 2026): <a href="https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges" target="_blank" rel="noopener noreferrer">Ofgem – Energy price cap unit rates and standing charges (1 Jan – 31 Mar 2027)<span class="sr sr-nt"> (opens in new tab)</span></a>.</p>' +
           '<div class="trk-controls">' +
             '<div class="trk-field"><label for="en-imp">Peak / standard import (p/kWh)</label><input id="en-imp" type="number" step="0.01" min="0" value="' + state.importRate + '"></div>' +
             '<div class="trk-field"><label for="en-off">Off-peak import (p/kWh)</label><input id="en-off" type="number" step="0.01" min="0" value="' + state.offPeakRate + '"></div>' +
@@ -1612,10 +1612,10 @@
         [{ v: "Light-teal cells are your tariff inputs. Monthly totals link live from Monthly Log. Information only — not financial advice.", s: 2 }, { v: "", s: 2 }, { v: "", s: 2 }],
         [],
         [{ v: "Tariff / Comparison Input", s: 3 }, { v: "Value", s: 3 }, { v: "Unit / Notes", s: 3 }],
-        [{ v: "Peak / Standard Import Rate", s: 4 }, { v: num(state.importRate), s: 20 }, { v: "p/kWh (Oct–Dec 2026 Ofgem cap: 26.32p)", s: 8 }],
+        [{ v: "Peak / Standard Import Rate", s: 4 }, { v: num(state.importRate), s: 20 }, { v: "p/kWh (Jan–Mar 2027 Ofgem cap: 32.69p)", s: 8 }],
         [{ v: "Off-Peak Import Rate", s: 4 }, { v: num(state.offPeakRate), s: 20 }, { v: "p/kWh (e.g. overnight EV / battery rate)", s: 8 }],
         [{ v: "Export / SEG Rate", s: 4 }, { v: num(state.exportRate), s: 20 }, { v: "p/kWh", s: 8 }],
-        [{ v: "Electricity Standing Charge", s: 4 }, { v: num(state.standing), s: 20 }, { v: "p/day (Oct–Dec 2026 Ofgem cap: 54.83p)", s: 8 }],
+        [{ v: "Electricity Standing Charge", s: 4 }, { v: num(state.standing), s: 20 }, { v: "p/day (Jan–Mar 2027 Ofgem cap: 54.77p)", s: 8 }],
         [{ v: "Comparison Petrol Price", s: 4 }, { v: num(state.petrolPrice), s: 20 }, { v: "£/litre", s: 8 }],
         [{ v: "Comparison Petrol Efficiency", s: 4 }, { v: num(state.petrolMpg), s: 6 }, { v: "UK mpg (1 imperial gallon = 4.54609 L)", s: 8 }],
         [],

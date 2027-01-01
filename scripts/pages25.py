@@ -31,6 +31,9 @@ SHELL = ["/offline.html", "/assets/style.css", "/assets/main.js", "/assets/searc
          "/assets/icons/icon-192.png", "/assets/icons/apple-touch-icon.png", "/manifest.webmanifest"]
 _h = _hl.sha256(pages["offline.html"].encode() + PWA_HEAD.encode())
 for _p in SHELL[1:]: _h.update(open(_p.lstrip("/"), "rb").read())
+# Invalidate returning visitors' cached home energy tracker and download when their defaults change.
+for _p in ["/assets/trackers.js", "/assets/downloads/moneybysharma-home-energy-battery-ev-log.xlsx"]:
+    _h.update(open(_p.lstrip("/"), "rb").read())
 SW_VERSION = "mbs-" + _h.hexdigest()[:10]
 open("sw.js", "w").write(open("scripts/sw_template.js").read().replace("__VERSION__", SW_VERSION).replace("__SHELL__", _js.dumps(SHELL)))
 print("pwa: sw cache", SW_VERSION)
