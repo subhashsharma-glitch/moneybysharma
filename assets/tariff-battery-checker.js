@@ -19,8 +19,8 @@
     svtQ4U: 26.32, svtQ4S: 54.83,
     svtQ1U: 32.69, svtQ1S: 54.77,
     eco7Night: 14.00, eco7Day: 32.00, eco7Sc: 55.00, eco7Win: "0030-0730",
-    iogCheap: 9.90, iogDay: 32.88, iogSc: 60.97,
-    cosyCheap: 13.52, cosyStd: 27.56, cosyPeak: 41.34, cosySc: 60.70,
+    iogCheap: 9.90, iogDay: 32.88, iogSc: 60.57,
+    cosyCheap: 16.58, cosyStd: 33.80, cosyPeak: 50.70, cosySc: 60.57,
     agileSc: 63.11, agileFb: 24.00
   };
 

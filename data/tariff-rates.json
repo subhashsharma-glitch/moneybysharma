@@ -23,7 +23,7 @@
       "label": "Jan–Mar 2027 (Ofgem cap period 17b)",
       "effectiveFrom": "2027-01-01",
       "effectiveTo": "2027-03-31",
-      "checkedDate": "2026-12-31",
+      "checkedDate": "2027-01-02",
       "notes": "Ofgem Jan–Mar 2027 Direct Debit electricity rates (0% VAT on electricity until 30 June 2027), plus officially published 14-region Direct Debit rate tables from Octopus Energy (public API), E.ON Next (1 Jan 2027 PDFs), EDF Energy (1 Jan 2027 PDF & Heat Pump Tracker formula), Utility Warehouse (1 Jan 2027 & Fixed Start 109 TIL PDFs), OVO Energy (Simpler Energy at Ofgem cap + Charge Anytime 13.33p/kWh PAYG EV add-on), and British Gas (Oct–Dec 2026 PDF, flagged pending Jan 2027 PDF). Suppliers that do not publish public 14-region tables for a tariff are marked quote-only and excluded from the Cheapest pick.",
       "tariffs": [
         {
@@ -40,7 +40,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "Ofgem price cap regional rates (Jan–Mar 2027)",
           "sourceUrl": "https://www.ofgem.gov.uk/your-energy-supply/your-energy-bill/energy-price-cap-unit-rates-and-standing-charges",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -157,7 +157,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "Octopus Energy API (VAR-22-11-01)",
           "sourceUrl": "https://api.octopus.energy/v1/products/VAR-22-11-01/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -273,7 +273,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "Octopus Energy API (VAR-22-11-01 E-2R)",
           "sourceUrl": "https://api.octopus.energy/v1/products/VAR-22-11-01/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 41.89,
@@ -389,7 +389,7 @@
           "ratesEffectiveFrom": "2026-12-16",
           "sourceLabel": "Octopus Energy API (OE-FIX-12M-26-12-16)",
           "sourceUrl": "https://api.octopus.energy/v1/products/OE-FIX-12M-26-12-16/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 30.33,
@@ -505,7 +505,7 @@
           "ratesEffectiveFrom": "2026-12-16",
           "sourceLabel": "Octopus Energy API (OE-FIX-18M-26-12-16)",
           "sourceUrl": "https://api.octopus.energy/v1/products/OE-FIX-18M-26-12-16/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 29.1,
@@ -614,111 +614,111 @@
           "type": "variable",
           "requires": [],
           "exitFeeGbp": 0,
-          "eligibility": "Smart meter needed. Unit rate changes daily with wholesale prices (capped at 100p/kWh). Estimate = 14-day average (18–31 Dec 2026, SILVER-26-12-18).",
+          "eligibility": "Smart meter needed. Unit rate changes daily with wholesale prices (capped at 100p/kWh). Estimate = 15-day average since product launch (18 Dec 2026–1 Jan 2027, SILVER-26-12-18).",
           "cheapWindow": "Daily rate (no fixed cheap window)",
           "exportLabel": "Outgoing Octopus (12p)",
           "estimated": true,
-          "estimateNote": "14-day mean from Octopus API, 18–31 Dec 2026",
+          "estimateNote": "15-day mean since product launch from Octopus API, 18 Dec 2026–1 Jan 2027",
           "ratesEffectiveFrom": "2026-12-18",
           "sourceLabel": "Octopus Energy API (SILVER-26-12-18)",
           "sourceUrl": "https://api.octopus.energy/v1/products/SILVER-26-12-18/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 24.51,
-              "cheap": 24.51,
-              "peak": 24.51,
+              "day": 24.82,
+              "cheap": 24.82,
+              "peak": 24.82,
               "standing": 50.43,
               "export": 12
             },
             "_B": {
-              "day": 23.25,
-              "cheap": 23.25,
-              "peak": 23.25,
+              "day": 23.55,
+              "cheap": 23.55,
+              "peak": 23.55,
               "standing": 50.05,
               "export": 12
             },
             "_C": {
-              "day": 24.3,
-              "cheap": 24.3,
-              "peak": 24.3,
+              "day": 24.61,
+              "cheap": 24.61,
+              "peak": 24.61,
               "standing": 41.35,
               "export": 12
             },
             "_D": {
-              "day": 25.93,
-              "cheap": 25.93,
-              "peak": 25.93,
+              "day": 26.24,
+              "cheap": 26.24,
+              "peak": 26.24,
               "standing": 66.57,
               "export": 12
             },
             "_E": {
-              "day": 23.57,
-              "cheap": 23.57,
-              "peak": 23.57,
+              "day": 23.88,
+              "cheap": 23.88,
+              "peak": 23.88,
               "standing": 56.13,
               "export": 12
             },
             "_F": {
-              "day": 23.54,
-              "cheap": 23.54,
-              "peak": 23.54,
+              "day": 23.84,
+              "cheap": 23.84,
+              "peak": 23.84,
               "standing": 60.48,
               "export": 12
             },
             "_G": {
-              "day": 24.87,
-              "cheap": 24.87,
-              "peak": 24.87,
+              "day": 25.18,
+              "cheap": 25.18,
+              "peak": 25.18,
               "standing": 44.2,
               "export": 12
             },
             "_H": {
-              "day": 24.21,
-              "cheap": 24.21,
-              "peak": 24.21,
+              "day": 24.51,
+              "cheap": 24.51,
+              "peak": 24.51,
               "standing": 46.21,
               "export": 12
             },
             "_J": {
-              "day": 24.7,
-              "cheap": 24.7,
-              "peak": 24.7,
+              "day": 25.01,
+              "cheap": 25.01,
+              "peak": 25.01,
               "standing": 50.92,
               "export": 12
             },
             "_K": {
-              "day": 24.66,
-              "cheap": 24.66,
-              "peak": 24.66,
+              "day": 24.96,
+              "cheap": 24.96,
+              "peak": 24.96,
               "standing": 54.32,
               "export": 12
             },
             "_L": {
-              "day": 24.88,
-              "cheap": 24.88,
-              "peak": 24.88,
+              "day": 25.18,
+              "cheap": 25.18,
+              "peak": 25.18,
               "standing": 54.48,
               "export": 12
             },
             "_M": {
-              "day": 23.69,
-              "cheap": 23.69,
-              "peak": 23.69,
+              "day": 24.01,
+              "cheap": 24.01,
+              "peak": 24.01,
               "standing": 60.56,
               "export": 12
             },
             "_N": {
-              "day": 24.14,
-              "cheap": 24.14,
-              "peak": 24.14,
+              "day": 24.45,
+              "cheap": 24.45,
+              "peak": 24.45,
               "standing": 60.31,
               "export": 12
             },
             "_P": {
-              "day": 24.93,
-              "cheap": 24.93,
-              "peak": 24.93,
+              "day": 25.22,
+              "cheap": 25.22,
+              "peak": 25.22,
               "standing": 54.04,
               "export": 12
             }
@@ -731,113 +731,113 @@
           "type": "variable",
           "requires": [],
           "exitFeeGbp": 0,
-          "eligibility": "Half-hourly smart meter needed. Prices change every 30 mins (capped at 100p/kWh). Estimate = 30-day average (1–30 Dec 2026): 00:00–05:00 cheap, 16:00–19:00 peak, rest day; paired with Agile Outgoing 30-day average.",
+          "eligibility": "Half-hourly smart meter needed. Prices change every 30 mins (capped at 100p/kWh). Estimate = 30-day average (3 Dec 2026–1 Jan 2027): 00:00–05:00 cheap, 16:00–19:00 peak, rest day; paired with Agile Outgoing 30-day average.",
           "cheapWindow": "Varies half-hourly (est. uses 00:00–05:00)",
           "exportLabel": "Agile Outgoing (30-day est.)",
           "estimated": true,
-          "estimateNote": "30-day mean from Octopus API, 1–30 Dec 2026 (import & Agile Outgoing export)",
-          "ratesEffectiveFrom": "2026-12-01",
+          "estimateNote": "30-day mean from Octopus API, 3 Dec 2026–1 Jan 2027 (import & Agile Outgoing export)",
+          "ratesEffectiveFrom": "2026-12-03",
           "sourceLabel": "Octopus Energy API (AGILE-24-10-01 & AGILE-OUTGOING-19-05-13)",
           "sourceUrl": "https://api.octopus.energy/v1/products/AGILE-24-10-01/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 49.39,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 48.22,
               "standing": 46.46,
-              "export": 16.33
+              "export": 15.92
             },
             "_B": {
-              "day": 27.27,
-              "cheap": 20.27,
-              "peak": 48.65,
+              "day": 26.37,
+              "cheap": 19.64,
+              "peak": 47.54,
               "standing": 52.24,
-              "export": 15.78
+              "export": 15.37
             },
             "_C": {
-              "day": 27.27,
-              "cheap": 20.27,
-              "peak": 46.75,
+              "day": 26.37,
+              "cheap": 19.64,
+              "peak": 45.64,
               "standing": 37.65,
-              "export": 16.41
+              "export": 15.99
             },
             "_D": {
-              "day": 30.32,
-              "cheap": 22.63,
-              "peak": 51.03,
+              "day": 29.33,
+              "cheap": 21.94,
+              "peak": 49.81,
               "standing": 62.7,
-              "export": 16.67
+              "export": 16.25
             },
             "_E": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 48.44,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 47.27,
               "standing": 58.63,
-              "export": 15.8
+              "export": 15.39
             },
             "_F": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 48.44,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 47.27,
               "standing": 66.71,
-              "export": 15.84
+              "export": 15.43
             },
             "_G": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 48.44,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 47.27,
               "standing": 47.6,
-              "export": 16.35
+              "export": 15.94
             },
             "_H": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 48.44,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 47.27,
               "standing": 59.26,
-              "export": 16.02
+              "export": 15.62
             },
             "_J": {
-              "day": 30.32,
-              "cheap": 22.63,
-              "peak": 50.09,
+              "day": 29.33,
+              "cheap": 21.94,
+              "peak": 48.87,
               "standing": 53.13,
-              "export": 16.23
+              "export": 15.82
             },
             "_K": {
-              "day": 30.32,
-              "cheap": 22.63,
-              "peak": 50.09,
+              "day": 29.33,
+              "cheap": 21.94,
+              "peak": 48.87,
               "standing": 59.11,
-              "export": 15.87
+              "export": 15.46
             },
             "_L": {
-              "day": 31.82,
-              "cheap": 23.81,
-              "peak": 50.79,
+              "day": 30.79,
+              "cheap": 23.09,
+              "peak": 49.52,
               "standing": 62.92,
-              "export": 15.78
+              "export": 15.38
             },
             "_M": {
-              "day": 27.27,
-              "cheap": 20.27,
-              "peak": 47.7,
+              "day": 26.37,
+              "cheap": 19.64,
+              "peak": 46.59,
               "standing": 63.11,
-              "export": 15.96
+              "export": 15.54
             },
             "_N": {
-              "day": 28.79,
-              "cheap": 21.45,
-              "peak": 49.39,
+              "day": 27.85,
+              "cheap": 20.79,
+              "peak": 48.22,
               "standing": 59.16,
-              "export": 16.05
+              "export": 15.63
             },
             "_P": {
-              "day": 33.32,
-              "cheap": 24.99,
-              "peak": 53.35,
+              "day": 32.25,
+              "cheap": 24.24,
+              "peak": 52.01,
               "standing": 57.07,
-              "export": 16.21
+              "export": 15.8
             }
           }
         },
@@ -854,107 +854,107 @@
           "cheapWindow": "00:30–05:30 (5 hrs)",
           "exportLabel": "Outgoing Octopus (12p)",
           "estimated": false,
-          "ratesEffectiveFrom": "2027-01-01",
+          "ratesEffectiveFrom": "2027-01-02",
           "sourceLabel": "Octopus Energy API (GO-VAR-22-10-14)",
           "sourceUrl": "https://api.octopus.energy/v1/products/GO-VAR-22-10-14/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 34.71,
-              "cheap": 9.4,
-              "peak": 34.71,
-              "standing": 51.67,
+              "day": 42.51,
+              "cheap": 12,
+              "peak": 42.51,
+              "standing": 51.58,
               "export": 12
             },
             "_B": {
-              "day": 33.03,
-              "cheap": 9.4,
-              "peak": 33.03,
-              "standing": 50.75,
+              "day": 40.83,
+              "cheap": 12,
+              "peak": 40.83,
+              "standing": 50.65,
               "export": 12
             },
             "_C": {
-              "day": 34.53,
-              "cheap": 9.4,
-              "peak": 34.53,
-              "standing": 42.29,
+              "day": 42.33,
+              "cheap": 12,
+              "peak": 42.33,
+              "standing": 42.24,
               "export": 12
             },
             "_D": {
-              "day": 35.75,
-              "cheap": 9.4,
-              "peak": 35.75,
-              "standing": 66.74,
+              "day": 43.55,
+              "cheap": 12,
+              "peak": 43.55,
+              "standing": 66.61,
               "export": 12
             },
             "_E": {
-              "day": 33.33,
-              "cheap": 9.4,
-              "peak": 33.33,
-              "standing": 56.61,
+              "day": 41.13,
+              "cheap": 12,
+              "peak": 41.13,
+              "standing": 56.5,
               "export": 12
             },
             "_F": {
-              "day": 33.32,
-              "cheap": 9.4,
-              "peak": 33.32,
-              "standing": 60.7,
+              "day": 41.12,
+              "cheap": 12,
+              "peak": 41.12,
+              "standing": 60.57,
               "export": 12
             },
             "_G": {
-              "day": 34.25,
-              "cheap": 9.4,
-              "peak": 34.25,
-              "standing": 44.85,
+              "day": 42.05,
+              "cheap": 12,
+              "peak": 42.05,
+              "standing": 44.75,
               "export": 12
             },
             "_H": {
-              "day": 34.81,
-              "cheap": 9.4,
-              "peak": 34.81,
-              "standing": 47.47,
+              "day": 42.61,
+              "cheap": 12,
+              "peak": 42.61,
+              "standing": 47.36,
               "export": 12
             },
             "_J": {
-              "day": 34.9,
-              "cheap": 9.4,
-              "peak": 34.9,
-              "standing": 52.21,
+              "day": 42.7,
+              "cheap": 12,
+              "peak": 42.7,
+              "standing": 52.13,
               "export": 12
             },
             "_K": {
-              "day": 34.51,
-              "cheap": 9.4,
-              "peak": 34.51,
-              "standing": 54.36,
+              "day": 42.31,
+              "cheap": 12,
+              "peak": 42.31,
+              "standing": 54.25,
               "export": 12
             },
             "_L": {
-              "day": 34.7,
-              "cheap": 9.4,
-              "peak": 34.7,
-              "standing": 55.52,
+              "day": 42.5,
+              "cheap": 12,
+              "peak": 42.5,
+              "standing": 55.44,
               "export": 12
             },
             "_M": {
-              "day": 33.06,
-              "cheap": 9.4,
-              "peak": 33.06,
-              "standing": 60.86,
+              "day": 40.86,
+              "cheap": 12,
+              "peak": 40.86,
+              "standing": 60.72,
               "export": 12
             },
             "_N": {
-              "day": 33.45,
-              "cheap": 9.4,
-              "peak": 33.45,
-              "standing": 61.44,
+              "day": 41.25,
+              "cheap": 12,
+              "peak": 41.25,
+              "standing": 61.29,
               "export": 12
             },
             "_P": {
-              "day": 34.45,
-              "cheap": 9.4,
-              "peak": 34.45,
-              "standing": 55.28,
+              "day": 42.25,
+              "cheap": 12,
+              "peak": 42.25,
+              "standing": 55.15,
               "export": 12
             }
           }
@@ -975,104 +975,104 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "Octopus Energy API (IOG-SMB-VAR-26-11-04)",
           "sourceUrl": "https://api.octopus.energy/v1/products/IOG-SMB-VAR-26-11-04/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 34.46,
               "cheap": 9.9,
               "peak": 34.46,
-              "standing": 51.94,
+              "standing": 51.58,
               "export": 12
             },
             "_B": {
               "day": 32.53,
               "cheap": 9.9,
               "peak": 32.53,
-              "standing": 51.02,
+              "standing": 50.65,
               "export": 12
             },
             "_C": {
               "day": 34.16,
               "cheap": 9.9,
               "peak": 34.16,
-              "standing": 42.56,
+              "standing": 42.24,
               "export": 12
             },
             "_D": {
               "day": 36.31,
               "cheap": 9.9,
               "peak": 36.31,
-              "standing": 67.01,
+              "standing": 66.61,
               "export": 12
             },
             "_E": {
               "day": 33.02,
               "cheap": 9.9,
               "peak": 33.02,
-              "standing": 56.89,
+              "standing": 56.5,
               "export": 12
             },
             "_F": {
               "day": 32.88,
               "cheap": 9.9,
               "peak": 32.88,
-              "standing": 60.97,
+              "standing": 60.57,
               "export": 12
             },
             "_G": {
               "day": 34.13,
               "cheap": 9.9,
               "peak": 34.13,
-              "standing": 45.12,
+              "standing": 44.75,
               "export": 12
             },
             "_H": {
               "day": 33.6,
               "cheap": 9.9,
               "peak": 33.6,
-              "standing": 47.74,
+              "standing": 47.36,
               "export": 12
             },
             "_J": {
               "day": 34.74,
               "cheap": 9.9,
               "peak": 34.74,
-              "standing": 52.48,
+              "standing": 52.13,
               "export": 12
             },
             "_K": {
               "day": 34.12,
               "cheap": 9.9,
               "peak": 34.12,
-              "standing": 54.63,
+              "standing": 54.25,
               "export": 12
             },
             "_L": {
               "day": 34,
               "cheap": 9.9,
               "peak": 34,
-              "standing": 55.8,
+              "standing": 55.44,
               "export": 12
             },
             "_M": {
               "day": 33.34,
               "cheap": 9.9,
               "peak": 33.34,
-              "standing": 61.13,
+              "standing": 60.72,
               "export": 12
             },
             "_N": {
               "day": 34.28,
               "cheap": 9.9,
               "peak": 34.28,
-              "standing": 61.71,
+              "standing": 61.29,
               "export": 12
             },
             "_P": {
               "day": 33.03,
               "cheap": 9.9,
               "peak": 33.03,
-              "standing": 55.55,
+              "standing": 55.15,
               "export": 12
             }
           }
@@ -1086,7 +1086,7 @@
             "ev"
           ],
           "exitFeeGbp": 0,
-          "eligibility": "Variable EV tariff (Octopus also calls it Flexible Max): a lower cheap rate and a higher day rate than standard Intelligent Octopus Go; rates may change every three months. Compatible EV or smart charger (controlled through the Octopus app) + a smart meter sending half-hourly readings + Direct Debit needed. No home battery or solar panels required; works with them. Listed for new customers by Octopus (checked 31 Dec 2026); new Octopus customers first switch to Flexible Octopus. Whole home at the cheap rate 23:30–05:30 (6 hrs), plus up to 6 hours a day of smart EV charging. No exit fee. Export: Outgoing Octopus.",
+          "eligibility": "Variable EV tariff (Octopus also calls it Flexible Max): a lower cheap rate and a higher day rate than standard Intelligent Octopus Go; rates may change every three months. Compatible EV or smart charger (controlled through the Octopus app) + a smart meter sending half-hourly readings + Direct Debit needed. No home battery or solar panels required; works with them. Listed for new customers by Octopus (checked 2 Jan 2027); new Octopus customers first switch to Flexible Octopus. Whole home at the cheap rate 23:30–05:30 (6 hrs), plus up to 6 hours a day of smart EV charging. No exit fee. Export: Outgoing Octopus.",
           "cheapWindow": "23:30–05:30 (6 hrs) + smart slots",
           "exportLabel": "Outgoing Octopus (12p)",
           "estimated": false,
@@ -1095,104 +1095,104 @@
           "sourceUrl": "https://api.octopus.energy/v1/products/IOG-SMB-VAR-26-10-29/",
           "eligibilitySourceUrl": "https://octopus.energy/help-and-faqs/articles/how-does-intelligent-octopus-go-work/",
           "exportSourceUrl": "https://api.octopus.energy/v1/products/OUTGOING-VAR-24-10-26/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 38.62,
               "cheap": 6.5,
               "peak": 38.62,
-              "standing": 51.94,
+              "standing": 51.58,
               "export": 12
             },
             "_B": {
               "day": 36.44,
               "cheap": 6.5,
               "peak": 36.44,
-              "standing": 51.02,
+              "standing": 50.65,
               "export": 12
             },
             "_C": {
               "day": 38.27,
               "cheap": 6.5,
               "peak": 38.27,
-              "standing": 42.56,
+              "standing": 42.24,
               "export": 12
             },
             "_D": {
               "day": 40.72,
               "cheap": 6.5,
               "peak": 40.72,
-              "standing": 67.01,
+              "standing": 66.61,
               "export": 12
             },
             "_E": {
               "day": 36.98,
               "cheap": 6.5,
               "peak": 36.98,
-              "standing": 56.89,
+              "standing": 56.5,
               "export": 12
             },
             "_F": {
               "day": 36.85,
               "cheap": 6.5,
               "peak": 36.85,
-              "standing": 60.97,
+              "standing": 60.57,
               "export": 12
             },
             "_G": {
               "day": 38.26,
               "cheap": 6.5,
               "peak": 38.26,
-              "standing": 45.12,
+              "standing": 44.75,
               "export": 12
             },
             "_H": {
               "day": 37.68,
               "cheap": 6.5,
               "peak": 37.68,
-              "standing": 47.74,
+              "standing": 47.36,
               "export": 12
             },
             "_J": {
               "day": 38.95,
               "cheap": 6.5,
               "peak": 38.95,
-              "standing": 52.48,
+              "standing": 52.13,
               "export": 12
             },
             "_K": {
               "day": 38.27,
               "cheap": 6.5,
               "peak": 38.27,
-              "standing": 54.63,
+              "standing": 54.25,
               "export": 12
             },
             "_L": {
               "day": 38.13,
               "cheap": 6.5,
               "peak": 38.13,
-              "standing": 55.8,
+              "standing": 55.44,
               "export": 12
             },
             "_M": {
               "day": 37.33,
               "cheap": 6.5,
               "peak": 37.33,
-              "standing": 61.13,
+              "standing": 60.72,
               "export": 12
             },
             "_N": {
               "day": 38.42,
               "cheap": 6.5,
               "peak": 38.42,
-              "standing": 61.71,
+              "standing": 61.29,
               "export": 12
             },
             "_P": {
               "day": 37.07,
               "cheap": 6.5,
               "peak": 37.07,
-              "standing": 55.55,
+              "standing": 55.15,
               "export": 12
             }
           }
@@ -1213,7 +1213,7 @@
           "ratesEffectiveFrom": "2026-12-12",
           "sourceLabel": "Octopus Energy API (IOG-SMB-FIX-12M-26-12-12)",
           "sourceUrl": "https://api.octopus.energy/v1/products/IOG-SMB-FIX-12M-26-12-12/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 42.02,
@@ -1328,107 +1328,107 @@
           "cheapWindow": "04:00–07:00, 13:00–16:00, 22:00–00:00",
           "exportLabel": "Outgoing Octopus (12p)",
           "estimated": false,
-          "ratesEffectiveFrom": "2027-01-01",
+          "ratesEffectiveFrom": "2027-01-02",
           "sourceLabel": "Octopus Energy API (COSY-22-12-08)",
           "sourceUrl": "https://api.octopus.energy/v1/products/COSY-22-12-08/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 28.82,
-              "cheap": 14.13,
-              "peak": 43.22,
-              "standing": 51.67,
+              "day": 35.34,
+              "cheap": 17.33,
+              "peak": 53,
+              "standing": 51.58,
               "export": 12
             },
             "_B": {
-              "day": 27.45,
-              "cheap": 13.46,
-              "peak": 41.18,
-              "standing": 50.75,
+              "day": 33.67,
+              "cheap": 16.51,
+              "peak": 50.5,
+              "standing": 50.65,
               "export": 12
             },
             "_C": {
-              "day": 28.8,
-              "cheap": 14.12,
-              "peak": 43.19,
-              "standing": 42.29,
+              "day": 35.31,
+              "cheap": 17.32,
+              "peak": 52.97,
+              "standing": 42.24,
               "export": 12
             },
             "_D": {
-              "day": 30.17,
-              "cheap": 14.79,
-              "peak": 45.25,
-              "standing": 66.74,
+              "day": 36.99,
+              "cheap": 18.14,
+              "peak": 55.49,
+              "standing": 66.61,
               "export": 12
             },
             "_E": {
-              "day": 27.72,
-              "cheap": 13.59,
-              "peak": 41.58,
-              "standing": 56.61,
+              "day": 34,
+              "cheap": 16.67,
+              "peak": 50.99,
+              "standing": 56.5,
               "export": 12
             },
             "_F": {
-              "day": 27.56,
-              "cheap": 13.52,
-              "peak": 41.34,
-              "standing": 60.7,
+              "day": 33.8,
+              "cheap": 16.58,
+              "peak": 50.7,
+              "standing": 60.57,
               "export": 12
             },
             "_G": {
-              "day": 28.68,
-              "cheap": 14.07,
-              "peak": 43.02,
-              "standing": 44.85,
+              "day": 35.17,
+              "cheap": 17.25,
+              "peak": 52.76,
+              "standing": 44.75,
               "export": 12
             },
             "_H": {
-              "day": 28.66,
-              "cheap": 14.05,
-              "peak": 42.98,
-              "standing": 47.47,
+              "day": 35.14,
+              "cheap": 17.23,
+              "peak": 52.71,
+              "standing": 47.36,
               "export": 12
             },
             "_J": {
-              "day": 29.1,
-              "cheap": 14.27,
-              "peak": 43.66,
-              "standing": 52.21,
+              "day": 35.69,
+              "cheap": 17.5,
+              "peak": 53.54,
+              "standing": 52.13,
               "export": 12
             },
             "_K": {
-              "day": 28.75,
-              "cheap": 14.1,
-              "peak": 43.13,
-              "standing": 54.36,
+              "day": 35.26,
+              "cheap": 17.29,
+              "peak": 52.89,
+              "standing": 54.25,
               "export": 12
             },
             "_L": {
-              "day": 28.78,
-              "cheap": 14.11,
-              "peak": 43.17,
-              "standing": 55.52,
+              "day": 35.3,
+              "cheap": 17.31,
+              "peak": 52.94,
+              "standing": 55.44,
               "export": 12
             },
             "_M": {
-              "day": 27.72,
-              "cheap": 13.59,
-              "peak": 41.58,
-              "standing": 60.86,
+              "day": 33.99,
+              "cheap": 16.67,
+              "peak": 50.99,
+              "standing": 60.72,
               "export": 12
             },
             "_N": {
-              "day": 28.27,
-              "cheap": 13.86,
-              "peak": 42.4,
-              "standing": 61.44,
+              "day": 34.66,
+              "cheap": 17,
+              "peak": 51.99,
+              "standing": 61.29,
               "export": 12
             },
             "_P": {
-              "day": 28.53,
-              "cheap": 13.99,
-              "peak": 42.79,
-              "standing": 55.28,
+              "day": 34.98,
+              "cheap": 17.16,
+              "peak": 52.47,
+              "standing": 55.15,
               "export": 12
             }
           }
@@ -1447,122 +1447,122 @@
           "cheapWindow": "02:00–05:00 (3 hrs)",
           "exportLabel": "Flux Export (day rate; peak 4–7pm higher)",
           "estimated": false,
-          "ratesEffectiveFrom": "2027-01-01",
+          "ratesEffectiveFrom": "2027-01-02",
           "sourceLabel": "Octopus Energy API (FLUX-IMPORT-23-02-14 & FLUX-EXPORT-23-02-14)",
           "sourceUrl": "https://api.octopus.energy/v1/products/FLUX-IMPORT-23-02-14/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 26.79,
-              "cheap": 16.18,
-              "peak": 37.41,
-              "standing": 51.67,
-              "export": 11.12,
-              "exportPeakNote": 30.33
+              "day": 33.73,
+              "cheap": 19.72,
+              "peak": 47.1,
+              "standing": 51.58,
+              "export": 14,
+              "exportPeakNote": 38.19
             },
             "_B": {
-              "day": 25.53,
-              "cheap": 15.41,
-              "peak": 35.64,
-              "standing": 50.75,
-              "export": 10.6,
-              "exportPeakNote": 28.9
+              "day": 32.3,
+              "cheap": 18.88,
+              "peak": 45.1,
+              "standing": 50.65,
+              "export": 13.41,
+              "exportPeakNote": 36.57
             },
             "_C": {
-              "day": 26.78,
-              "cheap": 16.17,
-              "peak": 37.38,
-              "standing": 42.29,
-              "export": 11.11,
-              "exportPeakNote": 30.31
+              "day": 33.76,
+              "cheap": 19.73,
+              "peak": 47.13,
+              "standing": 42.24,
+              "export": 14.01,
+              "exportPeakNote": 38.22
             },
             "_D": {
-              "day": 28.05,
-              "cheap": 16.94,
-              "peak": 39.16,
-              "standing": 66.74,
-              "export": 11.64,
-              "exportPeakNote": 31.75
+              "day": 35.14,
+              "cheap": 20.54,
+              "peak": 49.07,
+              "standing": 66.61,
+              "export": 14.59,
+              "exportPeakNote": 39.79
             },
             "_E": {
-              "day": 25.78,
-              "cheap": 15.56,
-              "peak": 35.99,
-              "standing": 56.61,
-              "export": 10.7,
-              "exportPeakNote": 29.18
+              "day": 32.65,
+              "cheap": 19.09,
+              "peak": 45.59,
+              "standing": 56.5,
+              "export": 13.56,
+              "exportPeakNote": 36.97
             },
             "_F": {
-              "day": 25.63,
-              "cheap": 15.47,
-              "peak": 35.78,
-              "standing": 60.7,
-              "export": 10.64,
-              "exportPeakNote": 29.01
+              "day": 32.34,
+              "cheap": 18.9,
+              "peak": 45.15,
+              "standing": 60.57,
+              "export": 13.43,
+              "exportPeakNote": 36.61
             },
             "_G": {
-              "day": 26.67,
-              "cheap": 16.1,
-              "peak": 37.23,
-              "standing": 44.85,
-              "export": 11.07,
-              "exportPeakNote": 30.19
+              "day": 33.52,
+              "cheap": 19.59,
+              "peak": 46.81,
+              "standing": 44.75,
+              "export": 13.92,
+              "exportPeakNote": 37.95
             },
             "_H": {
-              "day": 26.65,
-              "cheap": 16.09,
-              "peak": 37.2,
-              "standing": 47.47,
-              "export": 11.06,
-              "exportPeakNote": 30.16
+              "day": 33.45,
+              "cheap": 19.55,
+              "peak": 46.7,
+              "standing": 47.36,
+              "export": 13.89,
+              "exportPeakNote": 37.87
             },
             "_J": {
-              "day": 27.06,
-              "cheap": 16.34,
-              "peak": 37.78,
-              "standing": 52.21,
-              "export": 11.23,
-              "exportPeakNote": 30.64
+              "day": 33.97,
+              "cheap": 19.86,
+              "peak": 47.43,
+              "standing": 52.13,
+              "export": 14.1,
+              "exportPeakNote": 38.46
             },
             "_K": {
-              "day": 26.73,
-              "cheap": 16.14,
-              "peak": 37.33,
-              "standing": 54.36,
-              "export": 11.1,
-              "exportPeakNote": 30.26
+              "day": 33.59,
+              "cheap": 19.64,
+              "peak": 46.9,
+              "standing": 54.25,
+              "export": 13.95,
+              "exportPeakNote": 38.03
             },
             "_L": {
-              "day": 26.76,
-              "cheap": 16.16,
-              "peak": 37.37,
-              "standing": 55.52,
-              "export": 11.11,
-              "exportPeakNote": 30.3
+              "day": 33.53,
+              "cheap": 19.6,
+              "peak": 46.82,
+              "standing": 55.44,
+              "export": 13.92,
+              "exportPeakNote": 37.96
             },
             "_M": {
-              "day": 25.78,
-              "cheap": 15.56,
-              "peak": 35.99,
-              "standing": 60.86,
-              "export": 10.7,
-              "exportPeakNote": 29.18
+              "day": 32.77,
+              "cheap": 19.15,
+              "peak": 45.75,
+              "standing": 60.72,
+              "export": 13.6,
+              "exportPeakNote": 37.1
             },
             "_N": {
-              "day": 26.28,
-              "cheap": 15.87,
-              "peak": 36.7,
-              "standing": 61.44,
-              "export": 10.91,
-              "exportPeakNote": 29.75
+              "day": 33.23,
+              "cheap": 19.43,
+              "peak": 46.4,
+              "standing": 61.29,
+              "export": 13.8,
+              "exportPeakNote": 37.63
             },
             "_P": {
-              "day": 26.52,
-              "cheap": 16.01,
-              "peak": 37.03,
-              "standing": 55.28,
-              "export": 11.01,
-              "exportPeakNote": 30.03
+              "day": 33.06,
+              "cheap": 19.33,
+              "peak": 46.16,
+              "standing": 55.15,
+              "export": 13.73,
+              "exportPeakNote": 37.43
             }
           }
         },
@@ -1576,126 +1576,126 @@
             "battery"
           ],
           "exitFeeGbp": 0,
-          "eligibility": "Compatible home battery + solar + smart meter needed. Import and export share the same rate (higher 16:00–19:00). Note: temporarily paused for new sign-ups on Octopus's website (checked 31 Dec 2026); shown for comparison.",
+          "eligibility": "Compatible home battery + solar + smart meter needed. Import and export share the same rate (higher 16:00–19:00). Note: temporarily paused for new sign-ups on Octopus's website (checked 2 Jan 2027); shown for comparison.",
           "cheapWindow": "Automated battery control (flat outside 4–7pm)",
           "exportLabel": "Symmetric (matches day rate; peak higher)",
           "estimated": false,
-          "ratesEffectiveFrom": "2027-01-01",
+          "ratesEffectiveFrom": "2027-01-02",
           "sourceLabel": "Octopus Energy API (INTELLI-FLUX-IMPORT-23-07-14) & product page",
           "sourceUrl": "https://octopus.energy/smart/intelligent-octopus-flux/",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
-              "day": 24.27,
-              "cheap": 24.27,
-              "peak": 30.33,
-              "standing": 51.67,
-              "export": 24.27,
-              "exportPeakNote": 30.33
+              "day": 30.79,
+              "cheap": 30.79,
+              "peak": 36.85,
+              "standing": 51.58,
+              "export": 30.79,
+              "exportPeakNote": 36.85
             },
             "_B": {
-              "day": 23.12,
-              "cheap": 23.12,
-              "peak": 28.9,
-              "standing": 50.75,
-              "export": 23.12,
-              "exportPeakNote": 28.9
+              "day": 29.48,
+              "cheap": 29.48,
+              "peak": 35.29,
+              "standing": 50.65,
+              "export": 29.48,
+              "exportPeakNote": 35.29
             },
             "_C": {
-              "day": 24.25,
-              "cheap": 24.25,
-              "peak": 30.31,
-              "standing": 42.29,
-              "export": 24.25,
-              "exportPeakNote": 30.31
+              "day": 30.81,
+              "cheap": 30.81,
+              "peak": 36.88,
+              "standing": 42.24,
+              "export": 30.81,
+              "exportPeakNote": 36.88
             },
             "_D": {
-              "day": 25.4,
-              "cheap": 25.4,
-              "peak": 31.75,
-              "standing": 66.74,
-              "export": 25.4,
-              "exportPeakNote": 31.75
+              "day": 32.08,
+              "cheap": 32.08,
+              "peak": 38.4,
+              "standing": 66.61,
+              "export": 32.08,
+              "exportPeakNote": 38.4
             },
             "_E": {
-              "day": 23.34,
-              "cheap": 23.34,
-              "peak": 29.18,
-              "standing": 56.61,
-              "export": 23.34,
-              "exportPeakNote": 29.18
+              "day": 29.8,
+              "cheap": 29.8,
+              "peak": 35.68,
+              "standing": 56.5,
+              "export": 29.8,
+              "exportPeakNote": 35.68
             },
             "_F": {
-              "day": 23.21,
-              "cheap": 23.21,
-              "peak": 29.01,
-              "standing": 60.7,
-              "export": 23.21,
-              "exportPeakNote": 29.01
+              "day": 29.52,
+              "cheap": 29.52,
+              "peak": 35.33,
+              "standing": 60.57,
+              "export": 29.52,
+              "exportPeakNote": 35.33
             },
             "_G": {
-              "day": 24.15,
-              "cheap": 24.15,
-              "peak": 30.19,
-              "standing": 44.85,
-              "export": 24.15,
-              "exportPeakNote": 30.19
+              "day": 30.6,
+              "cheap": 30.6,
+              "peak": 36.63,
+              "standing": 44.75,
+              "export": 30.6,
+              "exportPeakNote": 36.63
             },
             "_H": {
-              "day": 24.13,
-              "cheap": 24.13,
-              "peak": 30.16,
-              "standing": 47.47,
-              "export": 24.13,
-              "exportPeakNote": 30.16
+              "day": 30.53,
+              "cheap": 30.53,
+              "peak": 36.55,
+              "standing": 47.36,
+              "export": 30.53,
+              "exportPeakNote": 36.55
             },
             "_J": {
-              "day": 24.51,
-              "cheap": 24.51,
-              "peak": 30.64,
-              "standing": 52.21,
-              "export": 24.51,
-              "exportPeakNote": 30.64
+              "day": 31.01,
+              "cheap": 31.01,
+              "peak": 37.12,
+              "standing": 52.13,
+              "export": 31.01,
+              "exportPeakNote": 37.12
             },
             "_K": {
-              "day": 24.21,
-              "cheap": 24.21,
-              "peak": 30.26,
-              "standing": 54.36,
-              "export": 24.21,
-              "exportPeakNote": 30.26
+              "day": 30.66,
+              "cheap": 30.66,
+              "peak": 36.7,
+              "standing": 54.25,
+              "export": 30.66,
+              "exportPeakNote": 36.7
             },
             "_L": {
-              "day": 24.24,
-              "cheap": 24.24,
-              "peak": 30.3,
-              "standing": 55.52,
-              "export": 24.24,
-              "exportPeakNote": 30.3
+              "day": 30.61,
+              "cheap": 30.61,
+              "peak": 36.64,
+              "standing": 55.44,
+              "export": 30.61,
+              "exportPeakNote": 36.64
             },
             "_M": {
-              "day": 23.34,
-              "cheap": 23.34,
-              "peak": 29.18,
-              "standing": 60.86,
-              "export": 23.34,
-              "exportPeakNote": 29.18
+              "day": 29.91,
+              "cheap": 29.91,
+              "peak": 35.8,
+              "standing": 60.72,
+              "export": 29.91,
+              "exportPeakNote": 35.8
             },
             "_N": {
-              "day": 23.8,
-              "cheap": 23.8,
-              "peak": 29.75,
-              "standing": 61.44,
-              "export": 23.8,
-              "exportPeakNote": 29.75
+              "day": 30.33,
+              "cheap": 30.33,
+              "peak": 36.31,
+              "standing": 61.29,
+              "export": 30.33,
+              "exportPeakNote": 36.31
             },
             "_P": {
-              "day": 24.02,
-              "cheap": 24.02,
-              "peak": 30.03,
-              "standing": 55.28,
-              "export": 24.02,
-              "exportPeakNote": 30.03
+              "day": 30.18,
+              "cheap": 30.18,
+              "peak": 36.12,
+              "standing": 55.15,
+              "export": 30.18,
+              "exportPeakNote": 36.12
             }
           }
         },
@@ -1713,7 +1713,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "E.ON Next Flex single-rate prices PDF (1 Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/fxmb2pqc184n/4S00Zbj6XfGZ716L19KQXX/f5040d3c9e9c651e3731db7fe718216d/Single_rate_prices_01_01_27.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -1829,7 +1829,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "E.ON Next Flex Economy 7 & 10 prices PDF (1 Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/fxmb2pqc184n/67xUsmh7NYbss0ZLvYqpwh/a5a482e8d0ac88616e6d1a8a40f44bde/Economy_7___10_prices_01_01_27.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 40.7,
@@ -1945,7 +1945,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "EDF Standard (Variable) Jan 2027 prices PDF (DM1903)",
           "sourceUrl": "https://www.edfenergy.com/sites/default/files/2026-12/DM1903-Standard-%28Variable%29-Deemed-and-Welcome-Jan-27-rates.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -2061,7 +2061,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "EDF Standard (Variable) Jan 2027 prices PDF (DM1903)",
           "sourceUrl": "https://www.edfenergy.com/sites/default/files/2026-12/DM1903-Standard-%28Variable%29-Deemed-and-Welcome-Jan-27-rates.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 41.19,
@@ -2179,7 +2179,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "EDF Heat Pump Tracker + Jan 2027 SVT PDF (SVT − 10p off-peak)",
           "sourceUrl": "https://www.edfenergy.com/heating/electric/air-source-heat-pump/tariffs/heat-pump-tracker",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -2295,7 +2295,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "UW Variable Value TIL PDF (Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/0sn9t583vfn4/7aMKMDwuutHPy5X59zAbWz/61d8baaeb9e3673348dfa1756d3d6969/Variable_Value_-_Energy_Tariff_Label_-_January_2027.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -2411,7 +2411,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "UW Variable Value TIL PDF (Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/0sn9t583vfn4/7aMKMDwuutHPy5X59zAbWz/61d8baaeb9e3673348dfa1756d3d6969/Variable_Value_-_Energy_Tariff_Label_-_January_2027.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 41.89,
@@ -2529,7 +2529,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "UW EV Value TIL PDF (Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/0sn9t583vfn4/43tGw6u91XSurxZWyPgM3L/e40540a2866bf0bbe15ab632741efb11/Variable_EV_Value_-_Energy_Tariff_Label_-_January_2027.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 43.68,
@@ -2645,7 +2645,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "UW Fixed Start 109 TIL PDF (fixed to 31 Dec 2027)",
           "sourceUrl": "https://assets.ctfassets.net/0sn9t583vfn4/rZAGHeoGNXAsBx5YVqQVZ/33dd8ffa1c8085368ad70bb3e89eed0c/Energy_Tariff_Information_Label_-_Fixed_Start_109.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 31.23,
@@ -2761,7 +2761,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "UW Tracker Start 10 TIL PDF (Jan 2027)",
           "sourceUrl": "https://assets.ctfassets.net/0sn9t583vfn4/54OdaXqsfG5D5XVGuQFd6o/3e01c304d9c367005b2ce326d1ff35e3/Energy_Tariff_Information_Label_-_Tracker_Start_10_-_January_2027.pdf",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 32.9,
@@ -2877,7 +2877,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "OVO Simpler Energy (Ofgem Jan–Mar 2027 cap) & OVO SEG",
           "sourceUrl": "https://www.ovoenergy.com/home-energy-plans/standard-variable-rate-tariffs",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -2995,7 +2995,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "OVO Charge Anytime PAYG add-on (13.33p/kWh) + Simpler Energy",
           "sourceUrl": "https://www.ovoenergy.com/terms/charge-anytime/add-on-plan-details",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": 33.05,
@@ -3349,7 +3349,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "E.ON Next Drive Smart (cheap rate only published; quote for day/SC)",
           "sourceUrl": "https://www.eonnext.com/blog/next-drive-fixed-vs-next-drive-smart",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
@@ -3468,7 +3468,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "E.ON Next Drive Fixed (cheap rate only published; quote for day/SC)",
           "sourceUrl": "https://www.eonnext.com/blog/next-drive-fixed-vs-next-drive-smart",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
@@ -3580,109 +3580,109 @@
             "ev"
           ],
           "exitFeeGbp": 50,
-          "eligibility": "12-month fixed EV tariff. EDF publishes the 8.5p/kWh off-peak rate (00:00–05:00), but does not publish a 14-region table for GoElectric day rates or standing charges — postcode quote required. Excluded from Cheapest pick.",
-          "cheapWindow": "00:00–05:00 (5 hrs)",
+          "eligibility": "12-month fixed EV tariff. EDF publishes the 6.66p/kWh off-peak rate (23:00–06:00), but does not publish a 14-region table for GoElectric day rates or standing charges — postcode quote required. Excluded from Cheapest pick.",
+          "cheapWindow": "23:00–06:00 (7 hrs)",
           "exportLabel": "EDF Export Fixed 12m (13p)",
           "estimated": false,
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "EDF GoElectric (cheap rate only published; quote for day/SC)",
-          "sourceUrl": "https://www.edfenergy.com/electric-cars/tariffs",
-          "checkedDate": "2026-12-31",
+          "sourceUrl": "https://www.edfenergy.com/electric-cars/ev-tariffs",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_B": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_C": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_D": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_E": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_F": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_G": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_H": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_J": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_K": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_L": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_M": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_N": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
             },
             "_P": {
               "day": null,
-              "cheap": 8.5,
+              "cheap": 6.66,
               "peak": null,
               "standing": null,
               "export": 13
@@ -3692,116 +3692,116 @@
         },
         {
           "id": "british-gas-ev",
-          "name": "British Gas Electric Driver (EV)",
+          "name": "British Gas EV Power (EV)",
           "supplier": "British Gas",
           "type": "fixed",
           "requires": [
             "ev"
           ],
           "exitFeeGbp": 50,
-          "eligibility": "12-month fixed EV tariff. British Gas publishes the 7.9p/kWh off-peak rate (00:00–05:00), but does not publish a 14-region table for EV or Fixed day rates/standing charges — postcode quote required. Excluded from Cheapest pick.",
+          "eligibility": "12-month fixed EV tariff. British Gas publishes the 9.5p/kWh off-peak rate (00:00–05:00), but does not publish a 14-region table for EV or Fixed day rates/standing charges — postcode quote required. Excluded from Cheapest pick.",
           "cheapWindow": "00:00–05:00 (5 hrs)",
           "exportLabel": "British Gas Standard SEG (3p)",
           "estimated": false,
           "ratesEffectiveFrom": "2027-01-01",
-          "sourceLabel": "British Gas Electric Driver (cheap rate only published; quote for day/SC)",
-          "sourceUrl": "https://www.britishgas.co.uk/energy/gas-and-electricity/ev-tariff.html",
-          "checkedDate": "2026-12-31",
+          "sourceLabel": "British Gas EV Power (cheap rate only published; quote for day/SC)",
+          "sourceUrl": "https://www.britishgas.co.uk/energy/ev-tariff.html",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_B": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_C": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_D": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_E": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_F": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_G": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_H": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_J": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_K": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_L": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_M": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_N": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
             },
             "_P": {
               "day": null,
-              "cheap": 7.9,
+              "cheap": 9.5,
               "peak": null,
               "standing": null,
               "export": 3
@@ -3825,7 +3825,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "ScottishPower EV Saver (cheap rate only published; quote for day/SC)",
           "sourceUrl": "https://www.scottishpower.co.uk/electric-vehicle/tou-tariff",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
@@ -3944,7 +3944,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "So Energy So EV (cheap rate only published; quote for day/SC)",
           "sourceUrl": "https://www.so.energy/ev/ev-home-charging",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
@@ -4061,7 +4061,7 @@
           "ratesEffectiveFrom": "2027-01-01",
           "sourceLabel": "Outfox Energy (no public 14-region table; postcode quote required)",
           "sourceUrl": "https://help.outfox.energy/hc/en-gb/articles/32090218018588-January-2027-Price-Change",
-          "checkedDate": "2026-12-31",
+          "checkedDate": "2027-01-02",
           "regions": {
             "_A": {
               "day": null,
@@ -4176,7 +4176,7 @@
       "summary": "From 1 January to 31 March 2027, the Direct Debit electricity cap rises to 32.69p/kWh and 54.77p/day GB average (32.11p/kWh and 61.59p/day in Yorkshire). Fixed tariffs are unaffected during their term.",
       "sourceLabel": "Ofgem price cap update (25 Nov 2026)",
       "sourceUrl": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
-      "checkedDate": "2026-12-31"
+      "checkedDate": "2027-01-02"
     },
     {
       "id": "cap-apr-2027-announce",
@@ -4186,7 +4186,7 @@
       "summary": "Ofgem has confirmed it will publish the next quarterly price cap (covering 1 April to 30 June 2027) by 23 February 2027.",
       "sourceLabel": "Ofgem price cap update (25 Nov 2026)",
       "sourceUrl": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
-      "checkedDate": "2026-12-31"
+      "checkedDate": "2027-01-02"
     },
     {
       "id": "battery-vat-apr-2027",
@@ -4199,6 +4199,16 @@
       "checkedDate": "2026-12-31"
     },
     {
+      "id": "cap-jul-2027-announce",
+      "effectiveDate": "2027-05-26",
+      "expiresAfter": "2027-07-01",
+      "title": "By 26 May 2027: July–September 2027 price cap announced",
+      "summary": "Ofgem says it will announce the price cap for 1 July to 30 September 2027 by 26 May 2027.",
+      "sourceLabel": "Ofgem energy price cap dates",
+      "sourceUrl": "https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap",
+      "checkedDate": "2027-01-02"
+    },
+    {
       "id": "elec-vat-jun-2027",
       "effectiveDate": "2027-07-01",
       "expiresAfter": "2027-09-30",
@@ -4206,7 +4216,17 @@
       "summary": "The UK government removed VAT from domestic electricity bills for the period 1 October 2026 to 30 June 2027. Check Ofgem updates ahead of July 2027.",
       "sourceLabel": "Ofgem price cap update (25 Nov 2026)",
       "sourceUrl": "https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-january-and-31-march-2027",
-      "checkedDate": "2026-12-31"
+      "checkedDate": "2027-01-02"
+    },
+    {
+      "id": "cap-oct-2027-announce",
+      "effectiveDate": "2027-08-25",
+      "expiresAfter": "2027-10-01",
+      "title": "By 25 Aug 2027: October–December 2027 price cap announced",
+      "summary": "Ofgem says it will announce the price cap for 1 October to 31 December 2027 by 25 August 2027.",
+      "sourceLabel": "Ofgem energy price cap dates",
+      "sourceUrl": "https://www.ofgem.gov.uk/energy-regulation/domestic-and-non-domestic/energy-pricing-rules/energy-price-cap",
+      "checkedDate": "2027-01-02"
     }
   ]
 }

@@ -15,7 +15,7 @@ assert.deepEqual(max.requires,["ev"]);
 assert.equal(max.type,"variable");
 assert.equal(max.exitFeeGbp,0);
 assert.equal(Object.keys(max.regions).length,14);
-assert.deepEqual([max.regions._F.cheap,max.regions._F.day,max.regions._F.standing],[6.5,36.85,60.97]);
+assert.deepEqual([max.regions._F.cheap,max.regions._F.day,max.regions._F.standing],[6.5,36.85,60.57]);
 assert.equal(tc.tariffMatchesFilter(max,{ev:false,solar:true,battery:true,heatpump:false},false),false);
 const usage={importKwh:2500,exportKwh:2000,cheapPct:80,peakPct:5,};
 const eq={ev:true,solar:true,battery:true,heatpump:false};

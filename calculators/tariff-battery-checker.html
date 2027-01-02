@@ -13,7 +13,7 @@
 <script src="../assets/main.js" defer></script>
 <script src="../assets/search.js" defer></script>
 <script src="../assets/calc.js" defer></script>
-<script src="../assets/tariff-battery-checker.js?v=20261231-4" defer></script>
+<script src="../assets/tariff-battery-checker.js?v=20270102-1" defer></script>
 <style>
 .tbc-privacy{background:#e7f2ef;border:1px solid #b9d7d0;border-left:5px solid #0f4c45;border-radius:var(--radius);padding:.85rem 1rem;margin:0 0 1.1rem;font-size:.9rem;line-height:1.5}
 .tbc-privacy strong{color:#0f4c45}
@@ -68,7 +68,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <p style="margin:0"><strong>Optional Agile price lookup:</strong> if you choose to load historical Agile Octopus prices, your browser requests public half-hourly rates directly from Octopus Energy's public API (<code>api.octopus.energy</code>, no API key). Only your chosen UK electricity region and date range are sent — your usage data is never sent.</p>
 </div>
 
-<p class="cp-figs">Tariff figures checked 31 December 2026 (Ofgem price cap Q2 2026–Q1 2027 and Octopus Energy public API). Battery cost defaults checked 30 December 2026. Every rate and standing charge is editable.</p>
+<p class="cp-figs">Tariff figures checked 2 January 2027 (Ofgem price cap Q2 2026–Q1 2027 and Octopus Energy public API). Battery cost defaults checked 30 December 2026. Every rate and standing charge is editable.</p>
 
 <section class="cp-grid" id="calc" aria-label="Tariff and battery checker">
 <form class="cp-in" id="tbc-form" novalidate>
@@ -168,7 +168,7 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 
 <div class="tbc-rate-group">
 <h3>Standard variable (Ofgem price cap) <span class="tbc-badge">Verified</span></h3>
-<p class="cp-hint">GB Direct Debit averages from Ofgem (checked 31 Dec 2026). 0% VAT applies to domestic electricity from 1 Oct 2026 to 30 Jun 2027.</p>
+<p class="cp-hint">GB Direct Debit averages from Ofgem (checked 2 Jan 2027). 0% VAT applies to domestic electricity from 1 Oct 2026 to 30 Jun 2027.</p>
 <div class="tbc-grid-2">
 <div class="cp-f"><label for="tbc-svt-q2-u">Apr–Jun 2026 unit (p/kWh)</label><input id="tbc-svt-q2-u" type="number" step="0.01" min="0" value="24.67"></div>
 <div class="cp-f"><label for="tbc-svt-q2-s">Apr–Jun 2026 standing (p/day)</label><input id="tbc-svt-q2-s" type="number" step="0.01" min="0" value="57.21"></div>
@@ -195,22 +195,22 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 
 <div class="tbc-rate-group">
 <h3>Intelligent Go-style overnight <span class="tbc-badge">Published example</span></h3>
-<p class="cp-hint">Defaults from Octopus Energy <code>IOG-SMB-VAR-26-11-04</code> Region F (checked 31 Dec 2026). Rates vary by region and supplier; edit to match your own quote.</p>
+<p class="cp-hint">Defaults from Octopus Energy <code>IOG-SMB-VAR-26-11-04</code> Region F (checked 2 Jan 2027). Rates vary by region and supplier; edit to match your own quote.</p>
 <div class="tbc-grid-2">
 <div class="cp-f"><label for="tbc-iog-cheap">Overnight 23:30–05:30 (p/kWh)</label><input id="tbc-iog-cheap" type="number" step="0.01" min="0" value="9.90"></div>
 <div class="cp-f"><label for="tbc-iog-day">Day 05:30–23:30 (p/kWh)</label><input id="tbc-iog-day" type="number" step="0.01" min="0" value="32.88"></div>
-<div class="cp-f"><label for="tbc-iog-sc">Standing charge (p/day)</label><input id="tbc-iog-sc" type="number" step="0.01" min="0" value="60.97"></div>
+<div class="cp-f"><label for="tbc-iog-sc">Standing charge (p/day)</label><input id="tbc-iog-sc" type="number" step="0.01" min="0" value="60.57"></div>
 </div>
 </div>
 
 <div class="tbc-rate-group">
 <h3>Cosy Octopus <span class="tbc-badge">Published example</span></h3>
-<p class="cp-hint">Defaults from Octopus Energy <code>COSY-22-12-08</code> Region F (checked 31 Dec 2026). Cheap windows: 04:00–07:00, 13:00–16:00, 22:00–00:00. Peak: 16:00–19:00.</p>
+<p class="cp-hint">Defaults from Octopus Energy <code>COSY-22-12-08</code> Region F (checked 2 Jan 2027). Cheap windows: 04:00–07:00, 13:00–16:00, 22:00–00:00. Peak: 16:00–19:00.</p>
 <div class="tbc-grid-2">
-<div class="cp-f"><label for="tbc-cosy-cheap">Cosy cheap windows (p/kWh)</label><input id="tbc-cosy-cheap" type="number" step="0.01" min="0" value="13.52"></div>
-<div class="cp-f"><label for="tbc-cosy-std">Standard hours (p/kWh)</label><input id="tbc-cosy-std" type="number" step="0.01" min="0" value="27.56"></div>
-<div class="cp-f"><label for="tbc-cosy-peak">Peak 16:00–19:00 (p/kWh)</label><input id="tbc-cosy-peak" type="number" step="0.01" min="0" value="41.34"></div>
-<div class="cp-f"><label for="tbc-cosy-sc">Standing charge (p/day)</label><input id="tbc-cosy-sc" type="number" step="0.01" min="0" value="60.70"></div>
+<div class="cp-f"><label for="tbc-cosy-cheap">Cosy cheap windows (p/kWh)</label><input id="tbc-cosy-cheap" type="number" step="0.01" min="0" value="16.58"></div>
+<div class="cp-f"><label for="tbc-cosy-std">Standard hours (p/kWh)</label><input id="tbc-cosy-std" type="number" step="0.01" min="0" value="33.80"></div>
+<div class="cp-f"><label for="tbc-cosy-peak">Peak 16:00–19:00 (p/kWh)</label><input id="tbc-cosy-peak" type="number" step="0.01" min="0" value="50.70"></div>
+<div class="cp-f"><label for="tbc-cosy-sc">Standing charge (p/day)</label><input id="tbc-cosy-sc" type="number" step="0.01" min="0" value="60.57"></div>
 </div>
 </div>
 
@@ -278,10 +278,10 @@ footer.site .x-follow .x-ic{color:#1a1a1a}
 <h2 id="tbc-assumptions-h" style="margin-top:0">Assumptions, defaults and sources</h2>
 <p>All starting figures are <strong>examples or published reference rates</strong> for illustration, not a quote, forecast or supplier endorsement. Every rate and standing charge can be edited above.</p>
 <ul>
-<li><strong>Standard variable (Ofgem price cap):</strong> applies Ofgem's GB Direct Debit average electricity unit rate and standing charge by UK local date — 1 Apr–30 Jun 2026: 24.67p/kWh and 57.21p/day; 1 Jul–30 Sep 2026: 26.11p/kWh and 57.19p/day; 1 Oct–31 Dec 2026: 26.32p/kWh and 54.83p/day; 1 Jan–31 Mar 2027: 32.69p/kWh and 54.77p/day. Domestic electricity is 0% VAT from 1 October 2026 to 30 June 2027. Dates outside these four quarters use the nearest cap period unless you edit the rates. Sources: <a href="https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges" target="_blank" rel="noopener noreferrer">Ofgem – Energy price cap unit rates and standing charges<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-july-and-30-september-2026" target="_blank" rel="noopener noreferrer">Ofgem – Jul–Sep 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-april-and-30-june-2026" target="_blank" rel="noopener noreferrer">Ofgem – Apr–Jun 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a> (all checked 31 December 2026).</li>
+<li><strong>Standard variable (Ofgem price cap):</strong> applies Ofgem's GB Direct Debit average electricity unit rate and standing charge by UK local date — 1 Apr–30 Jun 2026: 24.67p/kWh and 57.21p/day; 1 Jul–30 Sep 2026: 26.11p/kWh and 57.19p/day; 1 Oct–2 Jan 2027: 26.32p/kWh and 54.83p/day; 1 Jan–31 Mar 2027: 32.69p/kWh and 54.77p/day. Domestic electricity is 0% VAT from 1 October 2026 to 30 June 2027. Dates outside these four quarters use the nearest cap period unless you edit the rates. Sources: <a href="https://www.ofgem.gov.uk/information-consumers/energy-advice-households/energy-price-cap-unit-rates-and-standing-charges" target="_blank" rel="noopener noreferrer">Ofgem – Energy price cap unit rates and standing charges<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-july-and-30-september-2026" target="_blank" rel="noopener noreferrer">Ofgem – Jul–Sep 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a>; <a href="https://www.ofgem.gov.uk/news/changes-energy-price-cap-between-1-april-and-30-june-2026" target="_blank" rel="noopener noreferrer">Ofgem – Apr–Jun 2026 cap<span class="sr sr-nt"> (opens in new tab)</span></a> (all checked 2 January 2027).</li>
 <li><strong>Economy 7 (example):</strong> 14.00p/kWh night (7 hours, default 00:30–07:30 UK local time), 32.00p/kWh day, 55.00p/day standing charge. Clearly labelled example figures — actual Economy 7 rates and night hours depend on your supplier, region and meter.</li>
-<li><strong>Intelligent Go-style overnight (published example):</strong> 9.90p/kWh overnight (23:30–05:30 UK local time), 32.88p/kWh day, 60.97p/day standing charge, taken from Octopus Energy's public API for <code>IOG-SMB-VAR-26-11-04</code> (Region F, checked 31 December 2026). Dynamic extra EV charging slots outside 23:30–05:30 are not modelled because they depend on live smart-charging schedules.</li>
-<li><strong>Cosy Octopus (published example):</strong> 13.52p/kWh in the three cheap windows (04:00–07:00, 13:00–16:00, 22:00–00:00 UK local time), 41.34p/kWh peak (16:00–19:00), 27.56p/kWh standard hours, 60.70p/day standing charge, from Octopus Energy's public API for <code>COSY-22-12-08</code> (Region F, checked 31 December 2026).</li>
+<li><strong>Intelligent Go-style overnight (published example):</strong> 9.90p/kWh overnight (23:30–05:30 UK local time), 32.88p/kWh day, 60.57p/day standing charge, taken from Octopus Energy's public API for <code>IOG-SMB-VAR-26-11-04</code> (Region F, checked 2 January 2027). Dynamic extra EV charging slots outside 23:30–05:30 are not modelled because they depend on live smart-charging schedules.</li>
+<li><strong>Cosy Octopus (published example):</strong> 16.58p/kWh in the three cheap windows (04:00–07:00, 13:00–16:00, 22:00–00:00 UK local time), 50.70p/kWh peak (16:00–19:00), 33.80p/kWh standard hours, 60.57p/day standing charge, from Octopus Energy's public API for <code>COSY-22-12-08</code> (Region F, checked 2 January 2027).</li>
 <li><strong>Agile Octopus:</strong> real historical half-hourly import unit rates (including VAT) and standing charge fetched directly in your browser from <a href="https://developer.octopus.energy/rest/reference/" target="_blank" rel="noopener noreferrer">Octopus Energy's public REST API<span class="sr sr-nt"> (opens in new tab)</span></a> for your chosen region (A–P; defaults to M, Yorkshire). Product codes covering your dates (such as <code>AGILE-24-10-01</code> or <code>AGILE-24-04-03</code>) are resolved automatically via the API. Hourly CSV rows use the mean of the two matching half-hour Agile rates.</li>
 <li><strong>Default battery cost (example):</strong> hardware is based on one Tesla Powerwall 3 with Gateway, £5,975 ÷ 13.5 kWh ≈ £443 per kWh (<a href="https://www.tesla.com/en_gb/powerwall/get" target="_blank" rel="noopener noreferrer">Tesla's UK Powerwall page<span class="sr sr-nt"> (opens in new tab)</span></a>, checked 30 December 2026). Tesla's price excludes VAT, delivery and installation. This is only a basis for the estimate, not a recommendation. We add an <strong>example installation allowance of £2,000, once</strong> for any battery larger than 0 kWh — the midpoint of the £1,500–£2,500 that EnergyPlus gives for Powerwall 3 installation labour and ancillary hardware (<a href="https://www.energyplus.co.uk/solar/tesla-powerwall-3-installation-cost-uk" target="_blank" rel="noopener noreferrer">EnergyPlus – Tesla Powerwall 3 installation cost UK<span class="sr sr-nt"> (opens in new tab)</span></a>, updated 20 December 2026, checked 30 December 2026). So a 13.5 kWh battery is estimated at £5,975 + £2,000 = £7,975. Delivery is not included, and domestic battery installation is currently zero-rated (0% VAT) until 31 March 2027, then 5%: see <a href="../home-battery-cost-vat-quotes.html#vat">Home battery costs, VAT and what to check in a quote</a>.</li>
 <li><strong>Battery simulation model:</strong> steps chronologically through every interval in your CSV. During cheap windows the battery charges up to its usable capacity (limited by max power in kW), importing <code>charge ÷ efficiency</code> kWh from the grid. Outside cheap windows it discharges to cover your recorded home usage. Battery degradation, export payments, inverter standby losses, and changes in future tariff rates are not included.</li>

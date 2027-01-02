@@ -21,7 +21,7 @@
  *    - URL: https://api.octopus.energy/v1/products/
  *    - How: Query public product codes (VAR-22-11-01, E-1R / E-2R, GO-VAR, INTELLI-VAR,
  *      COSY-22-12-08, FLUX-IMPORT / FLUX-EXPORT, INTELLI-FLUX, AGILE-24-04-03, SILVER-*,
- *      and current 12M/18M Fixed product codes). Note: Outgoing Octopus is 15p/kWh flat.
+ *      and current 12M/18M Fixed product codes). Note: Outgoing Octopus is 12p/kWh flat.
  *
  * 3. E.ON Next (2 full-rate tariffs + 2 quote-only EV tariffs)
  *    - Variable prices page: https://www.eonnext.com/electricity-and-gas/tariff-prices

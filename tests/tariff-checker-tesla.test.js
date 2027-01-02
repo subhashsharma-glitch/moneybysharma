@@ -41,8 +41,8 @@ const expected = JSON.parse(fs.readFileSync(path.join(fx, "expected.json"), "utf
   check("sample peak 21.7%", near(pattern.peakSharePct, 21.7, 0.05), pattern.peakSharePct.toFixed(2));
   check("sample price cap £1,096", ann.svt === 1096, ann.svt);
   check("sample Economy 7 £1,125", ann.eco7 === 1125, ann.eco7);
-  check("sample Cosy £1,158", ann.cosy === 1158, ann.cosy);
-  check("sample IOG-style £1,159", ann.iog === 1159, ann.iog);
+  check("sample Cosy £1,369", ann.cosy === 1369, ann.cosy);
+  check("sample IOG-style £1,158", ann.iog === 1158, ann.iog);
 }
 
 {
